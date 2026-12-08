@@ -1,0 +1,48 @@
+ZHANSAYA KENZHALIEVA
+Junior Machine Learning / Software Engineering
+Almaty, Kazakhstan | dearsayaaa@gmail.com
+Portfolio: https://sayenooo.github.io/
+GitHub: https://github.com/sayenooo
+LinkedIn: https://www.linkedin.com/in/zhansaya-kenzhalieva-3aa95a450/
+
+PROFESSIONAL PROFILE
+Information Systems undergraduate focused on applied machine learning and Python software engineering. Experience developing reproducible EV research pipelines and secure backend APIs for a mobile team project. Seeking junior or internship opportunities in ML, AI and software engineering.
+
+TECHNICAL SKILLS
+Programming: Python, SQL, C++, Java
+Machine learning: scikit-learn, PyTorch, TensorFlow; classification, regression, anomaly detection, time-series forecasting
+Data analysis: pandas, NumPy, Matplotlib
+Backend & tools: FastAPI, REST APIs, PostgreSQL, Supabase, Git, Docker, GitHub Actions, Linux
+
+SELECTED PROJECT EXPERIENCE
+HealthCar — EV Health Monitoring & Predictive Maintenance
+Independent ML research project · 2026–present
+- Developed Python data-processing and ML research workflows across five EV component domains using EV and laboratory datasets.
+- Evaluated anomaly detection, classification, regression and short-horizon forecasting against explicit baselines.
+- Built reproducible offline checks; documented 10 research studies and 10,957 source results in the scoped Linux archive scenario. Independent full-vehicle validation remains open.
+
+ActivityMap — Social Activity Discovery Platform
+System Architect & Backend Developer · Team project, 2026
+- Designed backend architecture and implemented Python/FastAPI REST APIs for activity discovery, registration, messaging and organizer workflows.
+- Used PostgreSQL, Supabase Auth, JWT and row-level security to enforce data access and authorization.
+- Contributed to backend testing and integration with the React Native/Expo pre-release application.
+
+Flight Trajectory Analysis
+Machine learning project · 2026
+- Contributed to trajectory preprocessing, HDBSCAN clustering and reproducible analysis of 309 accepted flights and 1,121,503 position points.
+- Compared 15 parameter configurations and documented four clusters and 14 noise flights for the working exploratory setting.
+
+ADDITIONAL EXPERIENCE
+Customer Service Specialist - Reception Administrator & Call Center Operator | May–September 2025
+- Managed customer inquiries, appointments, administrative records and follow-up requests.
+
+EDUCATION
+Kazakh-British Technical University - BSc, Information Systems | 2024–2028 (expected)
+Sejong University, Seoul - Academic exchange | Fall 2026
+
+AWARDS & LEADERSHIP
+Queen Codes 2026 - 2nd place
+KBTU Student Mentor - Helped first-year students with university adjustment and academic questions.
+
+LANGUAGES
+English - C1 | Kazakh - Fluent | Russian - Fluent

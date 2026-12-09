@@ -1,6 +1,6 @@
 /* Portfolio V5 — shared visual system */
-:root{color-scheme:light;--bg:#fafafa;--paper:#fff;--ink:#171b24;--muted:#515b6a;--line:#dce1e8;--accent:#2455db;--dark:#172133;--green:#dce6ff;--surface:#eff2f7;--nav-bg:rgba(250,250,250,.96);--shadow:0 8px 30px rgba(23,33,51,.035);--button-bg:#202b3e;--button-text:#fff}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#14171d;--paper:#1c212a;--ink:#edf0f6;--muted:#b7bfce;--line:#363e4a;--accent:#a5baff;--dark:#232c40;--green:#c5d4ff;--surface:#232b37;--nav-bg:rgba(20,23,29,.96);--shadow:0 8px 30px rgba(0,0,0,.1);--button-bg:#c6d5ff;--button-text:#172133}
+:root{color-scheme:light;--bg:#f7f8fa;--paper:#fff;--ink:#182230;--muted:#526071;--line:#dce1e7;--accent:#365278;--dark:#1b2c43;--green:#e1e8f1;--surface:#edf1f6;--nav-bg:rgba(255,255,255,.97);--shadow:0 8px 24px rgba(24,34,48,.04);--button-bg:#233b59;--button-text:#fff}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#151b24;--paper:#1c2531;--ink:#eef2f7;--muted:#b6c1d0;--line:#384454;--accent:#afc8eb;--dark:#24354a;--green:#bfd1e8;--surface:#273344;--nav-bg:rgba(28,37,49,.97);--shadow:0 8px 24px rgba(0,0,0,.15);--button-bg:#c0d3ed;--button-text:#182230}
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-kerning:normal;line-height:1.65;background:var(--bg);color:var(--ink)}
 h1,h2,h3{font-weight:720;text-wrap:balance}p{text-wrap:pretty}.nav{background:var(--nav-bg)}.navlinks{color:var(--muted)}.logo span,.logo b{color:var(--accent)}
 .theme-controls{display:flex;align-items:center;gap:12px;flex-shrink:0}.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--paper);color:var(--ink);font:600 12px/1.3 system-ui,sans-serif;cursor:pointer;white-space:nowrap}.theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.theme-toggle .sun{display:none}[data-theme="dark"] .theme-toggle .sun{display:block}[data-theme="dark"] .theme-toggle .moon{display:none}.theme-toggle:hover{border-color:var(--accent)}.theme-toggle:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
@@ -25,3 +25,6 @@ img{max-width:100%}
 
 /* Editorial portfolio — shared design refinement */
 .panel{border-radius:8px!important;box-shadow:none!important}.case-nav a,.section-index a{border-radius:5px}.theme-toggle{border-radius:6px}.btn{border-radius:6px!important}.figure-card{border-radius:6px!important}.award{border-radius:6px!important}.flow span{border-radius:5px}.evidence div{border-radius:5px}.project:hover{transform:none}.contact .cta{background:var(--accent);color:var(--button-text)}@media(max-width:600px){.theme-controls{flex-shrink:1}}
+
+/* Professional workspace edition */
+.panel,.award,.figure-card{border-radius:6px!important}.case-nav a,.section-index a,.theme-toggle{border-radius:5px!important}.logo b,.logo span{color:var(--accent)}

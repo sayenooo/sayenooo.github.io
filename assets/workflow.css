@@ -1,0 +1,25 @@
+/* V12.4 — accessible workflow explorer */
+.workflow-explorer{border:1px solid var(--line);border-radius:6px;background:var(--paper);margin:18px 0 12px;overflow:hidden}
+.workflow-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line)}
+.workflow-head strong{font-size:13px}.workflow-head span{font-size:11px;color:var(--muted)}
+.workflow-nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;padding:14px;list-style:none;margin:0}
+.workflow-nodes li{display:flex;min-width:0}
+.workflow-node{width:100%;min-height:74px;background:var(--surface);border:1px solid var(--line);border-radius:5px;color:var(--ink);text-align:left;font:600 12px/1.4 system-ui;padding:10px;cursor:pointer;overflow-wrap:anywhere}
+.workflow-node span{display:block;font-size:10px;color:var(--muted);margin-bottom:6px;letter-spacing:.08em}
+.workflow-node[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--paper)}
+.workflow-node[aria-pressed=true] span{color:var(--accent)}
+.workflow-node:hover{border-color:var(--accent)}
+.workflow-details{padding:16px;border-top:1px solid var(--line)}
+.workflow-details h3{margin:0 0 7px!important;font-size:17px!important}
+.workflow-details p{margin:0 0 13px!important;font-size:13px!important}
+.workflow-io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.workflow-io div{background:var(--surface);padding:10px;border-radius:4px;min-width:0}
+.workflow-io dt{font-size:10px;text-transform:uppercase;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.workflow-io dd{margin:5px 0 0;font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.workflow-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 15px;border-top:1px solid var(--line)}
+.workflow-controls button{border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:600 12px system-ui;padding:9px 12px;cursor:pointer}
+.workflow-controls button:disabled{opacity:.45;cursor:not-allowed}
+.workflow-controls output{color:var(--muted);font-size:11px}
+.workflow-note{font-size:12px!important}
+.workflow-explorer [hidden]{display:none!important}
+@media(max-width:480px){.workflow-nodes{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:6px}.workflow-node{min-height:60px}.workflow-io{grid-template-columns:1fr}.workflow-details{padding:13px}}

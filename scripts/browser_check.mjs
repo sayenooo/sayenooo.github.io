@@ -30,6 +30,16 @@ try {
   assert(await page.locator('#empty-results').isVisible());
   await page.locator('#reset-search').click();
   assert.equal(await page.locator('.project:visible').count(),6);
+  await page.locator('.project').nth(1).locator('.preview-button').click();
+  assert(await page.locator('#visual-dialog').isVisible(),'project preview');
+  assert.match(await page.locator('#visual-title').innerText(),/ActivityMap/);
+  await page.keyboard.press('Escape');
+  assert(!(await page.locator('#visual-dialog').isVisible()),'close preview');
+  if(viewport.width>680){
+   await page.locator('#list-view').click();
+   assert(await page.locator('#project-grid').evaluate(el=>el.classList.contains('list-view')));
+   await page.locator('#grid-view').click();
+  }
   await page.locator('.theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.goto(base+'resume/');

@@ -17,6 +17,23 @@ try {
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
    assert(overflow<=2,route+' horizontal overflow '+overflow);
   }
+  for(const route of routes.filter(x=>x.startsWith('projects/'))){
+   await page.goto(base+route);
+   const explorer=page.locator('.workflow-explorer');
+   const nodes=explorer.locator('.workflow-node');
+   const steps=await nodes.count();
+   assert(steps>=3,route+' workflow stages');
+   assert.equal(await explorer.locator('.workflow-step:visible').count(),1);
+   assert(await explorer.locator('.workflow-prev').isDisabled());
+   await explorer.locator('.workflow-next').click();
+   assert.equal(await nodes.nth(1).getAttribute('aria-pressed'),'true');
+   await nodes.last().click();
+   assert(await explorer.locator('.workflow-next').isDisabled());
+   assert.equal(await explorer.locator('.workflow-step:visible').count(),1);
+   assert.match(await explorer.locator('.workflow-count').innerText(),new RegExp('Step '+steps+' of '+steps));
+   await nodes.first().click();
+   assert(await explorer.locator('.workflow-prev').isDisabled());
+  }
   await page.goto(base);
   await page.locator('.filter[data-filter="software"]').click();
   const visible=await page.locator('.project:visible').count();

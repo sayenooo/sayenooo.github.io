@@ -23,6 +23,13 @@ try {
   assert(visible>0&&visible<6,'software filter');
   await page.locator('.filter[data-filter="all"]').click();
   assert.equal(await page.locator('.project:visible').count(),6);
+  await page.locator('#project-search').fill('HDBSCAN');
+  assert.equal(await page.locator('.project:visible').count(),1);
+  await page.locator('#project-search').fill('zz-no-project-match');
+  assert.equal(await page.locator('.project:visible').count(),0);
+  assert(await page.locator('#empty-results').isVisible());
+  await page.locator('#reset-search').click();
+  assert.equal(await page.locator('.project:visible').count(),6);
   await page.locator('.theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.goto(base+'resume/');

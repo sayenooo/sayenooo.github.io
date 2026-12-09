@@ -1,0 +1,45 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
+const routes=['','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/'];
+const browser=await chromium.launch({headless:true});
+try {
+ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+  const context=await browser.newContext({viewport,colorScheme:'light',reducedMotion:'reduce'});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  // Test local UI without relying on availability of third-party media.
+  await page.route('**/*',route=>route.request().url().startsWith(base)||route.request().url().startsWith('data:')?route.continue():route.abort());
+  for(const route of routes){
+   const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});
+   assert(response?.ok(),route+' response');
+   assert.equal(await page.locator('h1').count(),1,route+' heading');
+   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+   assert(overflow<=2,route+' horizontal overflow '+overflow);
+  }
+  await page.goto(base);
+  await page.locator('.filter[data-filter="software"]').click();
+  const visible=await page.locator('.project:visible').count();
+  assert(visible>0&&visible<6,'software filter');
+  await page.locator('.filter[data-filter="all"]').click();
+  assert.equal(await page.locator('.project:visible').count(),6);
+  await page.locator('.theme-toggle').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  await page.goto(base+'resume/');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  assert.equal(await page.locator('#print-cv').count(),1);
+  const cv=await page.request.get(base+'resume/Zhansaya_Kenzhalieva_Resume.txt');
+  assert(cv.ok(),'CV download');
+  await page.goto(base+'showcase/');
+  await page.locator('#model-task').selectOption('2');
+  assert.match(await page.locator('#model-summary').innerText(),/higher/);
+  await page.locator('.filter[data-filter="flight"]').click();
+  assert.equal(await page.locator('.figure-card:visible').count(),3);
+  await page.goto(base+'healthcar/');
+  await page.locator('#next').click();
+  await page.locator('#prev').click();
+  assert.deepEqual(errors,[],'Uncaught JavaScript exceptions');
+  await context.close();
+  console.log('PASS',viewport.width+'px',routes.length+' pages + interaction smoke checks');
+ }
+} finally {await browser.close();}

@@ -72,6 +72,10 @@ try {
   await page.goto(base+'resume/');
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   assert.equal(await page.locator('#print-cv').count(),1);
+  await page.emulateMedia({media:'print'});
+  assert(!(await page.locator('#print-cv').isVisible()),'print hides controls');
+  assert(await page.locator('.cv h1').isVisible(),'print retains resume');
+  await page.emulateMedia({media:'screen'});
   const cv=await page.request.get(base+'resume/Zhansaya_Kenzhalieva_Resume.txt');
   assert(cv.ok(),'CV download');
   await page.goto(base+'showcase/');

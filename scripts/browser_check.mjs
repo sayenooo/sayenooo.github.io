@@ -33,6 +33,16 @@ try {
    assert.match(await explorer.locator('.workflow-count').innerText(),new RegExp('Step '+steps+' of '+steps));
    await nodes.first().click();
    assert(await explorer.locator('.workflow-prev').isDisabled());
+   await nodes.first().focus();
+   await page.keyboard.press('ArrowRight');
+   assert.equal(await nodes.nth(1).getAttribute('aria-pressed'),'true');
+   await page.keyboard.press('Home');
+   assert.equal(await nodes.first().getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('.reading-progress').count(),1);
+   assert(await page.locator('.copy-link').isVisible());
+   await page.locator('.copy-link').click();
+   await page.waitForFunction(()=>document.querySelector('.copy-status').textContent.length>0);
+   assert.match(await page.locator('.copy-status').innerText(),/Link copied|Copy the address/);
   }
   await page.goto(base);
   await page.locator('.filter[data-filter="software"]').click();

@@ -26,3 +26,12 @@
 .case-study figure{margin:18px 0}.case-study .figure img{width:100%;height:auto;object-fit:contain}
 @media(max-width:850px){.case-layout{grid-template-columns:minmax(0,1fr)}.case-outline{grid-row:1;position:static;padding:12px 0;border-left:0;border-bottom:1px solid var(--line)}.case-outline .section-index{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.case-outline .outline-label{margin-bottom:6px}.case-study .hero{padding:28px 0 20px!important;margin-bottom:8px}.case-study .panel{padding:21px 0}}
 @media(max-width:480px){.case-study .panel h2{font-size:23px}.case-study .evidence div{padding:12px 10px}.case-study .evidence div:first-child{padding-left:0}.case-study .case-nav a{font-size:11px;padding:5px 8px}.case-study .hero h1{font-size:36px}}
+
+/* V12.6 — reading and sharing controls */
+.reading-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:30;pointer-events:none;background:transparent}
+.reading-progress>div{width:100%;height:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0)}
+.copy-link{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 12px system-ui;border-radius:5px;cursor:pointer;margin:8px 8px 8px 0}
+.copy-link:hover{border-color:var(--accent);color:var(--accent)}
+.copy-status{font-size:12px;color:var(--muted);display:inline-block}
+@media(prefers-reduced-motion:no-preference){.copy-link{transition:background-color .16s,border-color .16s,color .16s}}
+@media print{.reading-progress,.copy-link,.copy-status{display:none!important}}

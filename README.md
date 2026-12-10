@@ -2,7 +2,7 @@
 
 Public site: https://sayenooo.github.io/
 
-Static HTML, CSS and JavaScript. No build step is required. The site contains 11 content pages: a homepage, six project case studies, HealthCar research demo, resume, visual showcase and academic achievements.
+Professional Edition (V12.7). Static HTML, CSS and JavaScript. No build step is required. The site contains 11 content pages: a homepage, six project case studies, HealthCar research demo, resume, visual showcase and academic achievements.
 
 ## Run locally
 
@@ -28,7 +28,11 @@ With the local HTTP server running, use a second terminal:
 node scripts/browser_check.mjs
 ```
 
-The static checks cover internal targets and anchors, page metadata, image alt text, sitemap coverage and JavaScript syntax. Browser smoke checks cover 11 routes at desktop and mobile widths, homepage filters, theme persistence, text CV availability, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
+The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 11 routes at desktop (1440 px) and mobile (390 px) widths, homepage search and filters, visual previews, grid/list layouts, theme persistence, text CV availability and printable resume layout, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
+
+## Design and maintenance
+
+The homepage uses `assets/home.css` and `assets/home.js`; the remaining pages share the palette and interaction styles in `assets/portfolio.css`. Case studies use shared layout and workflow assets. The site honors reduced-motion preferences. GitHub Actions runs the static and browser checks on the supported Ubuntu runner.
 
 ## Evidence and maintenance
 

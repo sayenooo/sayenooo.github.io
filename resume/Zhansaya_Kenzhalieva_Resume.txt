@@ -1,36 +1,39 @@
 ZHANSAYA KENZHALIEVA
-Junior Machine Learning / Software Engineering
+Junior ML Engineer / Software Engineer
 Almaty, Kazakhstan | dearsayaaa@gmail.com
 Portfolio: https://sayenooo.github.io/
 GitHub: https://github.com/sayenooo
 LinkedIn: https://www.linkedin.com/in/zhansaya-kenzhalieva-3aa95a450/
 
 PROFESSIONAL PROFILE
-Information Systems undergraduate focused on applied machine learning and Python software engineering. Experience developing reproducible EV research pipelines and secure backend APIs for a mobile team project. Seeking junior or internship opportunities in ML, AI and software engineering.
+Information Systems undergraduate focused on applied machine learning and Python software engineering. Developed EV research workflows for anomaly detection and forecasting, and contributed to secure backend architecture for a mobile team project. Experience with reproducible evaluation, data processing, REST APIs and database access control. Seeking junior or internship roles in ML, AI or backend engineering.
 
 TECHNICAL SKILLS
 Programming: Python, SQL, C++, Java
 Machine learning: scikit-learn, PyTorch, TensorFlow; classification, regression, anomaly detection, time-series forecasting
-Data analysis: pandas, NumPy, Matplotlib
+Data analysis: pandas, NumPy, Matplotlib; preprocessing and experimental evaluation
 Backend & tools: FastAPI, REST APIs, PostgreSQL, Supabase, Git, Docker, GitHub Actions, Linux
 
-SELECTED PROJECT EXPERIENCE
+SELECTED ENGINEERING PROJECTS
 HealthCar — EV Health Monitoring & Predictive Maintenance
 Independent ML research project · 2026–present
-- Developed Python data-processing and ML research workflows across five EV component domains using EV and laboratory datasets.
-- Evaluated anomaly detection, classification, regression and short-horizon forecasting against explicit baselines.
-- Built reproducible offline checks; documented 10 research studies and 10,957 source results in the scoped Linux archive scenario. Independent full-vehicle validation remains open.
+- Built Python data-processing and ML research workflows across battery, motor, inverter, thermal and charging domains.
+- Evaluated 10 research studies against task-specific baselines; NASA one-cycle SOH MAE was 0.4687 vs 0.5660 percentage points (17.2% lower).
+- Documented 10,957 source results in a scoped Linux archive scenario; independent physical-EV validation remains open.
+Case study: https://sayenooo.github.io/projects/ev-predictive-maintenance/
 
 ActivityMap — Social Activity Discovery Platform
 System Architect & Backend Developer · Team project, 2026
-- Designed backend architecture and implemented Python/FastAPI REST APIs for activity discovery, registration, messaging and organizer workflows.
-- Used PostgreSQL, Supabase Auth, JWT and row-level security to enforce data access and authorization.
-- Contributed to backend testing and integration with the React Native/Expo pre-release application.
+- Designed backend architecture and implemented FastAPI REST APIs for discovery, registration, messaging and organizer workflows.
+- Used PostgreSQL, Supabase Auth, JWT and row-level security for authorization; contributed to automated testing and React Native/Expo integration.
+- The candidate recorded 4,683/4,683 local regression tests before the Expo update; full post-update acceptance remains pending.
+Case study: https://sayenooo.github.io/projects/activitymap/
 
 Flight Trajectory Analysis
 Machine learning project · 2026
-- Contributed to trajectory preprocessing, HDBSCAN clustering and reproducible analysis of 309 accepted flights and 1,121,503 position points.
-- Compared 15 parameter configurations and documented four clusters and 14 noise flights for the working exploratory setting.
+- Contributed to trajectory preprocessing and HDBSCAN analysis of 309 accepted flights and 1,121,503 position points.
+- Evaluated 15 parameter configurations; the exploratory working setting contained four clusters and 14 noise flights.
+Case study: https://sayenooo.github.io/projects/flight-trajectory-analysis/
 
 ADDITIONAL EXPERIENCE
 Customer Service Specialist - Reception Administrator & Call Center Operator | May–September 2025

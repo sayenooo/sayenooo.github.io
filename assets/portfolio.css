@@ -28,3 +28,20 @@ img{max-width:100%}
 
 /* Professional workspace edition */
 .panel,.award,.figure-card{border-radius:6px!important}.case-nav a,.section-index a,.theme-toggle{border-radius:5px!important}.logo b,.logo span{color:var(--accent)}
+
+/* V12.6 — restrained feedback and motion. Never hide content for animation. */
+.button,.btn,.filter,.side-nav a,.preview-button,.view-options button,.theme-toggle,.case-nav a,.workflow-node,.workflow-controls button,.dialog-close{ -webkit-tap-highlight-color:transparent }
+.button:active,.btn:active,.filter:active,.preview-button:active,.view-options button:active,.theme-toggle:active,.workflow-controls button:active{filter:brightness(.94)}
+.button.secondary:hover,.btn.outline:hover,.filter:hover,.dialog-close:hover,.workflow-controls button:not(:disabled):hover{border-color:var(--accent);color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .button,.btn,.filter,.side-nav a,.preview-button,.view-options button,.theme-toggle,.case-nav a,.workflow-node,.workflow-controls button,.dialog-close,.capability,.figure-card{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,filter .16s ease}
+ .project,.project-footer a,.case-link{transition:border-color .18s ease,background-color .18s ease,color .18s ease}
+ .visual-dialog[open]{animation:portfolio-dialog-in .16s ease-out}
+ .visual-dialog[open]::backdrop{animation:portfolio-backdrop-in .16s ease-out}
+ .workflow-step.is-changing{animation:portfolio-step-in .16s ease-out}
+ .capability:hover{border-color:var(--accent)}
+ @keyframes portfolio-dialog-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes portfolio-backdrop-in{from{opacity:0}to{opacity:1}}
+ @keyframes portfolio-step-in{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
+@media print{.copy-link,.copy-status,.reading-progress{display:none!important}}

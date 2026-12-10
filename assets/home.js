@@ -18,3 +18,19 @@ gridView.addEventListener('click',()=>setView('grid'));listView.addEventListener
 const visualDialog=document.getElementById('visual-dialog'),visualContent=document.getElementById('visual-content');
 cards.forEach(card=>{card.querySelector('.preview-button').addEventListener('click',()=>{const media=card.querySelector('.project-media');const content=media.querySelector('img:not([hidden]), .architecture, .chart-visual, .linko-visual');visualContent.replaceChildren();if(content){const clone=content.cloneNode(true);if(clone.tagName==='IMG'){clone.removeAttribute('onerror');clone.loading='eager';clone.addEventListener('error',()=>{visualContent.textContent='Image unavailable. Please see the original source in the case study.'})}visualContent.append(clone)}else{visualContent.textContent='Visual unavailable. See the case study for source materials.'}document.getElementById('visual-title').textContent=card.querySelector('h3').textContent.replace('↗','').trim();document.getElementById('visual-caption').textContent=media.querySelector('.media-caption').textContent;document.getElementById('visual-case').href=card.querySelector('.case-link').href;visualDialog.showModal()})});visualDialog.addEventListener('click',e=>{if(e.target===visualDialog){const rect=visualDialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)visualDialog.close()}});
 
+
+/* User-triggered contact sharing. Report success only after clipboard resolves. */
+const contactFeedback=document.getElementById('contact-feedback');
+document.querySelectorAll('[data-copy-contact]').forEach(button=>{
+ button.addEventListener('click',async()=>{
+  const value=button.dataset.copyContact==='email'
+    ?document.querySelector('#contact a[href^="mailto:"]').getAttribute('href').slice(7)
+    :document.querySelector('link[rel="canonical"]').href;
+  try {
+   await navigator.clipboard.writeText(value);
+   contactFeedback.textContent=button.dataset.copyContact==='email'?'Email copied.':'Portfolio link copied.';
+  } catch {
+   contactFeedback.textContent='Copy manually: '+value;
+  }
+ });
+});

@@ -67,6 +67,13 @@ try {
    assert(await page.locator('#project-grid').evaluate(el=>el.classList.contains('list-view')));
    await page.locator('#grid-view').click();
   }
+  assert.equal(await page.locator('.recruiter-actions a').count(),4);
+  assert.equal(await page.locator('.recruiter-actions a[download]').getAttribute('href'),'resume/Zhansaya_Kenzhalieva_Resume.txt');
+  await page.locator('[data-copy-contact="portfolio"]').click();
+  await page.waitForFunction(()=>document.querySelector('#contact-feedback').textContent.length>0);
+  assert.match(await page.locator('#contact-feedback').innerText(),/Portfolio link copied|Copy manually: https:\/\/sayenooo\.github\.io\//);
+  await page.locator('[data-copy-contact="email"]').click();
+  await page.waitForFunction(()=>/Email copied|Copy manually: dearsayaaa@gmail\.com/.test(document.querySelector('#contact-feedback').textContent));
   await page.locator('.theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.goto(base+'resume/');

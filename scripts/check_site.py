@@ -11,10 +11,16 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.path=path
         self.ids=[]; self.refs=[]; self.h1=0; self.errors=[]; self.description=False; self.canonical=None; self.title=False; self.scripts=[]; self.in_script=False; self.buf=[]
+        self.language=False; self.viewport=False; self.controls=[]; self.skip_links=0
         self.feed(path.read_text(encoding="utf-8"))
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
         if a.get("id"): self.ids.append(a["id"])
+        if tag=="html" and a.get("lang"): self.language=True
+        if tag=="meta" and a.get("name")=="viewport": self.viewport=True
+        if a.get("aria-controls"): self.controls.extend(a["aria-controls"].split())
+        if tag=="a" and "skip" in a.get("class","").split() and a.get("href","").startswith("#"): self.skip_links+=1
+        if tag=="a" and a.get("target")=="_blank" and "noopener" not in a.get("rel","").split(): self.errors.append("external link lacks noopener")
         if tag=="h1": self.h1+=1
         if tag=="title": self.title=True
         if tag=="meta" and a.get("name")=="description" and a.get("content"): self.description=True
@@ -35,6 +41,9 @@ for p,page in pages.items():
     rel=p.relative_to(ROOT).as_posix()
     expected=BASE+rel.removesuffix("index.html")
     if page.h1!=1 or not page.title or not page.description or page.canonical!=expected: errors.append(f"{rel}: metadata or h1")
+    if not page.language or not page.viewport or not page.skip_links: errors.append(f"{rel}: missing language, viewport or skip link")
+    for control in page.controls:
+        if control not in page.ids: errors.append(f"{rel}: aria-controls target missing: {control}")
     for k,n in Counter(page.ids).items():
         if n>1: errors.append(f"{rel}: duplicate id {k}")
     errors.extend(f"{rel}: {e}" for e in page.errors)

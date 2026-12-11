@@ -1,0 +1,27 @@
+name: ML network boundary acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/model-serving/network_gate.py'
+      - 'labs/model-serving/test_network_gate.py'
+      - 'labs/model-serving/app.py'
+      - 'labs/model-serving/requirements.txt'
+      - '.github/workflows/ml-network-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r labs/model-serving/requirements.txt httpx==0.28.1
+      - run: pip check
+      - run: |
+          cd labs/model-serving
+          python -m unittest -v test_network_gate test_service

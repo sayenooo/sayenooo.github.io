@@ -503,11 +503,61 @@
       "id": "model-calibration",
       "title": "Confidence calibration and selective prediction",
       "source": "model-calibration/README.md",
+      "receipt": "model-calibration/reports/calibration-20261212.json",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Clean scaled ECE",
+          "path": [
+            "results",
+            "clean",
+            "scaled",
+            "metrics",
+            "ece"
+          ],
+          "format": "percent",
+          "value": 0.012799235299161726
+        },
+        {
+          "name": "Shift scaled ECE",
+          "path": [
+            "results",
+            "shift",
+            "scaled",
+            "metrics",
+            "ece"
+          ],
+          "format": "percent",
+          "value": 0.24928041258118952
+        },
+        {
+          "name": "Shift accepted risk",
+          "path": [
+            "results",
+            "shift",
+            "scaled",
+            "selective",
+            "risk"
+          ],
+          "format": "percent",
+          "value": 0.41012329656067487
+        }
+      ],
+      "scope": "Clean calibration barely changes ECE; shift remains severe. Same-dataset holdout.",
+      "run_id": 48848968988
+    },
+    {
+      "id": "explainable-ai",
+      "title": "Attribution faithfulness",
+      "source": "explainable-ai/README.md",
       "receipt": null,
       "run_path": null,
       "status": "pending",
       "metrics": [],
-      "scope": "Fixed corruption sensitivity and calibration-only threshold fitting; first execution pending."
+      "scope": "IG, Grad-CAM, exact grouped Shapley; first evaluation pending."
     }
   ]
 }

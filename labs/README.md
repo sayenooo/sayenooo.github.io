@@ -18,8 +18,8 @@ A source-linked index of AI-assisted experiments, reproducible protocols and eng
 | [DistributedDataParallel parity](distributed-training/README.md) | Maximum parameter difference **2.384e-7**; Exact rank equality **true** · [receipt](distributed-training/reports/ddp-20261212.json) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48845260291) | Two CPU Gloo processes; no GPU scaling or speedup. |
 | [Bounded LLM tool use](tool-agent/README.md) | Agent correct **0**; Direct correct **5**; Tasks **12** · [receipt](tool-agent/reports/agent-20261212.json) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48843529053) | V1 failed every task; [v2 receipt](tool-agent/reports/schema-agent-20261212.json): 1/12 known, 0/8 new. [V3 receipt](tool-agent/reports/staged-agent-20261212.json): 8/28 vs deterministic 28/28. Task quality inadequate. |
 | [Frozen ImageNet feature transfer](transfer-learning/README.md) | Random feature accuracy **31.65%**; ImageNet feature accuracy **73.45%** · [receipt](transfer-learning/reports/transfer-20261212.json) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48846174285) | 2,000 held-out CIFAR-10 images; frozen feature transfer, not end-to-end fine-tuning. |
-
-| [Confidence calibration and selective prediction](model-calibration/README.md) | First evaluation pending | Fixed corruption sensitivity; calibration-only temperature and threshold fitting. |
+| [Confidence calibration and selective prediction](model-calibration/README.md) | Clean ECE **1.28%**; shifted ECE **24.93%**; shifted accepted risk **41.01%** · [receipt](model-calibration/reports/calibration-20261212.json) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48848968988) | Calibration did not resolve shift. |
+| [Attribution faithfulness](explainable-ai/README.md) | First evaluation pending | IG, Grad-CAM and exact grouped Shapley; fixed region deletion. |
 
 ## Reproduction and evidence rules
 

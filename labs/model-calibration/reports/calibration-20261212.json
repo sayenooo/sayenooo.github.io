@@ -1,0 +1,208 @@
+{
+  "scope": "Fashion-MNIST disjoint train/calibration/holdout within official training partition; synthetic corruption sensitivity, not external validation",
+  "torch": "2.6.0+cpu",
+  "seed": 42,
+  "sizes": [
+    12000,
+    3000,
+    3000
+  ],
+  "split_sha256": [
+    "476c3b7096d9864b8fdbc034c849c1d127b2ad9586f9ceb0726c4d794e093536",
+    "de95017cf227d273d619a5df1edf25ad03d0bdcfd7a87c8bd6afe7b1ebb9b7b7",
+    "1f8ee475584ca0833b8365fa4412c467bb424110c5d0ef95bdb9de53f8203390"
+  ],
+  "data_sha256": {
+    "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+    "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+    "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+    "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+  },
+  "weights_sha256": "63f4af429e76fb538f82910020f2257826a5d2afc790a1f67fd59fb650a07586",
+  "temperature": 1.0082207146892421,
+  "settings": {
+    "epochs": 6,
+    "bins": 15,
+    "calibration_target_coverage": 0.8,
+    "shift_right_pixels": 3,
+    "dim_factor": 0.5,
+    "noise_sd": 0.15,
+    "noise_seed": 20261212
+  },
+  "calibration": {
+    "raw": {
+      "metrics": {
+        "n": 3000,
+        "accuracy": 0.8433333333333334,
+        "mean_confidence": 0.8486121192468696,
+        "nll": 0.4158135170092559,
+        "brier": 0.21998450097496508,
+        "ece": 0.018196435482099156
+      },
+      "selective": {
+        "threshold": 0.6744194680387882,
+        "accepted": 2400,
+        "coverage": 0.8,
+        "risk": 0.07958333333333334
+      }
+    },
+    "scaled": {
+      "metrics": {
+        "n": 3000,
+        "accuracy": 0.8433333333333334,
+        "mean_confidence": 0.8473021804295688,
+        "nll": 0.415796932572803,
+        "brier": 0.21995939147006371,
+        "ece": 0.01639758143498687
+      },
+      "selective": {
+        "threshold": 0.6721228312340042,
+        "accepted": 2400,
+        "coverage": 0.8,
+        "risk": 0.08
+      }
+    }
+  },
+  "results": {
+    "clean": {
+      "raw": {
+        "metrics": {
+          "n": 3000,
+          "accuracy": 0.8353333333333334,
+          "mean_confidence": 0.8435964508895322,
+          "nll": 0.43801068076990807,
+          "brier": 0.23157019004810436,
+          "ece": 0.012905394708330636
+        },
+        "selective": {
+          "threshold": 0.6744194680387882,
+          "accepted": 2342,
+          "coverage": 0.7806666666666666,
+          "risk": 0.0802732707087959
+        }
+      },
+      "scaled": {
+        "metrics": {
+          "n": 3000,
+          "accuracy": 0.8353333333333334,
+          "mean_confidence": 0.842275694912136,
+          "nll": 0.437904467048098,
+          "brier": 0.23150206252434521,
+          "ece": 0.012799235299161726
+        },
+        "selective": {
+          "threshold": 0.6721228312340042,
+          "accepted": 2339,
+          "coverage": 0.7796666666666666,
+          "risk": 0.07994869602394186
+        }
+      }
+    },
+    "shift": {
+      "raw": {
+        "metrics": {
+          "n": 3000,
+          "accuracy": 0.42766666666666664,
+          "mean_confidence": 0.6790213843124719,
+          "nll": 1.957249081266746,
+          "brier": 0.7828973192264157,
+          "ece": 0.2513547176458053
+        },
+        "selective": {
+          "threshold": 0.6744194680387882,
+          "accepted": 1545,
+          "coverage": 0.515,
+          "risk": 0.4110032362459547
+        }
+      },
+      "scaled": {
+        "metrics": {
+          "n": 3000,
+          "accuracy": 0.42766666666666664,
+          "mean_confidence": 0.6769470792478562,
+          "nll": 1.9485838022444393,
+          "brier": 0.7812616299961651,
+          "ece": 0.24928041258118952
+        },
+        "selective": {
+          "threshold": 0.6721228312340042,
+          "accepted": 1541,
+          "coverage": 0.5136666666666667,
+          "risk": 0.41012329656067487
+        }
+      }
+    },
+    "dim": {
+      "raw": {
+        "metrics": {
+          "n": 3000,
+          "accuracy": 0.839,
+          "mean_confidence": 0.7393137984236502,
+          "nll": 0.4964749863724997,
+          "brier": 0.2464312765899588,
+          "ece": 0.09968620157634978
+        },
+        "selective": {
+          "threshold": 0.6744194680387882,
+          "accepted": 1833,
+          "coverage": 0.611,
+          "risk": 0.03436988543371522
+        }
+      },
+      "scaled": {
+        "metrics": {
+          "n": 3000,
+          "accuracy": 0.839,
+          "mean_confidence": 0.7371894477112487,
+          "nll": 0.498481230904541,
+          "brier": 0.24712284145065103,
+          "ece": 0.10181055228875119
+        },
+        "selective": {
+          "threshold": 0.6721228312340042,
+          "accepted": 1829,
+          "coverage": 0.6096666666666667,
+          "risk": 0.03389830508474576
+        }
+      }
+    },
+    "noise": {
+      "raw": {
+        "metrics": {
+          "n": 3000,
+          "accuracy": 0.791,
+          "mean_confidence": 0.7979912864305085,
+          "nll": 0.5343889142580981,
+          "brier": 0.27969060524500605,
+          "ece": 0.02335452194653111
+        },
+        "selective": {
+          "threshold": 0.6744194680387882,
+          "accepted": 2122,
+          "coverage": 0.7073333333333334,
+          "risk": 0.08576814326107446
+        }
+      },
+      "scaled": {
+        "metrics": {
+          "n": 3000,
+          "accuracy": 0.791,
+          "mean_confidence": 0.7963416246672544,
+          "nll": 0.5345448492972299,
+          "brier": 0.2796573097362278,
+          "ece": 0.02597423673393354
+        },
+        "selective": {
+          "threshold": 0.6721228312340042,
+          "accepted": 2118,
+          "coverage": 0.706,
+          "risk": 0.08498583569405099
+        }
+      }
+    }
+  },
+  "run_id": 48848968988,
+  "job_id": 150208929010,
+  "revision": "5ea68643d14b696aaa8aa316e5b602929263da74",
+  "receipt_scope": "Aggregate CI log; full reliability bins and weights retained in workflow artifact"
+}

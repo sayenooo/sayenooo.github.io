@@ -64,3 +64,9 @@ The lifecycle smoke test fits two distinct logistic regression models (C=1 and C
 python labs/mlops/lifecycle_smoke.py --output lifecycle-receipt.json
 ```
 The lifecycle receipt is retained in CI only after the test succeeds. Public hosting remains outside the current local release scope.
+
+## Accepted local engineering release v0.4
+
+[Lifecycle and training CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48818171433) · [Container CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48818171440) · [Retained receipts](reports/lifecycle-container-20261211.json).
+
+13 unit tests, both fitted versions' validation gates, restart-based A→B→A rollback, and 20 concurrent HTTP requests passed. Drift diagnostic: 0/13 features flagged on unmodified validation and only alcohol flagged after the synthetic shift (KS=1). This is not live drift validation. The container produced a different model ID than the host training run; numerical equivalence across the two environments was not established. The container's own integrity and HTTP checks passed. Local prototype accepted, not public cloud or production deployment.

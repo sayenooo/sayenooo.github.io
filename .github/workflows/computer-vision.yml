@@ -1,0 +1,30 @@
+name: Fashion MNIST computer vision benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/computer-vision/**'
+      - '.github/workflows/computer-vision.yml'
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1
+      - run: python -m unittest discover -s labs/computer-vision -p 'test_*.py'
+      - run: python labs/computer-vision/experiment.py --data /tmp/fashion-data --out /tmp/fashion-artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fashion-mnist-models-and-report
+          path: /tmp/fashion-artifacts/

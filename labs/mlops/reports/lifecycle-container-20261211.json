@@ -1,0 +1,235 @@
+{
+  "commit": "ae109e4a7346416131ec2c95cb3106d78b6b8a82",
+  "trainingRun": 48818171433,
+  "containerRun": 48818171440,
+  "lifecycle": {
+    "status": "pass",
+    "scope": "Local HTTP activation and restart rollback; two genuinely fitted models, validation-only gate; no fresh test evaluation or external deployment",
+    "versions": [
+      {
+        "model_id": "8d59b8f05aaaf881c43f16f56c41b78a0ce20573681cfffeba98a2f03c437043",
+        "C": 1,
+        "validation": {
+          "accuracy": 1,
+          "macro_f1": 1
+        }
+      },
+      {
+        "model_id": "ccf0925cb7dde2afe91e6e9a95a07c39d77449b07b7b57bcd3cf7e345a4160e7",
+        "C": 0.3,
+        "validation": {
+          "accuracy": 1,
+          "macro_f1": 1
+        }
+      }
+    ],
+    "served_sequence": [
+      "8d59b8f05aaaf881c43f16f56c41b78a0ce20573681cfffeba98a2f03c437043",
+      "ccf0925cb7dde2afe91e6e9a95a07c39d77449b07b7b57bcd3cf7e345a4160e7",
+      "8d59b8f05aaaf881c43f16f56c41b78a0ce20573681cfffeba98a2f03c437043"
+    ],
+    "prediction_changed": true,
+    "rollback_prediction_exact": true
+  },
+  "drift": {
+    "scope": "Historical validation batch versus train reference, and synthetic alcohol perturbation; no production drift claim",
+    "unmodified": {
+      "reference_rows": 106,
+      "batch_rows": 36,
+      "method": "two-sample asymptotic KS, Bonferroni alpha 0.05 and minimum KS 0.2",
+      "per_feature_alpha": 0.0038461538461538464,
+      "flagged": [],
+      "features": [
+        {
+          "feature": "alcohol",
+          "ks_statistic": 0.08438155136268344,
+          "p_value": 0.9818891739316701,
+          "flag": false
+        },
+        {
+          "feature": "malic_acid",
+          "ks_statistic": 0.10901467505241089,
+          "p_value": 0.8711899953148179,
+          "flag": false
+        },
+        {
+          "feature": "ash",
+          "ks_statistic": 0.11740041928721173,
+          "p_value": 0.8094191468644085,
+          "flag": false
+        },
+        {
+          "feature": "alcalinity_of_ash",
+          "ks_statistic": 0.16299790356394128,
+          "p_value": 0.42476956227943086,
+          "flag": false
+        },
+        {
+          "feature": "magnesium",
+          "ks_statistic": 0.11792452830188682,
+          "p_value": 0.8052676315019107,
+          "flag": false
+        },
+        {
+          "feature": "total_phenols",
+          "ks_statistic": 0.12054507337526199,
+          "p_value": 0.7840983572356629,
+          "flag": false
+        },
+        {
+          "feature": "flavanoids",
+          "ks_statistic": 0.129454926624738,
+          "p_value": 0.708319923159195,
+          "flag": false
+        },
+        {
+          "feature": "nonflavanoid_phenols",
+          "ks_statistic": 0.11006289308176109,
+          "p_value": 0.86400881624618,
+          "flag": false
+        },
+        {
+          "feature": "proanthocyanins",
+          "ks_statistic": 0.10482180293501048,
+          "p_value": 0.8981395015788424,
+          "flag": false
+        },
+        {
+          "feature": "color_intensity",
+          "ks_statistic": 0.08805031446540881,
+          "p_value": 0.9728873829475047,
+          "flag": false
+        },
+        {
+          "feature": "hue",
+          "ks_statistic": 0.15094339622641512,
+          "p_value": 0.521204521168193,
+          "flag": false
+        },
+        {
+          "feature": "od280/od315_of_diluted_wines",
+          "ks_statistic": 0.16299790356394128,
+          "p_value": 0.42476956227943086,
+          "flag": false
+        },
+        {
+          "feature": "proline",
+          "ks_statistic": 0.10220125786163514,
+          "p_value": 0.9134343663759361,
+          "flag": false
+        }
+      ]
+    },
+    "synthetic_shift": {
+      "reference_rows": 106,
+      "batch_rows": 36,
+      "method": "two-sample asymptotic KS, Bonferroni alpha 0.05 and minimum KS 0.2",
+      "per_feature_alpha": 0.0038461538461538464,
+      "flagged": [
+        "alcohol"
+      ],
+      "features": [
+        {
+          "feature": "alcohol",
+          "ks_statistic": 1,
+          "p_value": 0,
+          "flag": true
+        },
+        {
+          "feature": "malic_acid",
+          "ks_statistic": 0.10901467505241089,
+          "p_value": 0.8711899953148179,
+          "flag": false
+        },
+        {
+          "feature": "ash",
+          "ks_statistic": 0.11740041928721173,
+          "p_value": 0.8094191468644085,
+          "flag": false
+        },
+        {
+          "feature": "alcalinity_of_ash",
+          "ks_statistic": 0.16299790356394128,
+          "p_value": 0.42476956227943086,
+          "flag": false
+        },
+        {
+          "feature": "magnesium",
+          "ks_statistic": 0.11792452830188682,
+          "p_value": 0.8052676315019107,
+          "flag": false
+        },
+        {
+          "feature": "total_phenols",
+          "ks_statistic": 0.12054507337526199,
+          "p_value": 0.7840983572356629,
+          "flag": false
+        },
+        {
+          "feature": "flavanoids",
+          "ks_statistic": 0.129454926624738,
+          "p_value": 0.708319923159195,
+          "flag": false
+        },
+        {
+          "feature": "nonflavanoid_phenols",
+          "ks_statistic": 0.11006289308176109,
+          "p_value": 0.86400881624618,
+          "flag": false
+        },
+        {
+          "feature": "proanthocyanins",
+          "ks_statistic": 0.10482180293501048,
+          "p_value": 0.8981395015788424,
+          "flag": false
+        },
+        {
+          "feature": "color_intensity",
+          "ks_statistic": 0.08805031446540881,
+          "p_value": 0.9728873829475047,
+          "flag": false
+        },
+        {
+          "feature": "hue",
+          "ks_statistic": 0.15094339622641512,
+          "p_value": 0.521204521168193,
+          "flag": false
+        },
+        {
+          "feature": "od280/od315_of_diluted_wines",
+          "ks_statistic": 0.16299790356394128,
+          "p_value": 0.42476956227943086,
+          "flag": false
+        },
+        {
+          "feature": "proline",
+          "ks_statistic": 0.10220125786163514,
+          "p_value": 0.9134343663759361,
+          "flag": false
+        }
+      ]
+    }
+  },
+  "container": {
+    "status": "pass",
+    "model_id": "a42970bfaadca7258d4a05980cc9c16eef71410116d4900c0256a80d3557040d",
+    "concurrent_requests": 20,
+    "metrics": {
+      "predictions": 22,
+      "invalid_predictions": 1,
+      "range_flagged": 1,
+      "latency_ms_sum": 1.6497350000008737
+    },
+    "checks": [
+      "health",
+      "schema",
+      "probability_normalization",
+      "schema_rejection",
+      "unknown_feature_rejection",
+      "range_flag",
+      "parallel_predictions",
+      "counter_consistency"
+    ]
+  },
+  "limitation": "Container-trained model ID differs from host-trained ID; cross-environment artifact byte equality is not established."
+}

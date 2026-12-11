@@ -611,11 +611,81 @@
       "id": "data-centric-ai",
       "title": "Data quality and sample budget",
       "source": "data-centric-ai/README.md",
-      "receipt": null,
-      "run_path": null,
-      "status": "pending",
-      "metrics": [],
-      "scope": "Six controlled data conditions, five paired training draws; first execution pending."
+      "receipt": "data-centric-ai/reports/data-centric-20261212.json",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "small_clean mean accuracy",
+          "path": [
+            "results",
+            "small_clean",
+            "accuracy",
+            "mean"
+          ],
+          "format": "percent",
+          "value": 0.9225925925925926
+        },
+        {
+          "name": "balanced_clean mean accuracy",
+          "path": [
+            "results",
+            "balanced_clean",
+            "accuracy",
+            "mean"
+          ],
+          "format": "percent",
+          "value": 0.9640740740740741
+        },
+        {
+          "name": "imbalanced mean accuracy",
+          "path": [
+            "results",
+            "imbalanced",
+            "accuracy",
+            "mean"
+          ],
+          "format": "percent",
+          "value": 0.9166666666666666
+        },
+        {
+          "name": "imbalanced_weighted mean accuracy",
+          "path": [
+            "results",
+            "imbalanced_weighted",
+            "accuracy",
+            "mean"
+          ],
+          "format": "percent",
+          "value": 0.9299999999999999
+        },
+        {
+          "name": "noisy_labels mean accuracy",
+          "path": [
+            "results",
+            "noisy_labels",
+            "accuracy",
+            "mean"
+          ],
+          "format": "percent",
+          "value": 0.8133333333333334
+        },
+        {
+          "name": "oracle_half_repair mean accuracy",
+          "path": [
+            "results",
+            "oracle_half_repair",
+            "accuracy",
+            "mean"
+          ],
+          "format": "percent",
+          "value": 0.8685185185185185
+        }
+      ],
+      "scope": "540 held-out digits; five paired draws, simulated noise and idealized repair; no external validation.",
+      "run_id": 48851079033
     }
   ]
 }

@@ -1,0 +1,86 @@
+{
+  "scope": "Frozen SST-2 model on balanced IMDb test subset; external dataset transfer, not proof of pretraining or substring independence",
+  "source_run": 48847872585,
+  "source_artifact": 16557184999,
+  "archive_sha256": "21e26974f68ac1e06105d4c9e037529a686c096c72b94efa101aa8924d291628",
+  "adapter_sha256": "918a8346033cf4d463beab21751a7031a7fd5a329242401a6a0ab64a984f249b",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "model_revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "dataset": "stanfordnlp/imdb",
+  "dataset_revision": "610bdae015434d0a02e81468da0abb51c2164bc8",
+  "parquet_sha256": "b52e26e2f872d282ffac460bf9770b25ac6f102cda0e6ca7158df98c94e8b3da",
+  "source_dataset_revision": "8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb",
+  "source_tfidf_C": 10,
+  "n": 256,
+  "seed": 20261212,
+  "exact_normalized_full_text_exclusion": true,
+  "review_token_budget": 75,
+  "truncated_reviews": 247,
+  "results": {
+    "base": {
+      "n": 256,
+      "accuracy": 0.50390625,
+      "macro_f1": 0.34195559333697656,
+      "cross_entropy": 1.064066044708156,
+      "confusion_matrix": [
+        [
+          128,
+          0
+        ],
+        [
+          127,
+          1
+        ]
+      ],
+      "positive_recall": 0.0078125,
+      "negative_recall": 1
+    },
+    "frozen_lora": {
+      "n": 256,
+      "accuracy": 0.79296875,
+      "macro_f1": 0.7924334909051969,
+      "cross_entropy": 0.47121238182257524,
+      "confusion_matrix": [
+        [
+          95,
+          33
+        ],
+        [
+          20,
+          108
+        ]
+      ],
+      "positive_recall": 0.84375,
+      "negative_recall": 0.7421875
+    },
+    "source_tfidf": {
+      "n": 256,
+      "accuracy": 0.625,
+      "macro_f1": 0.586624503801386,
+      "cross_entropy": 0.6196910277919628,
+      "confusion_matrix": [
+        [
+          119,
+          9
+        ],
+        [
+          87,
+          41
+        ]
+      ],
+      "positive_recall": 0.3203125,
+      "negative_recall": 0.9296875
+    }
+  },
+  "paired_lora_minus_base": {
+    "mean": 0.2890625,
+    "bootstrap95": [
+      0.20302734375,
+      0.37109375
+    ]
+  },
+  "run_id": 48850526534,
+  "job_id": 150214421689,
+  "revision": "b0bfee38e7292cc2a186d2167a0dcc31518a75fa",
+  "receipt_scope": "Aggregate CI log; per-example predictions retained in workflow artifact"
+}

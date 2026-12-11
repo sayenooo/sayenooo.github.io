@@ -168,7 +168,7 @@
       "title": "Parameter-efficient LM adaptation",
       "source": "lora-sentiment/README.md",
       "receipt": "lora-sentiment/reports/lora-optimization-20261212.json",
-      "scope": "Fresh 256-example SST-2 validation subset excluding v1 examples; v1 weak results retained separately. No external validation.",
+      "scope": "Fresh SST-2 subset: v2 86.72%; frozen v2 adapter on separate IMDb subset 79.30% vs base 50.39%. See v3 receipt; input truncation and pretraining overlap caveats.",
       "run_path": [
         "run_id"
       ],

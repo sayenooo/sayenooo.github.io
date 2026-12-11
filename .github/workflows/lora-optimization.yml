@@ -1,0 +1,39 @@
+name: LoRA validation-selected optimization
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/lora-sentiment/optimize.py'
+      - 'labs/lora-sentiment/test_optimize.py'
+      - 'labs/lora-sentiment/experiment.py'
+      - '.github/workflows/lora-optimization.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adapt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+    defaults:
+      run:
+        working-directory: labs/lora-sentiment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.1 peft==0.17.1 pyarrow==20.0.0 scikit-learn==1.6.1
+      - run: python test_split.py
+      - run: python test_optimize.py
+      - run: python optimize.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lora-optimization-evidence
+          path: |
+            labs/lora-sentiment/artifacts-v2/report.json
+            labs/lora-sentiment/artifacts-v2/selected-adapter/

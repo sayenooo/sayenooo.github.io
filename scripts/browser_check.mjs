@@ -172,10 +172,9 @@ try {
   if(viewport.width<=600)assert.equal(await page.locator('.navmenu').getAttribute('aria-expanded'),'false');
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
   await page.waitForFunction(()=>!document.querySelector('.back-top').hidden);
-  assert(await page.locator('.reading-progress').evaluate(el=>el.style.transform==='scaleX(1)'));
+  await page.waitForFunction(()=>Math.abs(scrollY-(document.documentElement.scrollHeight-innerHeight))<2 && Number(document.querySelector('.reading-progress').style.transform.match(/scaleX\(([^)]+)\)/)?.[1])>.999);
   await page.locator('.back-top').click();
-  await page.waitForFunction(()=>scrollY===0);
-  assert(await page.locator('.back-top').evaluate(el=>el.hidden));
+  await page.waitForFunction(()=>scrollY===0 && document.querySelector('.back-top').hidden && document.querySelector('.reading-progress').style.transform==='scaleX(0)');
   assert.equal(await page.locator('.reveal-ready').count(),0,'Reduced motion disables reveals');
   if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-final.png'});
   await page.goto(base);

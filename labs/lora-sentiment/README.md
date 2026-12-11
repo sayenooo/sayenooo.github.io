@@ -1,0 +1,17 @@
+# LoRA sentiment adaptation — pretrained SmolLM2
+
+AI-assisted research lab: adapt [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) at a fixed model revision using PEFT LoRA (rank 8, alpha 16, q/v projections only). Base weights frozen; no quantization or QLoRA. Compare base and adapter on identical held-out examples using a constrained A/B sentiment decision from next-token logits, not free-form instruction generation.
+
+[Stanford SST-2](https://huggingface.co/datasets/stanfordnlp/sst2), pinned dataset revision. Dataset license is unspecified on its card; use only for this research evaluation and do not redistribute text. Fixed balanced 256 training and 64 development examples from train; 256 examples from official validation for final scoring. Exact normalized sentence duplicates excluded across splits, all official validation sentences excluded from train/dev. This is a subset benchmark, not official full SST-2 or proof of independence from foundation-model pretraining. Retain IDs and aggregate results, not raw sentences.
+
+Two fixed epochs, batch 8, CPU float32, maximum 96 input tokens, label-only two-class cross entropy. Select by development cross entropy, no final evaluation before selection. Report base/adapted accuracy, macro F1, CE, confusion matrix, trainable parameters, and base freeze check. Compare balanced majority baseline 50%. One split test and runtime integrity assertions. No improvement guaranteed.
+
+```bash
+cd labs/lora-sentiment
+pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+pip install transformers==4.57.1 peft==0.17.1 pyarrow==20.0.0
+python test_split.py
+python experiment.py
+```
+
+[CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/lora-sentiment.yml). Initial execution pending. Only the adapter and report are retained on successful CI.

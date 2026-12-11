@@ -1,0 +1,36 @@
+name: Pretrained LM LoRA sentiment adaptation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/lora-sentiment/**'
+      - '.github/workflows/lora-sentiment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adapt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+    defaults:
+      run:
+        working-directory: labs/lora-sentiment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.1 peft==0.17.1 pyarrow==20.0.0
+      - run: python test_split.py
+      - run: python experiment.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lora-sentiment-evidence
+          path: |
+            labs/lora-sentiment/artifacts/report.json
+            labs/lora-sentiment/artifacts/adapter/

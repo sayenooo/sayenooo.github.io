@@ -14,3 +14,7 @@ python experiment.py
 ```
 
 [Training CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/tiny-gpt.yml). Initial run pending. Not a deployable assistant or large language model at scale.
+
+## Verified result
+
+[Successful CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48840318809) · [Retained receipt](reports/tiny-gpt-20261212.json). Five tests passed; 120,576 parameters; 600 steps. On 111,488 identical held-out target bytes, GPT perplexity 11.3496 vs bigram 12.3315 (7.96% lower), accuracy 30.02% vs 26.48%. Generation is largely incoherent and retained in the report. No external language-model quality claim.

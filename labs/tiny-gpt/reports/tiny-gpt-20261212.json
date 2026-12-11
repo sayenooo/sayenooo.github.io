@@ -1,0 +1,79 @@
+{
+  "scope": "Within-corpus byte prediction, not independent external validation",
+  "torch": "2.10.0+cpu",
+  "seed": 42,
+  "corpus_revision": "6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e",
+  "git_blob_sha": "7dcb3a2d4cc3b48b6283dd46870bfeb78f88aac9",
+  "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "split_bytes": [
+    892315,
+    111539,
+    111540
+  ],
+  "split_sha256": [
+    "8564bb90b6305620187b212d62ee40694e1b3639401878b3fdc4ec395016ec4a",
+    "ef3b6eb3897a96dde32bc0b42686ea22f84dbf93746e611936b431d2a9524fac",
+    "c54f3753a4e6e3c3d1759212815a7caf826e68a33021b25312984400bed40a1f"
+  ],
+  "context_bytes": 64,
+  "parameters": 120576,
+  "steps": 600,
+  "batch_size": 32,
+  "selected_step": 600,
+  "selection": "validation cross entropy",
+  "bigram_test": {
+    "target_bytes": 111488,
+    "cross_entropy_nats": 2.5121603614290327,
+    "perplexity_per_byte": 12.331541892037134,
+    "bits_per_byte": 3.6242812953514916,
+    "accuracy": 0.2647908295063146
+  },
+  "gpt_test": {
+    "target_bytes": 111488,
+    "cross_entropy_nats": 2.429184264348377,
+    "perplexity_per_byte": 11.349620013138894,
+    "bits_per_byte": 3.5045720915809087,
+    "accuracy": 0.3002385907003444
+  },
+  "history": [
+    {
+      "step": 200,
+      "last_train_batch_loss": 2.7078380584716797,
+      "target_bytes": 111488,
+      "cross_entropy_nats": 2.7287391789608244,
+      "perplexity_per_byte": 15.313567175353786,
+      "bits_per_byte": 3.936738481366203,
+      "accuracy": 0.24186459529276694
+    },
+    {
+      "step": 400,
+      "last_train_batch_loss": 2.568108081817627,
+      "target_bytes": 111488,
+      "cross_entropy_nats": 2.556213602269695,
+      "perplexity_per_byte": 12.886929778457183,
+      "bits_per_byte": 3.6878366874474025,
+      "accuracy": 0.269804822043628
+    },
+    {
+      "step": 600,
+      "last_train_batch_loss": 2.362759828567505,
+      "target_bytes": 111488,
+      "cross_entropy_nats": 2.4477492659839233,
+      "perplexity_per_byte": 11.562293763207766,
+      "bits_per_byte": 3.5313557273746063,
+      "accuracy": 0.2949913892078071
+    }
+  ],
+  "generation_settings": {
+    "prompt": "ROMEO:\n",
+    "new_bytes": 160,
+    "temperature": 0.8,
+    "top_k": 20,
+    "seed": 123
+  },
+  "generation_sample": "ROMEO:\nBeay mand wil cour der to of he werend owillearou rom s my th din ivonchengop ngus\nAn whir thaver t he aneino orshitr I mer oreoush h hepalie.\nLAn, tit omalong ",
+  "weights_sha256": "2b8820d5ff82e98d0b12a97d05c517f5b958d8e5535027c660b72f82cf6427d5",
+  "run_id": 48840318809,
+  "job_id": 150178204142,
+  "revision": "6ea09af508d619fe21cb941a57f7922f445a41a3"
+}

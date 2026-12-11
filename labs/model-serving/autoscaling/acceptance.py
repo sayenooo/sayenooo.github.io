@@ -14,11 +14,13 @@ def until(fn,timeout):
         if value:return value,time.monotonic()-start
         time.sleep(3)
     raise AssertionError("condition timed out")
-def status():
-    h=obj("get","hpa","ml-stable")["status"]
-    d=obj("get","deployment","ml-stable")["status"]
-    cpu=next((m["resource"]["current"].get("averageUtilization") for m in h.get("currentMetrics",[]) if m.get("resource",{}).get("name")=="cpu"),None)
+def parse_status(h,d):
+    # HPA may expose currentMetrics: null before the first successful sample.
+    metrics=h.get("currentMetrics") or []
+    cpu=next(((m.get("resource") or {}).get("current",{}).get("averageUtilization") for m in metrics if (m.get("resource") or {}).get("name")=="cpu"),None)
     return dict(current=h.get("currentReplicas",0),desired=h.get("desiredReplicas",0),ready=d.get("readyReplicas",0),cpu_percent=cpu)
+def status():
+    return parse_status(obj("get","hpa","ml-stable").get("status") or {},obj("get","deployment","ml-stable").get("status") or {})
 def run(model,out):
     assert subprocess.check_output(["kubectl","config","current-context"],text=True).strip()==CTX
     k("create","namespace",NS)

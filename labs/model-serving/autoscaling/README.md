@@ -5,3 +5,7 @@ Local single-node kind cluster only. Reuse the verified FP32 model and stable se
 Wait for real CPU metrics and one ready replica, then run a finite 180-second synthetic HTTP load Job with 12 concurrent clients inside the cluster. Require at least two ready replicas during load, successful HTTP predictions, and return to one ready replica after the job ends. Collect sampled HPA current/desired/ready counts and CPU utilization, load success/error counts, observed scale-up and scale-down times. The sampling and metrics/control-loop cadence affect timing. The job does not assert zero errors, fair per-replica distribution, continuous availability, improved latency or throughput. No external traffic or cloud cluster; delete isolated kind cluster after CI. No measured result until CI passes.
 
 [CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/serving-hpa.yml).
+
+## First CI failure and repair
+
+[Run 48855787200](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48855787200) installed Metrics Server successfully, but the first HPA poll crashed with TypeError because currentMetrics was null before initial samples. Handle null/missing lists as not-yet-measured, preserving the requirement to observe actual CPU utilization (including valid zero). Add two parser tests. No load, scale thresholds or timeout requirements relaxed. Scale-up and scale-down remain unverified pending rerun.

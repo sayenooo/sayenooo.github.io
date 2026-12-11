@@ -20,6 +20,7 @@ jobs:
       - run: python labs/model-serving/retrieve.py /tmp/serving/model.onnx
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: python labs/model-serving/autoscaling/test_status.py
       - name: Install versioned kind
         run: |
           curl -fsSLo /tmp/kind https://kind.sigs.k8s.io/dl/v0.29.0/kind-linux-amd64

@@ -42,4 +42,8 @@ Use Dockerfile with non-root UID 10001, read-only model mount and healthcheck. L
 
 ## v5 model release policy
 
-[FP32/INT8 quality gates and staged routing](release/README.md). Known-test regression, synchronous shadow evaluation, deterministic 20% candidate buckets and injected runtime failure rollback in an isolated single-process ASGI test. No live deployment. First execution pending.
+[FP32/INT8 quality gates and staged routing](release/README.md). Known-test regression, synchronous shadow evaluation, deterministic 20% candidate buckets and injected runtime failure rollback in an isolated single-process ASGI test. No live deployment. [Verified release receipt](reports/model-release-20261212.json): four gates, shadow, 207/1024 candidate requests, injected rollback passed. INT8 batch sensitivity established; full batch-1 evaluation pending.
+
+## v6 CPU autoscaling
+
+[HPA acceptance](autoscaling/README.md) with real Metrics Server CPU utilization and finite synthetic HTTP load in isolated kind. First execution pending.

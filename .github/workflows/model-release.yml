@@ -2,7 +2,7 @@ name: Frozen model release quality gates
 on:
   push:
     branches: [main]
-    paths: ['labs/model-serving/release/**', '.github/workflows/model-release.yml']
+    paths: ['labs/model-serving/release/core.py', 'labs/model-serving/release/experiment.py', 'labs/model-serving/release/retrieve.py', 'labs/model-serving/release/test_release.py', '.github/workflows/model-release.yml']
   workflow_dispatch:
 permissions:
   contents: read

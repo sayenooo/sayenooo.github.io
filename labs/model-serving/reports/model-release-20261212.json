@@ -1,0 +1,348 @@
+{
+  "scope": "Known-test regression of frozen FP32/INT8 and sequential in-process ASGI request routing, not independent model validation or distributed canary",
+  "source_run": 48844272591,
+  "models": {
+    "model.fp32.onnx": [
+      "4c246e7bea7b2719942a9514b2d9385359c8540e559796103e63340278f86ed9",
+      438299
+    ],
+    "model.int8.onnx": [
+      "3b46155cb8f418960ebc88969902d699691c28184b7e6e683319f5225cba96a4",
+      113460
+    ]
+  },
+  "data_sha256": {
+    "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+    "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+  },
+  "n": 10000,
+  "batch_prediction_changes": [
+    0,
+    10
+  ],
+  "stable": {
+    "accuracy": 0.8535,
+    "macro_f1": 0.8517353535163984,
+    "confusion_matrix": [
+      [
+        831,
+        0,
+        29,
+        24,
+        2,
+        1,
+        96,
+        0,
+        17,
+        0
+      ],
+      [
+        2,
+        964,
+        4,
+        21,
+        3,
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      [
+        13,
+        2,
+        909,
+        7,
+        21,
+        0,
+        43,
+        0,
+        5,
+        0
+      ],
+      [
+        21,
+        14,
+        35,
+        841,
+        50,
+        0,
+        29,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        1,
+        349,
+        15,
+        533,
+        0,
+        92,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        963,
+        0,
+        19,
+        2,
+        16
+      ],
+      [
+        121,
+        1,
+        152,
+        25,
+        31,
+        2,
+        639,
+        0,
+        29,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        41,
+        0,
+        917,
+        0,
+        42
+      ],
+      [
+        1,
+        1,
+        6,
+        2,
+        2,
+        3,
+        3,
+        5,
+        977,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        1,
+        29,
+        0,
+        961
+      ]
+    ]
+  },
+  "candidate": {
+    "accuracy": 0.8521,
+    "macro_f1": 0.8502651383078057,
+    "confusion_matrix": [
+      [
+        829,
+        0,
+        30,
+        23,
+        2,
+        1,
+        99,
+        0,
+        16,
+        0
+      ],
+      [
+        2,
+        963,
+        5,
+        21,
+        3,
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      [
+        13,
+        2,
+        908,
+        7,
+        19,
+        0,
+        46,
+        0,
+        5,
+        0
+      ],
+      [
+        21,
+        15,
+        35,
+        839,
+        50,
+        0,
+        29,
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        1,
+        352,
+        16,
+        525,
+        0,
+        96,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        962,
+        0,
+        20,
+        2,
+        16
+      ],
+      [
+        121,
+        1,
+        151,
+        25,
+        31,
+        2,
+        641,
+        0,
+        28,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        42,
+        0,
+        916,
+        0,
+        42
+      ],
+      [
+        1,
+        1,
+        5,
+        2,
+        2,
+        3,
+        3,
+        5,
+        978,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        1,
+        30,
+        0,
+        960
+      ]
+    ]
+  },
+  "prediction_agreement": 0.997,
+  "size_reduction": 0.7411356174666153,
+  "limits": {
+    "max_accuracy_loss": 0.005,
+    "max_macro_f1_loss": 0.005,
+    "min_agreement": 0.99,
+    "min_size_reduction": 0.5
+  },
+  "gate": {
+    "passed": true,
+    "checks": {
+      "accuracy": true,
+      "macro_f1": true,
+      "agreement": true,
+      "size": true
+    }
+  },
+  "degraded_gate": {
+    "passed": false,
+    "checks": {
+      "accuracy": false,
+      "macro_f1": false,
+      "agreement": false,
+      "size": true
+    }
+  },
+  "checks": {
+    "degraded_release_rejected": true,
+    "shadow_requests": 256,
+    "shadow_disagreements": 0,
+    "canary_requests": 1024,
+    "candidate_requests": 207,
+    "runtime_failure_fallback": true,
+    "post_rollback_stable_requests": 64
+  },
+  "counters": {
+    "stable": 1138,
+    "candidate": 207,
+    "shadow": 256,
+    "shadow_mismatch": 0,
+    "shadow_error": 0,
+    "fallback": 1,
+    "rollback": 1
+  },
+  "diagnostics": {
+    "stage": "regression_diagnostics",
+    "batch128_accuracy": [
+      0.8535,
+      0.8521
+    ],
+    "batch100_accuracy": [
+      0.8535,
+      0.8528
+    ],
+    "batch128_agreement": 0.997,
+    "batch100_agreement": 0.9972,
+    "batch_prediction_changes": [
+      0,
+      10
+    ],
+    "gate": {
+      "passed": true,
+      "checks": {
+        "accuracy": true,
+        "macro_f1": true,
+        "agreement": true,
+        "size": true
+      }
+    }
+  },
+  "run_id": 48854903991,
+  "job_id": 150229912337,
+  "revision": "391ecf2533041653c510e9b0ebd3e7ac877242be"
+}

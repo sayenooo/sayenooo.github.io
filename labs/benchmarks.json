@@ -722,7 +722,7 @@
           "value": 293.6233989954792
         }
       ],
-      "scope": "Two local HTTP benchmarks, Docker, monitoring and staged Kubernetes rollback verified; single-process model release policy pending.",
+      "scope": "HTTP, Docker, monitoring, staged Kubernetes rollback and isolated model release policy verified; batch-1 quality and HPA pending.",
       "run_id": 48851908468
     }
   ]

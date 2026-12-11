@@ -1,0 +1,57 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "hpa-load",
+    "namespace": "ml-serving-lab"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 240,
+    "template": {
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "containers": [
+          {
+            "name": "load",
+            "image": "ml-serving-lab:ci",
+            "imagePullPolicy": "Never",
+            "command": [
+              "python",
+              "-c",
+              "import concurrent.futures,json,time,urllib.request\nbody=json.dumps({\"pixels\":[0]*784}).encode()\nurl=\"http://ml-stable:8768/predict\"\ndef client():\n    counts={\"ok\":0,\"error\":0}\n    end=time.monotonic()+180\n    while time.monotonic()<end:\n        try:\n            req=urllib.request.Request(url,data=body,headers={\"Content-Type\":\"application/json\"})\n            with urllib.request.urlopen(req,timeout=5) as r:\n                a=json.load(r)\n                if r.status==200 and 0<=a[\"class_id\"]<10:counts[\"ok\"]+=1\n                else:counts[\"error\"]+=1\n        except Exception:counts[\"error\"]+=1\n    return counts\nwith concurrent.futures.ThreadPoolExecutor(max_workers=12) as p:\n    rows=list(p.map(lambda _:client(),range(12)))\nprint(json.dumps({k:sum(a[k] for a in rows) for k in (\"ok\",\"error\")}),flush=True)\n"
+            ],
+            "securityContext": {
+              "readOnlyRootFilesystem": true,
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "cpu": "1",
+                "memory": "128Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

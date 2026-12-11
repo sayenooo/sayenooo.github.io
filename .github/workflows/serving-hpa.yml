@@ -1,0 +1,52 @@
+name: Kubernetes CPU autoscaling acceptance
+on:
+  push:
+    branches: [main]
+    paths: ['labs/model-serving/autoscaling/**', 'labs/model-serving/kubernetes/stack.json', 'labs/model-serving/app.py', 'labs/model-serving/Dockerfile', 'labs/model-serving/requirements.txt', '.github/workflows/serving-hpa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r labs/model-serving/requirements.txt requests==2.32.5
+      - run: python labs/model-serving/retrieve.py /tmp/serving/model.onnx
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Install versioned kind
+        run: |
+          curl -fsSLo /tmp/kind https://kind.sigs.k8s.io/dl/v0.29.0/kind-linux-amd64
+          sudo install /tmp/kind /usr/local/bin/kind
+          kind version
+      - name: Create disposable cluster
+        run: |
+          kind create cluster --name ml-serving-ci --image kindest/node:v1.33.1@sha256:050072256b9a903bd914c0b2866828150cb229cea0efe5892e2b644d5dd3b34f --wait 120s
+          kubectl --context kind-ml-serving-ci get nodes
+      - run: docker build -t ml-serving-lab:ci labs/model-serving
+      - run: kind load docker-image ml-serving-lab:ci --name ml-serving-ci
+      - name: Install Metrics Server in disposable cluster
+        run: |
+          kubectl --context kind-ml-serving-ci apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.8.0/components.yaml
+          kubectl --context kind-ml-serving-ci -n kube-system patch deployment metrics-server --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+          kubectl --context kind-ml-serving-ci -n kube-system rollout status deployment/metrics-server --timeout=150s
+          kubectl --context kind-ml-serving-ci wait --for=condition=Available apiservice/v1beta1.metrics.k8s.io --timeout=120s
+      - run: python labs/model-serving/autoscaling/acceptance.py --model /tmp/serving/model.onnx --out /tmp/hpa/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hpa-evidence
+          path: /tmp/hpa/report.json
+      - name: Diagnostics
+        if: failure()
+        run: |
+          kubectl --context kind-ml-serving-ci -n ml-serving-lab get pods,deploy,hpa,jobs -o wide || true
+          kubectl --context kind-ml-serving-ci -n ml-serving-lab describe hpa ml-stable || true
+      - name: Delete disposable cluster
+        if: always()
+        run: kind delete cluster --name ml-serving-ci

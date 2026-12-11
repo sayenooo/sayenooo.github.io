@@ -1,0 +1,27 @@
+name: INT8 serving batch sensitivity
+on:
+  push:
+    branches: [main]
+    paths: ['labs/model-serving/release/batch_sensitivity.py', 'labs/model-serving/release/experiment.py', 'labs/model-serving/release/core.py', 'labs/model-serving/release/retrieve.py', '.github/workflows/release-batch.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r labs/model-serving/requirements.txt requests==2.32.5 httpx==0.28.1 scikit-learn==1.6.1
+      - run: python labs/model-serving/release/test_release.py
+      - run: python labs/model-serving/release/batch_sensitivity.py --models /tmp/release-models --out /tmp/release/report.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-batch-evidence
+          path: /tmp/release/report.json

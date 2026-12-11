@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import '../labs/document-assistant/test.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
-const routes=['','dream/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/','labs/document-assistant/'];
+const routes=['','dream/','studio/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/','labs/document-assistant/'];
 const browser=await chromium.launch({headless:true});
 try {
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
@@ -70,6 +70,12 @@ try {
    await page.locator('.filters [data-filter="'+kind+'"]').click();
    assert.equal(await page.locator('.work:visible').count(),count,'Dream '+kind+' filter');
   }
+  assert.equal(await page.locator('section.section').count(),6,'Approved V4 section structure');
+  assert.equal(await page.locator('#playground').count(),0,'No expanded modules on V4');
+  assert.equal(await page.locator('.hero a[download]').getAttribute('href'),'/resume/Zhansaya_Kenzhalieva_Resume.pdf');
+  if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-restored.png'});
+  await page.goto(base+'studio/');
+  assert.equal(await page.locator('#playground').count(),1);
   for(const [id,count] of [['healthcar-flow',5],['activity-flow',4]]){
    const demo=page.locator('#'+id);
    assert.equal(await demo.locator('.demo-step:visible').count(),1);

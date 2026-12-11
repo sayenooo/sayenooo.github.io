@@ -39,8 +39,9 @@ pages={p:Page(p) for p in ROOT.rglob("index.html") if ".git" not in p.parts and 
 errors=[]; refs=0
 for p,page in pages.items():
     rel=p.relative_to(ROOT).as_posix()
-    expected=BASE if rel=="dream/index.html" else BASE+rel.removesuffix("index.html")
-    if rel=="dream/index.html" and p.read_bytes()!=(ROOT/"index.html").read_bytes(): errors.append("Dream alias differs from primary homepage")
+    aliases={"dream/index.html","studio/index.html","legacy/index.html"}
+    expected=BASE if rel in aliases else BASE+rel.removesuffix("index.html")
+    if rel in aliases and p.read_bytes()!=(ROOT/"index.html").read_bytes(): errors.append(f"{rel}: alias differs from primary AI Studio")
     if page.h1!=1 or not page.title or not page.description or page.canonical!=expected: errors.append(f"{rel}: metadata or h1")
     if not page.language or not page.viewport or not page.skip_links: errors.append(f"{rel}: missing language, viewport or skip link")
     for control in page.controls:

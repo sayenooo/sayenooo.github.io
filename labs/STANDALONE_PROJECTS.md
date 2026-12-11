@@ -17,4 +17,8 @@ The exporter reads only explicit tracked paths from a committed Git revision, re
 
 Before publishing a new repository: review upstream licenses and dataset terms; extract and verify the manifest; install requirements and rerun unit tests; run the appropriate benchmark with a documented environment; add project-specific CI; review the frozen LoRA adapter availability and cross-repository authorization. The original external test depends on a retained GitHub Actions artifact. Direct dependency pins are not a complete transitive lock.
 
-**Status:** export script and candidate manifests prepared; archive execution and standalone CI acceptance are pending. Separate repositories have not been created.
+## Automated export acceptance
+
+[Standalone LLM export workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/llm-export.yml) checks deterministic ZIP generation, exact source bytes, manifest coverage and SHA-256, overwrite rejection, Python/JavaScript syntax, and extracted RAG unit tests and lexical fixture. On success it uploads both source archives as `standalone-llm-source-bundles`. No model downloads or paid inference are required for this gate.
+
+**Status:** export script and offline CI acceptance workflow are committed. A successful new workflow run has not yet been verified. Full ML dependencies, LoRA tests and benchmark reproduction are separate acceptance gates. Separate repositories have not been created.

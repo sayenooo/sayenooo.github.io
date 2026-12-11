@@ -1,0 +1,11 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tokenize} from '../document-assistant/engine.mjs';
+import {buildIndex,rankBM25} from '../document-assistant/benchmark-core.mjs';
+const [dir,out]=process.argv.slice(2);
+const read=async n=>JSON.parse('['+(await readFile(join(dir,n),'utf8')).trim().split(/\r?\n/).join(',')+']');
+const docs=(await read('corpus.jsonl')).map(x=>({id:String(x._id),text:[x.title,x.text].filter(Boolean).join(' ')}));
+const qs=new Map((await read('queries.jsonl')).map(x=>[String(x._id),x.text]));
+const ids=[...new Set((await readFile(join(dir,'qrels/test.tsv'),'utf8')).trim().split(/\r?\n/).slice(1).map(x=>x.split('\t')[0]))].sort();
+const idx=buildIndex(docs,tokenize);
+await writeFile(out,JSON.stringify(Object.fromEntries(ids.map(q=>[q,rankBM25(idx,qs.get(q),tokenize,100).map(x=>x.id)]))));

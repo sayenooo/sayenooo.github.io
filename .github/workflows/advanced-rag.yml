@@ -1,0 +1,35 @@
+name: SciFact semantic retrieval and reranking
+on:
+  push:
+    branches: [main]
+    paths: ['labs/advanced-rag/**', '.github/workflows/advanced-rag.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install sentence-transformers==5.1.2 transformers==4.57.1
+      - run: python labs/advanced-rag/test_core.py
+      - run: python labs/document-assistant/prepare-scifact.py /tmp/scifact
+      - run: node labs/advanced-rag/lexical.mjs /tmp/scifact /tmp/lexical.json
+      - run: python labs/advanced-rag/experiment.py /tmp/scifact /tmp/lexical.json /tmp/advanced-rag/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scifact-reranking-evidence
+          path: /tmp/advanced-rag/report.json

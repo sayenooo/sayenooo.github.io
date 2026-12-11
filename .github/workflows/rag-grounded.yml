@@ -1,0 +1,65 @@
+name: Grounded RAG regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rag-grounded.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rag-grounded
+  cancel-in-progress: false
+jobs:
+  generation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_MODELS: /tmp/ollama-models
+      OLLAMA_NO_CLOUD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test answer evaluation contract
+        run: node labs/document-assistant/grounded-test.mjs
+      - name: Install verified Ollama release
+        run: |
+          curl --fail --location --retry 3 --max-time 600 https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-amd64.tar.zst -o /tmp/ollama.tar.zst
+          echo 'cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b  /tmp/ollama.tar.zst' | sha256sum --check
+          mkdir -p /tmp/ollama-install
+          tar --zstd -xf /tmp/ollama.tar.zst -C /tmp/ollama-install
+          echo '/tmp/ollama-install/bin' >> "$GITHUB_PATH"
+      - name: Start local generation server
+        run: |
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/version > ollama-version.json; then break; fi
+            sleep 1
+          done
+          test -s ollama-version.json
+          cat ollama-version.json
+          ollama pull qwen2.5:3b
+          curl -fsS http://127.0.0.1:11434/api/tags > ollama-models.json
+          cat ollama-models.json
+          python - <<'PY'
+          import json
+          models=json.load(open('ollama-models.json'))['models']
+          assert next(m for m in models if m['name']=='qwen2.5:3b')['digest']=='357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b'
+          PY
+      - name: Evaluate controlled answer cases
+        run: node labs/document-assistant/evaluate-grounded.mjs grounded-evaluation.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rag-grounded-evidence
+          path: |
+            grounded-evaluation.json
+            ollama-version.json
+            ollama-models.json
+            /tmp/ollama.log

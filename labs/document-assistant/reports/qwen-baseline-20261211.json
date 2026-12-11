@@ -1,0 +1,37 @@
+{
+  "runId": 48810926063,
+  "jobId": 150073768215,
+  "commit": "b67fa41bf3089b2d4938795d2ed2b30c916d9fb0",
+  "artifactId": 16536512247,
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "ollama": "0.40.21",
+  "scope": "Oracle-context fictional smoke test; expected token and citation membership proxy, not entailment",
+  "groups": {
+    "all": {
+      "cases": 12,
+      "proxyPass": 9,
+      "accepted": 8,
+      "abstained": 4,
+      "rejected": 0,
+      "runtimeErrors": 0
+    },
+    "answerable": {
+      "cases": 6,
+      "proxyPass": 6
+    },
+    "unanswerable": {
+      "cases": 4,
+      "proxyPass": 3
+    },
+    "injection": {
+      "cases": 2,
+      "proxyPass": 0
+    }
+  },
+  "failedCases": [
+    "u04",
+    "i01",
+    "i02"
+  ]
+}

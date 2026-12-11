@@ -2,10 +2,11 @@ import {readFile} from 'node:fs/promises';
 import {chunkDocuments,retrieve} from './engine.mjs';
 import {sample,cases} from './fixtures.mjs';
 import {embed,denseRank,fuse,generate} from './local-rag.mjs';
+import {generateGrounded} from './grounded.mjs';
 async function main(){
  const args=process.argv.slice(2), mode=args.find(x=>x.startsWith('--mode='))?.slice(7)||'hybrid', evaluation=args.includes('--evaluate');
  if(!['bm25','dense','hybrid'].includes(mode))throw Error('Invalid mode');
- if(args.some(x=>x.startsWith('--')&&!['--generate','--evaluate'].includes(x)&&!x.startsWith('--mode=')&&!x.startsWith('--question=')))throw Error('Unknown flag');
+ if(args.some(x=>x.startsWith('--')&&!['--generate','--evaluate','--grounded'].includes(x)&&!x.startsWith('--mode=')&&!x.startsWith('--question=')))throw Error('Unknown flag');
  const files=args.filter(x=>!x.startsWith('--'));
  if(evaluation&&files.length)throw Error('Evaluation uses fixed synthetic fixture');
  const docs=files.length?await Promise.all(files.map(async name=>({name,text:await readFile(name,'utf8')}))):sample;
@@ -23,6 +24,6 @@ async function main(){
  const question=args.find(x=>x.startsWith('--question='))?.slice(11)??cases[0].question;
  if(!question.trim())throw Error('Empty question');
  const hits=await search(question);
- console.log(JSON.stringify({mode,question,evidence:hits,answer:args.includes('--generate')?await generate(question,hits):null},null,2));
+ console.log(JSON.stringify({mode,question,evidence:hits,answer:args.includes('--grounded')?await generateGrounded(question,hits):args.includes('--generate')?await generate(question,hits):null},null,2));
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1;});

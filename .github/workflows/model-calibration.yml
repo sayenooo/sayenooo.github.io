@@ -1,0 +1,28 @@
+name: Model calibration and selective prediction
+on:
+  push:
+    branches: [main]
+    paths: ['labs/model-calibration/metrics.py', 'labs/model-calibration/experiment.py', 'labs/model-calibration/test_metrics.py', 'labs/computer-vision/experiment.py', '.github/workflows/model-calibration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.2.6 scipy==1.15.2 scikit-learn==1.6.1
+      - run: python labs/model-calibration/test_metrics.py
+      - run: python labs/model-calibration/experiment.py --data /tmp/fashion --out /tmp/calibration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calibration-evidence
+          path: /tmp/calibration/

@@ -62,3 +62,11 @@ The separate GitHub workflow runs the lexical baseline and uploads its JSON repo
 All 5,183 documents and 300 official test queries were evaluated after verifying the archive MD5. Ranking took 0.351857 seconds in the hosted run, excluding download, parsing and index construction. This is a single run, not a production latency benchmark. No test tuning or generated-answer assessment is claimed.
 
 A separate [dense/hybrid workflow](../../../.github/workflows/scifact-dense.yml) uses the checksum-verified Ollama v0.40.21 Linux release and checks the model manifest digest prefix against the published [Nomic model tag](https://ollama.com/library/nomic-embed-text/tags). It records the full runtime version and model digest as artifacts. Dense/hybrid use the same corpus and qrels, exact cosine and RRF. Results remain pending until the run finishes.
+
+### Error analysis protocol
+
+[Analysis workflow](../../../.github/workflows/scifact-analysis.yml) consumes the actual per-query result artifacts. It independently recomputes aggregate metrics, checks query uniqueness, and lists queries with no relevant document in the top 10 or top 100, or partial recall. Paired comparisons report nDCG changes, improved/tied/worse query counts, recovered/lost top-10 hits, and a descriptive 95% paired bootstrap interval (2,000 samples, seed 20261211). It verifies identical corpus/query/qrels hashes and exact per-query BM25 replay before comparing a second report. No causal failure categories or generated-answer quality are inferred from retrieval metrics alone.
+
+`node labs/document-assistant/analyze-report.mjs scifact-bm25.json bm25-analysis.json`
+
+`node labs/document-assistant/analyze-report.mjs scifact-all.json comparison-analysis.json scifact-bm25.json`

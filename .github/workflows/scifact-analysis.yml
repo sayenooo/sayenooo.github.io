@@ -1,0 +1,48 @@
+name: SciFact error analysis
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scifact-analysis.yml'
+  workflow_dispatch:
+    inputs:
+      comparison_run_id:
+        description: 'Optional successful dense comparison run ID'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node labs/document-assistant/analysis-test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: scifact-bm25-report
+          run-id: 48807368453
+          github-token: ${{ github.token }}
+          path: /tmp/baseline
+      - name: Analyze BM25 failures
+        run: node labs/document-assistant/analyze-report.mjs /tmp/baseline/scifact-bm25.json bm25-analysis.json
+      - uses: actions/download-artifact@v4
+        if: inputs.comparison_run_id != ''
+        with:
+          name: scifact-comparison-evidence
+          run-id: ${{ inputs.comparison_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/comparison
+      - name: Analyze paired comparisons
+        if: inputs.comparison_run_id != ''
+        run: node labs/document-assistant/analyze-report.mjs /tmp/comparison/scifact-all.json comparison-analysis.json /tmp/baseline/scifact-bm25.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scifact-error-analysis
+          path: |
+            bm25-analysis.json
+            comparison-analysis.json

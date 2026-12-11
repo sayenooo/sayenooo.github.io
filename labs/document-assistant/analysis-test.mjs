@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {analyze} from './analysis-core.mjs';
+const fixture={"benchmark":"BEIR SciFact test","corpusDocuments":5183,"testQueries":300,"provenance":{"archive_sha256":"fixture"},"settings":{"bm25":{}},"results":{"bm25":{"ndcgAt10":1,"recallAt10":1,"mrrAt10":1,"hitAt10":1,"recallAt100":1},"dense":{"ndcgAt10":1,"recallAt10":1,"mrrAt10":1,"hitAt10":1,"recallAt100":1}}};
+const keys={"ndcgAt10":1,"recallAt10":1,"mrrAt10":1,"hitAt10":1,"recallAt100":1};
+fixture.perQuery=Array.from({length:300},(_,i)=>({queryId:String(i),modes:{bm25:{...keys},dense:{...keys}}}));
+const a=analyze(fixture);
+assert.equal(a.comparisons.dense.tied,300);
+assert.deepEqual(a.comparisons.dense.bootstrap95,[0,0]);
+const changed=structuredClone(fixture);
+changed.perQuery[0].modes.dense={"ndcgAt10":0,"recallAt10":0,"mrrAt10":0,"hitAt10":0,"recallAt100":0};
+changed.results.dense=Object.fromEntries(Object.keys(keys).map(k=>[k,299/300]));
+const b=analyze(changed);
+assert.equal(b.comparisons.dense.worse,1);
+assert.deepEqual(b.comparisons.dense.lost,['0']);
+assert.throws(()=>analyze({...fixture,testQueries:299}),/scope/);
+assert.throws(()=>analyze({...fixture,results:{...fixture.results,bm25:{...keys,ndcgAt10:.5}}}),/Aggregate/);
+console.log('Analysis contract tests passed');

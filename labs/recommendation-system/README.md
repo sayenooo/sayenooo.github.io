@@ -48,3 +48,13 @@ python labs/recommendation-system/app.py --archive /path/to/ml-100k.zip
 ```
 
 Open http://127.0.0.1:8765/ . The loopback-only application builds the catalog and model from the verified archive, searches titles, takes up to 20 selected films and ranks unseen films using popularity, item cosine similarity or SVD seed projection. No credentials, external requests at inference, user IDs, or persistent preference storage. The seed-profile demo is distinct from the offline warm-user evaluation and has not been benchmarked for new-user accuracy. Data and titles are loaded locally and not republished. Five additional unit tests cover ranking, search and input validation. Browser and runtime acceptance remain pending.
+
+## Cold-start experiment and hybrid ranking (v0.3)
+
+The new `hybrid` method fuses popularity, item-CF and SVD seed-projection ranks using equal-weight RRF with constant 60. It is available in the local demo. The cold-start protocol fits all models exclusively on the original global training partition and uses users absent from training. Reveal 1, 3 or 5 earliest known positive films (ties use item-ID order only for deterministic seed selection); exclude all rated items through the seed boundary and evaluate strictly later positive ratings in the training catalog. Compare all four methods on identical eligible users within each seed count. Cohorts can differ across seed counts, so do not attribute cross-cohort differences causally to onboarding length. No cold-start scores claimed before execution. The settings were chosen after examining the warm-user benchmark; this is exploratory cold-start evaluation, not independent prospective validation.
+
+```bash
+python labs/recommendation-system/cold_start.py --output cold-start.json
+```
+
+Previous benchmark and ten unit tests passed in [run 48815602619](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48815602619). Portfolio QA failed before browser tests because packages.microsoft.com returned HTTP 403 during Playwright dependency installation. The hosted runner now installs Chromium without apt dependency refresh; actual browser execution still must pass.

@@ -28,21 +28,29 @@ class SeedRecommender:
         matches=[i for i in self.items if q in self.titles[i].casefold()]
         matches.sort(key=lambda i:(-self.popularity[self.index[i]],i))
         return [{"id":i,"title":self.titles[i]} for i in matches[:30]]
-    def recommend(self,seeds,method):
+    def rank(self,seeds,method,excluded_items=()):
         if not isinstance(seeds,list) or len(seeds)>20 or any(type(i) is not int or i not in self.index for i in seeds):
             raise ValueError("Choose up to 20 known movie IDs")
-        if method not in ("popularity","item_cf","svd32"):
+        if method not in ("popularity","item_cf","svd32","hybrid"):
             raise ValueError("Unknown method")
         if method!="popularity" and not seeds:
             raise ValueError("Choose at least one film for personalization")
-        indices=[self.index[i] for i in set(seeds)]
+        indices=[self.index[i] for i in sorted(set(seeds))]
         excluded=np.zeros(len(self.items),dtype=bool)
-        excluded[indices]=True
+        for i in set(seeds)|set(excluded_items):
+            if i in self.index:excluded[self.index[i]]=True
         if method=="popularity":scores=self.popularity
         elif method=="item_cf":scores=self.sim[indices].sum(axis=0)
-        else:scores=self.factors[:,indices].sum(axis=1)@self.factors
-        ranked=topk(scores,excluded,self.items,10)
-        return [{"id":i,"title":self.titles[i],"score":float(scores[self.index[i]])} for i in ranked]
+        elif method=="svd32":scores=self.factors[:,indices].sum(axis=1)@self.factors
+        else:
+            # Equal-weight reciprocal rank fusion of the three full candidate rankings.
+            scores=np.zeros(len(self.items),dtype=float)
+            for raw in (self.popularity,self.sim[indices].sum(axis=0),self.factors[:,indices].sum(axis=1)@self.factors):
+                for rank,i in enumerate(topk(raw,excluded,self.items,len(self.items)),1):
+                    scores[self.index[i]]+=1/(60+rank)
+        return [(i,float(scores[self.index[i]])) for i in topk(scores,excluded,self.items,10)]
+    def recommend(self,seeds,method):
+        return [{"id":i,"title":self.titles[i],"score":score} for i,score in self.rank(seeds,method)]
 
 def main():
     p=argparse.ArgumentParser()

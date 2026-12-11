@@ -79,6 +79,22 @@ try {
    await page.keyboard.press('Home');
    assert.equal(await demo.locator('output').innerText(),'1 / '+count);
   }
+  await page.locator('#dream-search').fill('HDBSCAN');
+  assert.equal(await page.locator('.work:visible').count(),1);
+  await page.locator('#dream-search').fill('zz-no-project-match');
+  assert.equal(await page.locator('.work:visible').count(),0);
+  assert(await page.locator('#dream-empty').isVisible());
+  await page.locator('#dream-reset').click();
+  assert.equal(await page.locator('.work:visible').count(),6);
+  for(const [id,outcome,value] of [['0','lower MAE','0.4687 pp'],['1','lower MAE','2.304 Ah'],['2','higher MAE','1.420 V'],['3','higher MAE','0.04732']]){
+   await page.locator('#benchmark-select').selectOption(id);
+   assert.equal(await page.locator('#benchmark-outcome').innerText(),outcome);
+   assert.equal(await page.locator('#candidate-value').innerText(),value);
+  }
+  await page.locator('#benchmark-select').selectOption('0');
+  assert.equal(await page.locator('#benchmark-delta').innerText(),'17.2%');
+  assert.equal(await page.locator('#toolkit .toolkit-grid article').count(),4);
+  if(process.env.CI){await page.locator('#model-comparison').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-benchmark.png'});}
   assert.equal(await page.locator('#research .research-row').count(),3);
   assert.equal(await page.locator('#education .academic-timeline article').count(),2);
   if(process.env.CI){await page.locator('#education').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-education.png'});await page.locator('#healthcar-flow').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-workflow.png'});}

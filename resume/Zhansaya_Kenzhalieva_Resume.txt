@@ -1,56 +1,50 @@
 ZHANSAYA KENZHALIEVA
-Junior ML Engineer / Software Engineer
+Junior ML / AI Engineering Candidate
 Kazakhstan | dearsayaaa@gmail.com
 Portfolio: https://sayenooo.github.io/
 GitHub: https://github.com/sayenooo
 LinkedIn: https://www.linkedin.com/in/zhansaya-kenzhalieva-3aa95a450/
 
 PROFESSIONAL PROFILE
-Information Systems undergraduate and junior ML engineering candidate with academic and AI-assisted portfolio projects in predictive maintenance, retrieval, recommendation systems, computer vision and model deployment. Focused on reproducible experiments, Python APIs, validation, testing and documented engineering trade-offs.
+Information Systems undergraduate at KBTU, Fall 2026 exchange at Sejong University. Academic and AI-assisted projects in applied ML, LLM adaptation, retrieval and reliable model serving. Seeking junior roles and internships.
 
 TECHNICAL SKILLS
-Programming: Python, SQL, C++, Java
-ML & AI: scikit-learn, PyTorch, TensorFlow; classification, forecasting, anomaly detection, clustering, CNN, BM25 retrieval, RAG, collaborative filtering
-Data & evaluation: pandas, NumPy, Matplotlib; temporal splits, baseline comparison, ranking metrics, data provenance
-Engineering: FastAPI, REST, PostgreSQL, Supabase, Git, Docker, GitHub Actions, MQTT; model versioning, rollback, testing
+Programming and ML: Python, SQL, C++, Java; PyTorch, scikit-learn, TensorFlow, NumPy, pandas
+Project experience: LoRA, BM25, embeddings, RAG, FastAPI, ONNX, Docker, GitHub Actions, PostgreSQL, Prometheus, Grafana, local Kubernetes
 
 SELECTED ENGINEERING PROJECTS
-HealthCar — EV Predictive Maintenance
-Independent academic research · 2026
-- Organized AI-assisted research workflows across five EV component domains and ten studies, with documented baselines and reproducibility checks.
-- NASA one-cycle SOH forecast: MAE 0.4687 vs 0.5660 percentage points (17.2% lower); independent physical-EV validation remains open.
-Evidence: https://sayenooo.github.io/projects/ev-predictive-maintenance/
+HealthCar — EV predictive maintenance
+Academic research · 2026
+- Organized AI-assisted studies across five EV domains and ten tasks. Thermal +120 s MAE: 0.602 vs 0.914 °C persistence (34.1% lower). Independent physical-EV validation and full scientific acceptance remain open.
+Evidence: https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system
 
-Applied AI Engineering Labs
-AI-assisted independent learning projects · 2026
-- Document Assistant: BM25 on 5,183 SciFact documents / 300 queries, nDCG@10 0.6641; local Qwen and extractive RAG evaluated with documented failure cases.
-- Recommendation: MovieLens 100K temporal benchmark; Hybrid RRF Hit@10 93.23% on 192 cold-start users given three seed films.
-- MLOps: validation-gated training, JSON model registry, Docker/FastAPI, verified HTTP A→B→A rollback and concurrent inference checks.
-- Computer Vision: PyTorch CNN achieved 88.64% vs 83.59% linear baseline on 10,000 Fashion-MNIST test images; corruption and browser tests.
-Evidence: https://sayenooo.github.io/#labs
+SmolLM2 / LoRA — parameter-efficient adaptation
+AI-assisted research lab · 2026
+- Selected adapter (1.35% trainable parameters): 86.72% on 256 SST-2 examples. Frozen adapter: 79.30% vs 50.39% base on separate 256-review IMDb subset; truncation and pretraining overlap caveats.
+Evidence: https://github.com/sayenooo/sayenooo.github.io/tree/main/labs/lora-sentiment
 
-ActivityMap — Social Activity Discovery
-Team software engineering project · 2026
-- Contributed to backend architecture and FastAPI/PostgreSQL workflows with Supabase Auth, JWT, row-level security and mobile integration.
-- Documented registration, access-control and attendance rules; pre-Expo-update regression recorded 4,683/4,683 tests. Full post-update acceptance remains pending.
-Evidence: https://sayenooo.github.io/projects/activitymap/
+Advanced RAG — retrieval evaluation
+AI-assisted research lab · 2026
+- Compared BM25, dense MiniLM, hybrid RRF and reranking on 5,183 SciFact abstracts / 300 queries. Hybrid nDCG@10 0.6837 vs BM25 0.6641; reranking reduced hybrid score. Retrieval only.
+Evidence: https://github.com/sayenooo/sayenooo.github.io/tree/main/labs/advanced-rag
 
-Flight Trajectory Analysis
-Team aerospace AI project · 2026
-- Contributed to preprocessing and HDBSCAN analysis of 309 flights / 1,121,503 position points; compared 15 exploratory parameter configurations.
-Evidence: https://sayenooo.github.io/projects/flight-trajectory-analysis/
+End-to-end ML systems — local engineering experiments
+AI-assisted engineering lab · 2026
+- ONNX INT8 artifact 74.11% smaller; two 2,304-request HTTP benchmarks. Verified Docker, Prometheus/Grafana, staged kind rollback and separate ASGI release gates. No production SLA; HPA acceptance open.
+Evidence: https://github.com/sayenooo/sayenooo.github.io/blob/main/labs/model-serving/CASE_STUDY.md
+
+Additional portfolio evidence: https://github.com/sayenooo/sayenooo.github.io/tree/main/labs
 
 ADDITIONAL EXPERIENCE
 Customer Service Specialist - Reception Administrator & Call Center Operator | May–September 2025
-- Managed customer inquiries, appointments, administrative records and follow-up requests.
+- Customer inquiries, appointments, administrative records and follow-up.
 
 EDUCATION
 Kazakh-British Technical University - BSc, Information Systems | 2024–2028 (expected)
 Sejong University, Seoul - Academic exchange | Fall 2026
 
-AWARDS & LEADERSHIP
-Queen Codes 2026 - 2nd place
-KBTU Student Mentor - Helped first-year students with university adjustment and academic questions.
+AWARDS & LANGUAGES
+Queen Codes - 2nd place
+English | Kazakh | Russian
 
-LANGUAGES
-English - C1 | Kazakh - Fluent | Russian - Fluent
+Academic and AI-assisted portfolio evidence; not commercial ML employment.

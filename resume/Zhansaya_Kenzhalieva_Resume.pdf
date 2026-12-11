@@ -1,80 +1,106 @@
 %PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system)
+>> /Border [ 0 0 0 ] /Rect [ 42 486.3898 111 498.3898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/sayenooo/sayenooo.github.io/tree/main/labs/lora-sentiment)
+>> /Border [ 0 0 0 ] /Rect [ 42 420.3898 111 432.3898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 6 0 obj
-<< /Length 4819 >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/sayenooo/sayenooo.github.io/tree/main/labs/advanced-rag)
+>> /Border [ 0 0 0 ] /Rect [ 42 354.3898 111 366.3898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/sayenooo/sayenooo.github.io/blob/main/labs/model-serving/CASE_STUDY.md)
+>> /Border [ 0 0 0 ] /Rect [ 42 273.8898 111 285.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R ] /Contents 12 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+9 0 obj
+<<
+/PageMode /UseNone /Pages 11 0 R /Type /Catalog
+>>
+endobj
+10 0 obj
+<<
+/Author (Zhansaya Kenzhalieva) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Zhansaya Kenzhalieva | ML/AI Engineering Resume) /Trapped /False
+>>
+endobj
+11 0 obj
+<<
+/Count 1 /Kids [ 8 0 R ] /Type /Pages
+>>
+endobj
+12 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2267
+>>
 stream
-0.07 0.14 0.24 rg BT /F2 26 Tf 1 0 0 1 42 800 Tm (ZHANSAYA KENZHALIEVA) Tj ET
-0.13 0.28 0.49 rg BT /F2 13 Tf 1 0 0 1 42 769 Tm (Junior ML Engineer / Software Engineer) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.5 Tf 1 0 0 1 42 751 Tm (Kazakhstan | dearsayaaa@gmail.com | github.com/sayenooo) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 42 738 Tm (sayenooo.github.io/dream/ | linkedin.com/in/zhansaya-kenzhalieva-3aa95a450/) Tj ET
-0.13 0.28 0.49 rg BT /F2 10 Tf 1 0 0 1 42 718 Tm (PROFILE) Tj ET
-0.77 0.82 0.88 RG 0.5 w 42 709 m 553 709 l S
-0.13 0.18 0.25 rg BT /F1 9.5 Tf 1 0 0 1 42 699 Tm (Information Systems undergraduate with academic and AI-assisted engineering projects in) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.5 Tf 1 0 0 1 42 686.5 Tm (predictive maintenance, retrieval, recommendation, computer vision and model deployment.) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.5 Tf 1 0 0 1 42 674 Tm (Focused on reproducible experiments, Python APIs, validation and documented trade-offs.) Tj ET
-0.13 0.28 0.49 rg BT /F2 10 Tf 1 0 0 1 42 654.5 Tm (TECHNICAL SKILLS) Tj ET
-0.77 0.82 0.88 RG 0.5 w 42 645.5 m 553 645.5 l S
-0.13 0.18 0.25 rg BT /F1 9.5 Tf 1 0 0 1 42 635.5 Tm (Programming: Python, SQL, C++, Java | ML: scikit-learn, PyTorch, TensorFlow) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.5 Tf 1 0 0 1 42 623 Tm (Data: pandas, NumPy, Matplotlib; time series, classification, clustering, RAG, ranking) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.5 Tf 1 0 0 1 42 610.5 Tm (Engineering: FastAPI, REST, PostgreSQL, Supabase, Git, Docker, GitHub Actions, MQTT) Tj ET
-0.13 0.28 0.49 rg BT /F2 10 Tf 1 0 0 1 42 591 Tm (SELECTED ENGINEERING PROJECTS) Tj ET
-0.77 0.82 0.88 RG 0.5 w 42 582 m 553 582 l S
-0.13 0.18 0.25 rg BT /F2 10.5 Tf 1 0 0 1 42 572 Tm (HealthCar | EV Predictive Maintenance) Tj ET
-0.32 0.38 0.46 rg BT /F1 8.5 Tf 1 0 0 1 42 559 Tm (Independent academic research / 2026) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 548 Tm (- Organized AI-assisted research across five EV domains and ten studies.) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 536 Tm (- NASA one-cycle SOH MAE: 0.4687 vs 0.5660 pp \(17.2% lower\).) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 524 Tm (- Independent physical-EV validation remains open.) Tj ET
-0.13 0.18 0.25 rg BT /F2 10.5 Tf 1 0 0 1 42 509 Tm (Applied AI Engineering Labs) Tj ET
-0.32 0.38 0.46 rg BT /F1 8.5 Tf 1 0 0 1 42 496 Tm (AI-assisted independent learning / 2026) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 485 Tm (- BM25 retrieval: SciFact, 5,183 documents / 300 queries; nDCG@10 0.6641.) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 473 Tm (- MovieLens cold-start Hybrid RRF: Hit@10 93.23% on 192 users with 3 seed films.) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 461 Tm (- MLOps: validation-gated training, JSON registry, Docker/FastAPI and HTTP rollback.) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 449 Tm (- Fashion-MNIST CNN: 88.64% vs 83.59% linear baseline on 10,000 test images.) Tj ET
-0.13 0.18 0.25 rg BT /F2 10.5 Tf 1 0 0 1 42 434 Tm (ActivityMap | Social Activity Discovery) Tj ET
-0.32 0.38 0.46 rg BT /F1 8.5 Tf 1 0 0 1 42 421 Tm (Team software engineering project / 2026) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 410 Tm (- Contributed to FastAPI/PostgreSQL architecture, Supabase Auth, JWT and RLS.) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 398 Tm (- Pre-Expo-update regression: 4,683/4,683 tests; full post-update acceptance pending.) Tj ET
-0.13 0.18 0.25 rg BT /F2 10.5 Tf 1 0 0 1 42 383 Tm (Flight Trajectory Analysis) Tj ET
-0.32 0.38 0.46 rg BT /F1 8.5 Tf 1 0 0 1 42 370 Tm (Team aerospace AI project / 2026) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 359 Tm (- Contributed to preprocessing and HDBSCAN analysis of 309 flights / 1,121,503 points.) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 48 347 Tm (- Compared 15 exploratory parameter configurations.) Tj ET
-0.13 0.28 0.49 rg BT /F2 10 Tf 1 0 0 1 42 325 Tm (EDUCATION & EXPERIENCE) Tj ET
-0.77 0.82 0.88 RG 0.5 w 42 316 m 553 316 l S
-0.13 0.18 0.25 rg BT /F2 9.5 Tf 1 0 0 1 42 306 Tm (Kazakh-British Technical University | BSc Information Systems | 2024-2028 \(expected\)) Tj ET
-0.13 0.18 0.25 rg BT /F2 9.5 Tf 1 0 0 1 42 293.5 Tm (Sejong University, Seoul | Academic exchange | Fall 2026) Tj ET
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 42 281 Tm (Customer Service Specialist | Reception / call center | May-September 2025) Tj ET
-0.13 0.28 0.49 rg BT /F2 10 Tf 1 0 0 1 42 261.5 Tm (AWARDS, LEADERSHIP & LANGUAGES) Tj ET
-0.77 0.82 0.88 RG 0.5 w 42 252.5 m 553 252.5 l S
-0.13 0.18 0.25 rg BT /F1 9.2 Tf 1 0 0 1 42 242.5 Tm (Queen Codes 2026: 2nd place | KBTU Student Mentor | English C1, Kazakh, Russian) Tj ET
-0.77 0.82 0.88 RG 0.5 w 42 42 m 553 42 l S
-0.32 0.38 0.46 rg BT /F1 8 Tf 1 0 0 1 42 29 Tm (Portfolio evidence and project limitations: sayenooo.github.io/dream/) Tj ET
-endstream
+GauHL?$"`@&q/*0kSI<;DEsLW*sh%@'o[!=9Y?*jGAlSSON*qqd]bM??;gUhpPb%s?K8W*6Z#[h8HMU.9qOUt=q96\3;%Kc'7H7piJBo3UWGART&n@18H$Z"qDok`Rd7%b"mbK?h6iek5aE(:!UGidI(L>\R[H7-p#7$f:,fDo&ALnZqW5J)d:aNu):<_ZK]D$as!;taPA`;R:F"F8%$op6:'\%+(C)*dor5\N=O>k.qcFT4<-0jj6]))t04noAKM%.?oluUp#qs7^K0.Sjr&VEqNQsSVmuZY66$RQ#o\:J'I<QY.S:B]\F'\?gIS_5udX9"os)jY!1p^YZj74`QkLJ(P*9($s81F:j`soM&mK6SWTW&'E@9VHBA5F8npGjl8_Y/s;E1Eb6akJH2?(ZJX]d#sh%>qhY6&rXtFF!QDA2*@/<k!$`k]WAHV8E'XY>3shoo8\A`ghGC1[FhPp0'rGqsD8sGPf?cbg`<OCp=G,CT2>\VQulb8s^aR<#(6d1W>ObbTU<@q1m)T(7jqG,A+94`8<<CEE<)t(>gC)p:3_\6Ktj^=VSh;&U>9.f_9>XRj^<<bIpCX%GG(Q']B^/./?TUV5CUB^/uLH$+SfciUDGD_A?bm[REfQb+p[H@;qO/I$tAaAKinX67l%7(>t#g;[M@LMF>Q[kbg-=CqDK8e[-`Y.eGi/BPW+Y#[DlVk`^JaCc(?E6Q2R-L;WPf=;%k2$4W;;Y!$;%>I0!.0;XL=Cf+NAb.63tnScK:n(kSkIH4%]d^i[XUl+=edW'SsQL,(nJH&>3TqsfljDBfE<IVJnd/k90p#Eph.?(^a^j&?hY]Bj<'1FI4BIL'Y(4E]#IZ$TX'hJH^kS@GmVhWR0N%P>eqD9,hd@t+gh[%c,e$M6<VI6[f)?+t3FZEC;4Sk8cn\a8cOBe#k;;pY9`NOR'>Em5H<'@F^+I":n55F::iAUJ@5OA+krF:HEI)ODL8MWa3/7/-YpkW"@CE$R\WDb$a/b[&7q(CDg4VKq.k<5uH:&Q^nI$(5WoHfB^S'!6@E_'PeiV.YmKEf-Lq:E);C%PRpoUU^NI8Vk-Uu*=V9i9>MQ)$_[O-S4`Xpmoe:8C1UCBXcG._3:@(/<omR[VVcLY8Kf,3g84D$;hmV8bgQnYl1=Q0a52/W?P._;.SjT&grB8[h$7I;@413kZ+".S<mg=#pN&g->g91elju\cHt[6+9^_pfi&]<&osB<7EIuKY^FsX$#Ad>&q<KkWLRFU_ebIb&WmsjuIVSrj?S5Jk":MF.!Ij(eg#?H;J@m'h98OeJ?b]DY*dc#-q;7TnXIN7#'k.C$K(m+`[;-5G1n_Zg/sGJYp2r4X+Q0LE-rS`DCL5nYFDP@Q\"j='9X>jEFF9^"<pUVWHM:@+(5Io%\s7okhn>*mg-e@3TAn@\^%M<*LLnig'cba&CF:</^<15ZU=d--sH8=hlpY<2.9CHpKJo$=5nsYb,>4A,d$K@&:<7,?^Hb85(rB?ab^+Hr^&VM&SALIS]+I"G5Mg-TidiFFfDm?F4C[R]7(3Y"mR17e*4]1!#70E^H,4EI,L,7sq>!+(LWIagH!^X"q@!ZoP1RG`j:hVdWD[j50%(kW[@ld-V[418)j*i&U6FiISHn)n*baA#Y,M=.>257CLnt/R1O8=(pPZ=Z:?s7FEf")o??%._RaZm<&XMNUc;ZC#fhkh7i%%6ufetL'2QaK@(qiXruXLkoKBs1]iXXP6lr3]p6N>Y3hpW5lb3=fjo+p;s_ppkK:0-0*$<8XRt6.4A?7=CJ6?"-ZcdP177`H=9j4EN1J7k4MIdt\ri:lHo`s9>St_REFX0*,`T&6HgW5?@J$/:/u'dkY\p42)\$T?SI,ki_:/BJK"]U+0s@nm'-//*-A,)==T8:AQi3sNJ(/i%E6-h[UZ$05X_H,\!V;_dA#qCUpF9Gmq$IcL7O`0PGTl&\c3!A/5o4q!*fG_lQMu=b4`fC!+O]8Q.Q,)o1,GVW405ImB1WTX1`BI87jT9LadjTe#!(d^]3=RKC-,jV0E'qW]uX`IU<t\a^IMAGcPtc3He((F\@M>)H$"X-s#78G`9Y<#VHpNW4WJ]`I"h&=7aR*:H,<t(3iS.sGieGYN<.$k+fc#"2bnkoL>g2H[DSRZ2,2M;Q%6j=a[?u>B?'[V4>tTB5Z'i:oT=F(#52QV]mJpr+gSt0^it$VE39'3[Lk[o?'`rMJ+GhGK5"j><=*iHE[+TQWK8FF1.SU:.Q*bi^d-&-WKUopd$t%964.j=~>endstream
 endobj
 xref
-0 7
+0 13
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000257 00000 n 
-0000000354 00000 n 
-0000000456 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000544 00000 n 
+0000000761 00000 n 
+0000000976 00000 n 
+0000001206 00000 n 
+0000001447 00000 n 
+0000001516 00000 n 
+0000001828 00000 n 
+0000001888 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<<
+/ID 
+[<d0226a3ba2819baf3dcca154700fa6fd><d0226a3ba2819baf3dcca154700fa6fd>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 10 0 R
+/Root 9 0 R
+/Size 13
+>>
 startxref
-5326
+4247
 %%EOF

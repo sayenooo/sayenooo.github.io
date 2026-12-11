@@ -1,6 +1,6 @@
 # End-to-end ML systems — engineering case study
 
-**Scope:** AI-assisted research and engineering portfolio, local/CI execution, frozen Fashion-MNIST MLP. Not a production service, cloud deployment, or independently authored commercial experience.
+**Scope:** AI-assisted research and engineering portfolio using a frozen Fashion-MNIST MLP, local/CI experiments, and a verified free-tier Render demonstration. Not a production SLA or independently authored commercial experience.
 
 ## Architecture and evidence boundaries
 
@@ -48,3 +48,7 @@ Start with [inference benchmark](../inference-optimization/README.md), then [ser
 ## Remaining work
 
 Exact cross-run INT8 discrepancy diagnosis; deployment-level model routing with safe shared rollback state; continuous load during rollout; genuine independent quality data; authenticated network boundary, secure artifact registry and durable metrics. No HA, production SLA or multi-node scalability claim.
+
+## Verified cloud demonstration
+
+The authenticated ONNX FastAPI service was deployed on Render (free plan, Singapore). [Live health endpoint](https://sayenooo-ml-inference-7i58.onrender.com/health) · [deployment and platform metrics evidence](RENDER_DEPLOYMENT.md) · [external HTTPS smoke](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48871544770). Public health and five access-boundary checks passed. Earlier local real-model HTTP acceptance verified 32/32 synthetic prediction parity; authenticated cloud prediction parity and durable monitoring are still pending. Free-tier availability is intermittent.

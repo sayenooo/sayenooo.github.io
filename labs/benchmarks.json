@@ -1,0 +1,477 @@
+{
+  "snapshot": "2026-12-12",
+  "scope": "AI-assisted academic and engineering lab evidence. Measured means a completed experiment, not a passed quality gate.",
+  "entries": [
+    {
+      "id": "document-assistant",
+      "title": "Retrieval and grounded QA",
+      "source": "document-assistant/README.md",
+      "receipt": "document-assistant/reports/scifact-bm25-20261211.json",
+      "scope": "5,183 abstracts / 300 official SciFact test queries. Generation is separate and remains unreliable.",
+      "run_path": [
+        "receipt",
+        "runId"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "BM25 nDCG@10",
+          "path": [
+            "results",
+            "bm25",
+            "ndcgAt10"
+          ],
+          "format": "decimal",
+          "value": 0.6641315752344966
+        }
+      ],
+      "run_id": 48807368453
+    },
+    {
+      "id": "advanced-rag",
+      "title": "Semantic retrieval and reranking",
+      "source": "advanced-rag/README.md",
+      "receipt": "advanced-rag/reports/scifact-retrieval-20261212.json",
+      "scope": "Full SciFact test; reranking reduced observed nDCG versus hybrid. Not answer quality.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Hybrid nDCG@10",
+          "path": [
+            "results",
+            "hybrid",
+            "ndcgAt10"
+          ],
+          "format": "decimal",
+          "value": 0.6837123637156722
+        },
+        {
+          "name": "Reranked nDCG@10",
+          "path": [
+            "results",
+            "reranked",
+            "ndcgAt10"
+          ],
+          "format": "decimal",
+          "value": 0.6657100166430577
+        }
+      ],
+      "run_id": 48842163571
+    },
+    {
+      "id": "recommendation-system",
+      "title": "Personalized ranking",
+      "source": "recommendation-system/README.md",
+      "receipt": "recommendation-system/reports/cold-start-20261211.json",
+      "scope": "192 eligible cold-start users, three revealed seed items; not a universal ranking win.",
+      "run_path": [
+        "runId"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Hybrid Hit@10",
+          "path": [
+            "cohorts",
+            "3",
+            "results",
+            "hybrid",
+            "hit"
+          ],
+          "format": "percent",
+          "value": 0.9322916666666666
+        },
+        {
+          "name": "Hybrid nDCG@10",
+          "path": [
+            "cohorts",
+            "3",
+            "results",
+            "hybrid",
+            "ndcg"
+          ],
+          "format": "decimal",
+          "value": 0.336735159202264
+        }
+      ],
+      "run_id": 48816040975
+    },
+    {
+      "id": "transformer-from-scratch",
+      "title": "Causal attention from scratch",
+      "source": "transformer-from-scratch/README.md",
+      "receipt": "transformer-from-scratch/reports/recall-20261212.json",
+      "scope": "2,048 synthetic held-out contexts; not natural-language reasoning.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Recall-task accuracy",
+          "path": [
+            "decoder_test",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 1
+        },
+        {
+          "name": "Frequency baseline",
+          "path": [
+            "query_frequency_baseline",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.12060546875
+        }
+      ],
+      "run_id": 48839298029
+    },
+    {
+      "id": "tiny-gpt",
+      "title": "Byte language modeling",
+      "source": "tiny-gpt/README.md",
+      "receipt": "tiny-gpt/reports/tiny-gpt-20261212.json",
+      "scope": "111,488 held-out target bytes; incoherent sample generation, within-corpus only.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "GPT byte perplexity",
+          "path": [
+            "gpt_test",
+            "perplexity_per_byte"
+          ],
+          "format": "decimal",
+          "value": 11.349620013138894
+        },
+        {
+          "name": "Bigram byte perplexity",
+          "path": [
+            "bigram_test",
+            "perplexity_per_byte"
+          ],
+          "format": "decimal",
+          "value": 12.331541892037134
+        }
+      ],
+      "run_id": 48840318809
+    },
+    {
+      "id": "lora-sentiment",
+      "title": "Parameter-efficient LM adaptation",
+      "source": "lora-sentiment/README.md",
+      "receipt": "lora-sentiment/reports/lora-20261212.json",
+      "scope": "Balanced 256-example SST-2 validation subset; weak positive recall.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Trainable parameter fraction",
+          "path": [
+            "trainable_fraction"
+          ],
+          "format": "percent",
+          "value": 0.003413945112297457
+        },
+        {
+          "name": "Adapted accuracy",
+          "path": [
+            "adapted",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.5703125
+        },
+        {
+          "name": "Base accuracy",
+          "path": [
+            "base",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.49609375
+        }
+      ],
+      "run_id": 48841721150
+    },
+    {
+      "id": "computer-vision",
+      "title": "CNN classification",
+      "source": "computer-vision/README.md",
+      "receipt": "computer-vision-demo/reports/fashion-training-20261211.json",
+      "scope": "Official Fashion-MNIST test; not real photos.",
+      "run_path": [
+        "runId"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "CNN accuracy",
+          "path": [
+            "results",
+            "cnn",
+            "test",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.8864
+        },
+        {
+          "name": "Linear accuracy",
+          "path": [
+            "results",
+            "linear",
+            "test",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.8359
+        }
+      ],
+      "run_id": 48818852130
+    },
+    {
+      "id": "vision-localization",
+      "title": "Detection and segmentation",
+      "source": "vision-localization/README.md",
+      "receipt": "vision-localization/reports/vision-20261212.json",
+      "scope": "768 synthetic scenes; strict localization weak.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Skip mask IoU",
+          "path": [
+            "results",
+            "skip",
+            "test",
+            "mask_iou"
+          ],
+          "format": "percent",
+          "value": 0.9212776595705855
+        },
+        {
+          "name": "Skip AP75",
+          "path": [
+            "results",
+            "skip",
+            "test",
+            "map75"
+          ],
+          "format": "percent",
+          "value": 0.042696400242173124
+        }
+      ],
+      "run_id": 48842968763
+    },
+    {
+      "id": "vision-distillation",
+      "title": "ViT and knowledge distillation",
+      "source": "vision-distillation/README.md",
+      "receipt": "vision-distillation/reports/vision-distillation-20261212.json",
+      "scope": "Fixed 12k train subset; distillation reduced accuracy.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "ViT accuracy",
+          "path": [
+            "results",
+            "vit",
+            "test",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.8158
+        },
+        {
+          "name": "Student CE accuracy",
+          "path": [
+            "results",
+            "student_ce",
+            "test",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.7896
+        },
+        {
+          "name": "Student KD accuracy",
+          "path": [
+            "results",
+            "student_kd",
+            "test",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.7817
+        }
+      ],
+      "run_id": 48845462967
+    },
+    {
+      "id": "mlops",
+      "title": "Model lifecycle and deployment checks",
+      "source": "mlops/README.md",
+      "receipt": "mlops/reports/lifecycle-container-20261211.json",
+      "scope": "Local HTTP A→B→A restart-based rollback; not public production deployment.",
+      "run_path": [
+        "trainingRun"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Exact rollback",
+          "path": [
+            "lifecycle",
+            "rollback_prediction_exact"
+          ],
+          "format": "bool",
+          "value": true
+        }
+      ],
+      "run_id": 48818171433
+    },
+    {
+      "id": "inference-optimization",
+      "title": "ONNX and dynamic quantization",
+      "source": "inference-optimization/README.md",
+      "receipt": "inference-optimization/reports/inference-20261212.json",
+      "scope": "Single-run CPU microbenchmark; INT8 slower than ONNX FP32.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "ONNX FP32 bytes",
+          "path": [
+            "results",
+            "onnx_fp32",
+            "bytes"
+          ],
+          "format": "int",
+          "value": 438299
+        },
+        {
+          "name": "ONNX INT8 bytes",
+          "path": [
+            "results",
+            "onnx_int8",
+            "bytes"
+          ],
+          "format": "int",
+          "value": 113460
+        },
+        {
+          "name": "INT8 accuracy",
+          "path": [
+            "results",
+            "onnx_int8",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.8521
+        }
+      ],
+      "run_id": 48844272591
+    },
+    {
+      "id": "distributed-training",
+      "title": "DistributedDataParallel parity",
+      "source": "distributed-training/README.md",
+      "receipt": "distributed-training/reports/ddp-20261212.json",
+      "scope": "Two CPU Gloo processes; no GPU scaling or speedup.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Maximum parameter difference",
+          "path": [
+            "max_parameter_difference"
+          ],
+          "format": "scientific",
+          "value": 2.384185791015625e-7
+        },
+        {
+          "name": "Exact rank equality",
+          "path": [
+            "rank_state_exact"
+          ],
+          "format": "bool",
+          "value": true
+        }
+      ],
+      "run_id": 48845260291
+    },
+    {
+      "id": "tool-agent",
+      "title": "Bounded LLM tool use",
+      "source": "tool-agent/README.md",
+      "receipt": "tool-agent/reports/agent-20261212.json",
+      "scope": "V1 failed every task; schema-constrained v2 in progress at snapshot.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Agent correct",
+          "path": [
+            "scores",
+            "agent",
+            "correct"
+          ],
+          "format": "int",
+          "value": 0
+        },
+        {
+          "name": "Direct correct",
+          "path": [
+            "scores",
+            "direct",
+            "correct"
+          ],
+          "format": "int",
+          "value": 5
+        },
+        {
+          "name": "Tasks",
+          "path": [
+            "scores",
+            "agent",
+            "n"
+          ],
+          "format": "int",
+          "value": 12
+        }
+      ],
+      "run_id": 48843529053
+    },
+    {
+      "id": "transfer-learning",
+      "title": "Frozen ImageNet feature transfer",
+      "source": "transfer-learning/README.md",
+      "receipt": null,
+      "scope": "CIFAR-10 fixed subsets; first experiment in progress at snapshot.",
+      "run_path": null,
+      "status": "pending",
+      "metrics": []
+    }
+  ]
+}

@@ -6,15 +6,9 @@ Dream Portfolio (approved V4 design). Static HTML, CSS and JavaScript. The main 
 
 ## AI engineering labs — start here
 
-| Lab | Source and setup | Verified evaluation |
-| --- | --- | --- |
-| Document Assistant | [RAG and retrieval](labs/document-assistant/README.md) | [SciFact BM25](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48807368453); [Qwen multi-document tests](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48812428074) |
-| Recommendation System | [MovieLens models and local UI](labs/recommendation-system/README.md) | [Cold-start benchmark](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48816040975); [browser acceptance](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48816357599) |
-| End-to-End MLOps | [Training, inference, registry and Docker](labs/mlops/README.md) | [Model lifecycle](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48818171433); [container checks](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48818171440) |
-| Transformer from scratch | [Causal attention and contextual recall](labs/transformer-from-scratch/README.md) | [Benchmark CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/transformer-recall.yml) — first execution pending |
-| Computer Vision | [Training](labs/computer-vision/README.md) · [Local inference](labs/computer-vision-demo/README.md) | [CNN benchmark](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48818852130); [robustness and browser checks](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48820287120) |
+**[ML/AI research laboratory](labs/README.md)** — 14 source-linked labs with retained metrics, original CI runs, negative findings, and explicit limitations. [Machine-readable benchmark index](labs/benchmarks.json) · [Evidence integrity checker](scripts/check_lab_evidence.py).
 
-These AI-assisted engineering labs live alongside the static portfolio, but the MovieLens, MLOps and vision demos require local runtimes and/or downloaded artifacts. They are not hosted APIs. The Document Assistant browser retrieval demo is available on the static site; local generation requires Ollama. See the individual READMEs for setup, limitations and dataset terms. The cancelled SciFact dense/hybrid run is not counted as a completed benchmark.
+The browser Document Assistant is lexical-only. Other model demonstrations may require local runtimes or downloaded artifacts; they are not hosted production APIs. Earlier cancelled/negative results remain documented. The interactive studio is separate from the approved main page.
 
 ## Run locally
 

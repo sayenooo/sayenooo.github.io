@@ -21,4 +21,10 @@ Before publishing a new repository: review upstream licenses and dataset terms; 
 
 [Standalone LLM export workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/llm-export.yml) checks deterministic ZIP generation, exact source bytes, manifest coverage and SHA-256, overwrite rejection, Python/JavaScript syntax, and extracted RAG unit tests and lexical fixture. On success it uploads both source archives as `standalone-llm-source-bundles`. No model downloads or paid inference are required for this gate.
 
-**Status:** export script and offline CI acceptance workflow are committed. A successful new workflow run has not yet been verified. Full ML dependencies, LoRA tests and benchmark reproduction are separate acceptance gates. Separate repositories have not been created.
+## Verified offline export — December 12, 2026
+
+**PASS** — [CI run 48867079633](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48867079633), job 150273198286, source commit `d399cb9a765ca46d2e48c5f2db8870af2da26835`. Test, archive generation and upload steps all succeeded.
+
+[Download the two source bundles](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48867079633/artifacts/16566530444) (30,902 bytes, GitHub Actions outer archive SHA-256 `557dc045b47f8f1e19e12e023796ca18486cb78dd471f7d2494aa79f867d5350`; artifact listed as unexpired at verification). Each inner ZIP carries its own source manifest. GitHub sign-in and artifact retention may affect availability.
+
+**Status:** offline packaging acceptance passed. Full ML dependencies, extracted LoRA runtime tests and fresh benchmark reproduction remain separate acceptance gates. Separate repositories have not been created.

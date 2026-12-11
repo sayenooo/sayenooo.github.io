@@ -157,8 +157,27 @@ try {
   assert(await page.locator('body').evaluate(el=>el.classList.contains('light')),'Dream theme persisted');
   await page.locator('.theme').click();
   assert(!(await page.locator('body').evaluate(el=>el.classList.contains('light'))));
+  if(viewport.width<=600){
+   const menu=page.locator('.navmenu');
+   assert.equal(await menu.getAttribute('aria-expanded'),'false');
+   await menu.click();
+   assert(await page.locator('#dream-navlinks').isVisible());
+   await page.keyboard.press('Escape');
+   assert.equal(await menu.getAttribute('aria-expanded'),'false');
+   assert(!(await page.locator('#dream-navlinks').isVisible()));
+   await menu.click();
+  }
   await page.locator('.navlinks a[href="#projects"]').click();
   assert.equal(new URL(page.url()).hash,'#projects');
+  if(viewport.width<=600)assert.equal(await page.locator('.navmenu').getAttribute('aria-expanded'),'false');
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await page.waitForFunction(()=>!document.querySelector('.back-top').hidden);
+  assert(await page.locator('.reading-progress').evaluate(el=>el.style.transform==='scaleX(1)'));
+  await page.locator('.back-top').click();
+  await page.waitForFunction(()=>scrollY===0);
+  assert(await page.locator('.back-top').evaluate(el=>el.hidden));
+  assert.equal(await page.locator('.reveal-ready').count(),0,'Reduced motion disables reveals');
+  if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-final.png'});
   await page.goto(base);
   await page.locator('.filter[data-filter="software"]').click();
   const visible=await page.locator('.project:visible').count();

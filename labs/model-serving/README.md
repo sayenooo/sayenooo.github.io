@@ -51,3 +51,7 @@ Use Dockerfile with non-root UID 10001, read-only model mount and healthcheck. L
 ## End-to-end engineering case study
 
 [Architecture, verified evidence, release tradeoffs and remaining risks](CASE_STUDY.md).
+
+## Network deployment candidate
+
+[Authenticated network boundary and deployment gates](NETWORK_DEPLOYMENT.md). Additive candidate; not deployed, not production security certification. Existing loopback workflows remain unchanged.

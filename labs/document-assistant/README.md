@@ -32,3 +32,19 @@ node labs/document-assistant/cli.mjs --mode=hybrid --question="What does this do
 The CLI uses the fixed loopback endpoint 127.0.0.1:11434 with locally downloaded models, exact in-memory cosine search (no external vector DB), uncalibrated minimum similarity 0.3, and reciprocal rank fusion (constant 60). It rejects missing or unknown citation IDs and abstains on empty retrieval. Valid IDs do not establish factual entailment; prompt instructions are not a guarantee against injection. No model tools are exposed.
 
 Run `node labs/document-assistant/test-local.mjs` for 11 deterministic fixture assertions with mocked API responses. Live Ollama models have not been executed in this development environment. The six synthetic evaluation questions are not independent benchmark evidence.
+
+## Independent evidence-retrieval benchmark: BEIR SciFact
+
+Source: [BEIR dataset inventory](https://github.com/beir-cellar/beir/wiki/Datasets-available) and [original SciFact project](https://github.com/allenai/scifact). Use the official distribution and respect the original dataset terms. No corpus text is committed here. This protocol freezes the complete 5,183-document corpus, 300 test queries, official qrels and published archive MD5. SHA-256 is recorded for provenance. No test-set tuning. This is evidence retrieval, **not** generated-answer evaluation.
+
+```bash
+python labs/document-assistant/prepare-scifact.py .scifact
+node labs/document-assistant/benchmark-test.mjs
+node labs/document-assistant/benchmark.mjs .scifact scifact-bm25.json
+# Optional: start Ollama and pull nomic-embed-text, then:
+node labs/document-assistant/benchmark.mjs .scifact scifact-all.json --dense
+```
+
+The downloader also accepts `--archive path/to/scifact.zip` for offline preparation. Keep downloaded data outside the public website checkout, or do not commit it. For privacy use a local model only. The optional dense run indexes all abstracts in memory and may be slow. The benchmark ranks whole documents (title + abstract), rather than application chunks; no dense abstention threshold is used. BM25 uses the same tokenizer and scoring as the lab with a precomputed inverted index. Hybrid uses RRF over the top 100 candidates per retriever. Metrics: nDCG@10, Recall@10/100, MRR@10 and Hit@10; per-query metrics and provenance are exported. Compare methods only on the same complete dataset.
+
+The separate GitHub workflow runs the lexical baseline and uploads its JSON report. Dense and hybrid need a local Ollama model; neither score is claimed until execution. Answer faithfulness and citation entailment remain separate evaluation tasks.

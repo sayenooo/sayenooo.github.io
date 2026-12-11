@@ -1,0 +1,30 @@
+name: SciFact retrieval benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/document-assistant/benchmark*.mjs'
+      - 'labs/document-assistant/prepare-scifact.py'
+      - '.github/workflows/scifact.yml'
+permissions:
+  contents: read
+jobs:
+  bm25:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node labs/document-assistant/benchmark-test.mjs
+      - run: python labs/document-assistant/prepare-scifact.py /tmp/scifact
+      - run: node labs/document-assistant/benchmark.mjs /tmp/scifact scifact-bm25.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scifact-bm25-report
+          path: scifact-bm25.json

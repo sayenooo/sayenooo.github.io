@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import '../labs/document-assistant/test.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
-const routes=['','dream/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/','labs/document-assistant/'];
+const routes=['','dream/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/','labs/document-assistant/'];
 const browser=await chromium.launch({headless:true});
 try {
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
@@ -45,7 +45,11 @@ try {
    await page.waitForFunction(()=>document.querySelector('.copy-status').textContent.length>0);
    assert.match(await page.locator('.copy-status').innerText(),/Link copied|Copy the address/);
   }
+  await page.goto(base);
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sayenooo.github.io/');
+  assert.equal(await page.locator('.work').count(),6);
   await page.goto(base+'dream/');
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sayenooo.github.io/');
   assert.equal(await page.locator('.work:visible').count(),6);
   assert(await page.locator('.portrait img').evaluate(img=>img.complete && img.naturalWidth>0),'Dream portrait loaded');
   assert(await page.locator('.hero h1').isVisible(),'Dream hero');
@@ -177,7 +181,7 @@ try {
   await page.waitForFunction(()=>scrollY===0 && document.querySelector('.back-top').hidden && document.querySelector('.reading-progress').style.transform==='scaleX(0)');
   assert.equal(await page.locator('.reveal-ready').count(),0,'Reduced motion disables reveals');
   if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-final.png'});
-  await page.goto(base);
+  await page.goto(base+'legacy/');
   await page.locator('.filter[data-filter="software"]').click();
   const visible=await page.locator('.project:visible').count();
   assert(visible>0&&visible<6,'software filter');
@@ -202,7 +206,7 @@ try {
   }
   assert.equal(await page.locator('.recruiter-actions a').count(),5);
    assert.equal(await page.locator('.recruiter-actions a[href="https://healthcar-telemetry.onrender.com/"]').count(),1);
-  assert.equal(await page.locator('.recruiter-actions a[download]').getAttribute('href'),'resume/Zhansaya_Kenzhalieva_Resume.txt');
+  assert.equal(await page.locator('.recruiter-actions a[download]').getAttribute('href'),'/resume/Zhansaya_Kenzhalieva_Resume.txt');
   await page.locator('[data-copy-contact="portfolio"]').click();
   await page.waitForFunction(()=>document.querySelector('#contact-feedback').textContent.length>0);
   assert.match(await page.locator('#contact-feedback').innerText(),/Portfolio link copied|Copy manually: https:\/\/sayenooo\.github\.io\//);

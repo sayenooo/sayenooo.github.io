@@ -34,4 +34,8 @@ Use Dockerfile with non-root UID 10001, read-only model mount and healthcheck. L
 
 ## v3 observability stack
 
-[Prometheus/Grafana stack and alert protocol](observability/README.md), with separate CI acceptance. First execution pending; no live dashboard or alert delivery claim.
+[Prometheus/Grafana stack and alert protocol](observability/README.md), with separate CI acceptance. Execution completed: [verified local stack](reports/observability-20261212.json), six provisioned Grafana panels, real target-down firing and clearing; no external alert delivery.
+
+## v4 Kubernetes staged rollout
+
+[Isolated kind cluster acceptance](kubernetes/README.md): candidate scheduler configuration, rolling promotion, corrupt-model release rejection and scripted rollback. Same model weights, no weighted traffic split. First CI execution pending.

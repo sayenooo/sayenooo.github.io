@@ -1,0 +1,17 @@
+{
+  "scope": "Local Docker Compose stack, real scrape and target-down alert; other alerts tested with synthetic promtool series; no external delivery or production SLO",
+  "checks": {
+    "scrape_up": true,
+    "dashboard_panels": 6,
+    "scraped_predictions": 24,
+    "scraped_invalid_requests": 1,
+    "target_down_alert_fired": true,
+    "outage_to_alert_seconds": 15.46686063899999,
+    "alert_cleared_after_restart": true,
+    "restart_to_clear_seconds": 5.233339995999998,
+    "post_restart_http_200": true
+  },
+  "run_id": 48853219597,
+  "job_id": 150223989217,
+  "revision": "3983b6be09b06f8816569c186271c5b40a84cc8a"
+}

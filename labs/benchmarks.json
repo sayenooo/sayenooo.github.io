@@ -722,7 +722,7 @@
           "value": 293.6233989954792
         }
       ],
-      "scope": "Two 2,304-request local benchmarks disagree on batching benefit; container acceptance passed, explicit restart; see lab README.",
+      "scope": "Two local benchmarks disagree on batching benefit; container and real local monitoring acceptance passed; staged Kubernetes rollout pending.",
       "run_id": 48851908468
     }
   ]

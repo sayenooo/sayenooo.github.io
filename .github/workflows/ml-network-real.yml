@@ -1,0 +1,31 @@
+name: Real-model network acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/model-serving/network_gate.py'
+      - 'labs/model-serving/network_real_acceptance.py'
+      - '.github/workflows/ml-network-real.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  real:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r labs/model-serving/requirements.txt httpx==0.28.1 requests==2.32.5
+      - run: python labs/model-serving/retrieve.py "$RUNNER_TEMP/model.onnx"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: python labs/model-serving/network_real_acceptance.py --model "$RUNNER_TEMP/model.onnx" --out "$RUNNER_TEMP/network-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-network-evidence
+          path: ${{ runner.temp }}/network-report.json
+          if-no-files-found: error

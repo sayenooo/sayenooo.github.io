@@ -722,7 +722,7 @@
           "value": 293.6233989954792
         }
       ],
-      "scope": "Two local benchmarks disagree on batching benefit; container and real local monitoring acceptance passed; staged Kubernetes rollout pending.",
+      "scope": "Two local HTTP benchmarks, Docker, monitoring and staged Kubernetes rollback verified; single-process model release policy pending.",
       "run_id": 48851908468
     }
   ]

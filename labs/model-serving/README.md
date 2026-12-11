@@ -38,7 +38,7 @@ Use Dockerfile with non-root UID 10001, read-only model mount and healthcheck. L
 
 ## v4 Kubernetes staged rollout
 
-[Isolated kind cluster acceptance](kubernetes/README.md): candidate scheduler configuration, rolling promotion, corrupt-model release rejection and scripted rollback. Same model weights, no weighted traffic split. First CI execution pending.
+[Isolated kind cluster acceptance](kubernetes/README.md): candidate scheduler configuration, rolling promotion, corrupt-model release rejection and scripted rollback. Same model weights, no weighted traffic split. [Verified CI receipt](reports/kubernetes-20261212.json): 160 phase-sampled predictions matched; corrupt rollout blocked; scripted undo restored prior release.
 
 ## v5 model release policy
 

@@ -1,0 +1,23 @@
+{
+  "scope": "Disposable single-node kind cluster, explicit candidate route and serving-config rollout; no model-version quality gate, continuous availability or production SLA",
+  "model_sha256": "4c246e7bea7b2719942a9514b2d9385359c8540e559796103e63340278f86ed9",
+  "stable_replicas": 2,
+  "canary_replicas": 1,
+  "checks": {
+    "stable_predictions": 32,
+    "canary_predictions": 32,
+    "promoted_predictions": 32,
+    "failed_rollout_existing_predictions": 32,
+    "rollback_predictions": 32,
+    "bad_rollout_blocked": true,
+    "scripted_rollback": true
+  },
+  "timing_seconds": {
+    "promote": 9.740370203000026,
+    "failed_rollout_detection": 61.042447662,
+    "rollback": 0.17008387599997832
+  },
+  "run_id": 48853812663,
+  "job_id": 150226056910,
+  "revision": "d9a7d7548cd2ca1d8d6ae63f410149efcd4e2d98"
+}

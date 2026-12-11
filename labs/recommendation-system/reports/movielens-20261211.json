@@ -1,0 +1,60 @@
+{
+  "dataset": "MovieLens 100K",
+  "provenance": {
+    "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+    "published_md5": "0e33842e24a9c977be4e0107933c0723",
+    "archive_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+    "ratings_sha256": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490"
+  },
+  "protocol": "global timestamp split, train strictly before cutoff; positive test ratings >=4; full warm catalog, exclude all train-seen items; macro over users with eligible positives",
+  "cutoff_epoch": 889237269,
+  "train_events": 79999,
+  "test_events": 20001,
+  "train_users": 751,
+  "train_items": 1616,
+  "evaluated_users": 95,
+  "eligible_positive_events": 1571,
+  "test_positive_events": 11303,
+  "cold_user_positive_events": 9691,
+  "cold_item_positive_events_warm_user": 41,
+  "seen_positive_events": 0,
+  "k": 10,
+  "settings": {
+    "train_fraction_target": 0.8,
+    "svd_rank": 32,
+    "item_cf": "sum of binary-positive item cosine similarities",
+    "popularity": "positive training rating count"
+  },
+  "results": {
+    "popularity": {
+      "precision": 0.12736842105263158,
+      "recall": 0.10781791415020844,
+      "ndcg": 0.15958478855174688,
+      "hit": 0.49473684210526314,
+      "mrr": 0.24073099415204682,
+      "catalog_coverage": 0.04579207920792079
+    },
+    "item_cf": {
+      "precision": 0.1326315789473684,
+      "recall": 0.06615477282819548,
+      "ndcg": 0.1485998467498831,
+      "hit": 0.3894736842105263,
+      "mrr": 0.24700083542188805,
+      "catalog_coverage": 0.09034653465346534
+    },
+    "svd32": {
+      "precision": 0.11263157894736836,
+      "recall": 0.09895291919243882,
+      "ndcg": 0.14291386715607166,
+      "hit": 0.4842105263157895,
+      "mrr": 0.25096073517126144,
+      "catalog_coverage": 0.19306930693069307
+    }
+  },
+  "wall_seconds": 1.5473980659999995,
+  "numpy_version": "2.2.6",
+  "runId": 48815004886,
+  "jobId": 150088221984,
+  "artifactId": 16536794624,
+  "commit": "5cefd8aa68a214a8b0614b121726e9b4903890ff"
+}

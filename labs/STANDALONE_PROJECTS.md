@@ -27,4 +27,8 @@ Before publishing a new repository: review upstream licenses and dataset terms; 
 
 [Download the two source bundles](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48867079633/artifacts/16566530444) (30,902 bytes, GitHub Actions outer archive SHA-256 `557dc045b47f8f1e19e12e023796ca18486cb78dd471f7d2494aa79f867d5350`; artifact listed as unexpired at verification). Each inner ZIP carries its own source manifest. GitHub sign-in and artifact retention may affect availability.
 
-**Status:** offline packaging acceptance passed. Full ML dependencies, extracted LoRA runtime tests and fresh benchmark reproduction remain separate acceptance gates. Separate repositories have not been created.
+## Verified extracted LoRA runtime
+
+**PASS** — [CI run 48867325043](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48867325043), job 150274070937, commit `dcce4f8ec5e2af5b972c2d91e57bcf642cd92d57`. Fresh export and extraction outside the checkout, pinned direct dependency installation, `pip check`, and all three extracted test modules succeeded with Hugging Face offline mode enabled. This checks four unit test methods, not fresh training or inference quality.
+
+**Status:** offline packaging and extracted LoRA runtime acceptance passed. Full extracted RAG ML dependency acceptance, fresh benchmark reproduction and repository publication remain pending. The original source and evaluation history are unchanged.

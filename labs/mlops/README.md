@@ -36,3 +36,22 @@ docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop=AL
 ```
 
 Open http://127.0.0.1:8766/docs. The dedicated container CI builds the image, launches the service, checks non-root execution and performs real HTTP acceptance including 20 parallel predictions and metric accounting. No container acceptance or external deployment claimed before successful execution.
+
+## Registry and batch monitoring (v0.3)
+
+Single-operator local registry stores immutable-by-convention content-addressed JSON versions and their validation reports. It rechecks artifact integrity, ID binding and numeric gate policy before activation. An atomic active/previous pointer supports rollback; the serving process must restart using the resolved path. This is not a distributed registry, signed provenance or concurrency-safe multi-writer system. Trust the local report publisher.
+
+```bash
+cd labs/mlops
+python registry.py register artifacts/model.json artifacts/report.json
+python registry.py activate MODEL_ID
+MODEL_PATH="$(python registry.py resolve)" python -m uvicorn service:create_app --factory --host 127.0.0.1 --port 8000
+python registry.py rollback
+python drift.py --output drift-report.json
+```
+
+Replace MODEL_ID with the ID printed by register. Stop/restart the server to apply activation or rollback. The Linux/macOS shell example is not PowerShell syntax.
+
+Batch diagnostics compare each feature with the training reference using asymptotic two-sample KS, Bonferroni correction and a minimum effect size .2, requiring >=30 samples in each batch. The demo compares the historical validation set and a synthetic shift of the alcohol feature. Ties, small samples and dependence limit inference; this is an exploratory diagnostic, not evidence of live drift or model degradation. SciPy is an existing scikit-learn dependency.
+
+Initial Docker build passed but runtime failed in [run 48817322746](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48817322746): root-owned model.json created with restricted permissions was unreadable by UID 10001. The COPY ownership is corrected without dropping non-root/read-only runtime constraints. New acceptance is pending. Five lifecycle tests added.

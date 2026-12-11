@@ -11,7 +11,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_
 WORKDIR /app
 COPY requirements-serving.txt .
 RUN pip install --no-cache-dir -r requirements-serving.txt && groupadd --gid 10001 mlapp && useradd --uid 10001 --gid 10001 --no-create-home mlapp
-COPY --from=build /build/artifacts /app/artifacts
+COPY --from=build --chown=10001:10001 /build/artifacts /app/artifacts
 COPY service.py .
 USER 10001:10001
 EXPOSE 8000

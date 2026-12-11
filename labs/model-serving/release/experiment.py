@@ -52,10 +52,14 @@ def run(root,out):
     root=Path(root);retrieve(root)
     x,y,hashes=data();stable=engine(root/"model.fp32.onnx");candidate=engine(root/"model.int8.onnx")
     inputs=x.astype(np.float32)/255
-    preds=[np.concatenate([fn(a).argmax(1) for a in np.array_split(inputs,100)]) for fn in (stable,candidate)]
+    # Original benchmark evaluated with batch size 128, including the last partial batch.
+    preds=[np.concatenate([fn(inputs[i:i+128]).argmax(1) for i in range(0,len(inputs),128)]) for fn in (stable,candidate)]
+    alternate=[np.concatenate([fn(a).argmax(1) for a in np.array_split(inputs,100)]) for fn in (stable,candidate)]
+    batch_sensitivity=[int(np.sum(a!=b)) for a,b in zip(preds,alternate)]
     scores=[score(y,p) for p in preds]
     agreement=float(np.mean(preds[0]==preds[1]));reduction=1-MODELS["model.int8.onnx"][1]/MODELS["model.fp32.onnx"][1]
     decision=gate(*scores,agreement,reduction)
+    print(json.dumps(dict(stage="regression_diagnostics",batch128_accuracy=[s["accuracy"] for s in scores],batch100_accuracy=[float(np.mean(p==y)) for p in alternate],batch128_agreement=agreement,batch100_agreement=float(np.mean(alternate[0]==alternate[1])),batch_prediction_changes=batch_sensitivity,gate=decision)),flush=True)
     assert decision["passed"],decision
     # Regression against already retained known results, not a new blind test.
     assert [s["accuracy"] for s in scores]==[.8535,.8521] and agreement==.997
@@ -90,7 +94,7 @@ def run(root,out):
         for i in range(1400,1464):
             r=req(i,c);r.raise_for_status();assert r.json()==dict(version="fp32",class_id=int(preds[0][i]))
         checks["runtime_failure_fallback"]=True;checks["post_rollback_stable_requests"]=64
-    report=dict(scope="Known-test regression of frozen FP32/INT8 and sequential in-process ASGI request routing, not independent model validation or distributed canary",source_run=48844272591,models=MODELS,data_sha256=hashes,n=10000,stable=scores[0],candidate=scores[1],prediction_agreement=agreement,size_reduction=reduction,limits=LIMITS,gate=decision,degraded_gate=rejected,checks=checks,counters=router.stats)
+    report=dict(scope="Known-test regression of frozen FP32/INT8 and sequential in-process ASGI request routing, not independent model validation or distributed canary",source_run=48844272591,models=MODELS,data_sha256=hashes,n=10000,batch_prediction_changes=batch_sensitivity,stable=scores[0],candidate=scores[1],prediction_agreement=agreement,size_reduction=reduction,limits=LIMITS,gate=decision,degraded_gate=rejected,checks=checks,counters=router.stats)
     out=Path(out);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(report,indent=2)+"\n");print(json.dumps(report),flush=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--models",required=True);p.add_argument("--out",required=True);a=p.parse_args();run(a.models,a.out)

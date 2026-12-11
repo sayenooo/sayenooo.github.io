@@ -1,0 +1,263 @@
+{
+  "scope": "Actual CPU HPA in single-node disposable kind cluster with finite synthetic HTTP load; no cloud scalability or latency SLA",
+  "initial": {
+    "current": 1,
+    "desired": 1,
+    "ready": 1,
+    "cpu_percent": 3
+  },
+  "scaled": {
+    "current": 1,
+    "desired": 3,
+    "ready": 3,
+    "cpu_percent": 694
+  },
+  "final": {
+    "current": 1,
+    "desired": 1,
+    "ready": 1,
+    "cpu_percent": 3
+  },
+  "load": {
+    "ok": 93141,
+    "error": 0
+  },
+  "scale_up_observed_seconds": 18.847536415999997,
+  "scale_down_after_job_observed_seconds": 58.64314517700001,
+  "samples": [
+    {
+      "current": 0,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 0,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 0,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 0,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 0,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 1,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 1,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 1,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 1,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 1,
+      "desired": 0,
+      "ready": 1,
+      "cpu_percent": null
+    },
+    {
+      "current": 1,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 1,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 1,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 1,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 1,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 1,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 1,
+      "desired": 3,
+      "ready": 1,
+      "cpu_percent": 694
+    },
+    {
+      "current": 1,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 694
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 974
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 974
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 974
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 974
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 546
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 546
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 546
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 546
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 546
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 3
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 3
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 3
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 3
+    },
+    {
+      "current": 3,
+      "desired": 3,
+      "ready": 3,
+      "cpu_percent": 3
+    },
+    {
+      "current": 3,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 3,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 3,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 3,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 3,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    },
+    {
+      "current": 1,
+      "desired": 1,
+      "ready": 1,
+      "cpu_percent": 3
+    }
+  ],
+  "min_replicas": 1,
+  "max_replicas": 3,
+  "cpu_target_percent": 60,
+  "run_id": 48858281142,
+  "job_id": 150241919745,
+  "revision": "929557d04168fa79c9770ee1b36223d8f61d8310"
+}

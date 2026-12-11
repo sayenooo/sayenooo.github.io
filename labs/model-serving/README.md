@@ -46,7 +46,7 @@ Use Dockerfile with non-root UID 10001, read-only model mount and healthcheck. L
 
 ## v6 CPU autoscaling
 
-[HPA acceptance](autoscaling/README.md) with real Metrics Server CPU utilization and finite synthetic HTTP load in isolated kind. Initial HPA CI failed on null metrics; second run observed one to three ready replicas but wrapper timeout prevented full acceptance. [Partial evidence](reports/hpa-partial-20261212.json); timeout repair submitted.
+[HPA acceptance](autoscaling/README.md) with real Metrics Server CPU utilization and finite synthetic HTTP load in isolated kind. [Verified HPA CI](reports/hpa-20261212.json): one to three to one ready replicas, 93,141 successful synthetic HTTP requests and zero client errors. Earlier failed attempts retained in the [protocol](autoscaling/README.md).
 
 ## End-to-end engineering case study
 

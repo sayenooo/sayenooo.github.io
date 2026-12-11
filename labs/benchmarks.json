@@ -722,7 +722,7 @@
           "value": 293.6233989954792
         }
       ],
-      "scope": "HTTP, Docker, monitoring, Kubernetes rollback and isolated release policy verified; all 20 serving-batch gates passed; initial HPA failed on null metrics, rerun pending.",
+      "scope": "HTTP, Docker, monitoring, staged Kubernetes rollback, separate ASGI release and all 20 serving-batch gates verified; local HPA 1→3→1 ready replicas, 93,141 successful synthetic requests. No production SLA.",
       "run_id": 48851908468
     }
   ]

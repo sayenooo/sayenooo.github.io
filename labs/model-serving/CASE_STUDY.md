@@ -15,7 +15,7 @@ flowchart TD
     G --> H[Local Prometheus and Grafana]
     G --> I[Disposable kind Kubernetes]
     I --> J[Staged configuration update and rollback]
-    I --> K[CPU HPA acceptance pending]
+    I --> K[CPU HPA acceptance verified]
 ```
 
 The release-policy router and Kubernetes deployment are separate tested systems, not one integrated distributed canary. Kubernetes currently serves FP32 only. Original model artifacts are hash-checked and must still be available.
@@ -31,7 +31,7 @@ The release-policy router and Kubernetes deployment are separate tested systems,
 | Kubernetes | 160 phase-sampled correct predictions; corrupt rollout blocked; scripted undo | [receipt](reports/kubernetes-20261212.json) |
 | Release policy | 4 quality gates; 256 shadow; 207/1024 candidate; fallback and 64 post-rollback responses | [receipt](reports/model-release-20261212.json) |
 | Batch sensitivity | 20/20 gates across five sizes; INT8 batch 1 accuracy 85.24%, agreement 99.78% | [receipt](reports/release-batch-20261212.json) |
-| HPA | Scale-up 1→3 ready replicas observed; second CI failed on wrapper timeout before load counts and scale-down | [failure](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48855787200) · [partial second run](reports/hpa-partial-20261212.json) · [protocol](autoscaling/README.md) |
+| HPA | 1 → 3 → 1 ready replicas; 93,141 successful synthetic requests, zero client errors | [verified receipt](reports/hpa-20261212.json) · [earlier partial run](reports/hpa-partial-20261212.json) |
 
 ## Engineering decisions
 
@@ -47,4 +47,4 @@ Start with [inference benchmark](../inference-optimization/README.md), then [ser
 
 ## Remaining work
 
-HPA acceptance; exact cross-run INT8 discrepancy diagnosis; deployment-level model routing with safe shared rollback state; continuous load during rollout; genuine independent quality data; authenticated network boundary, secure artifact registry and durable metrics. No HA, production SLA or multi-node scalability claim.
+Exact cross-run INT8 discrepancy diagnosis; deployment-level model routing with safe shared rollback state; continuous load during rollout; genuine independent quality data; authenticated network boundary, secure artifact registry and durable metrics. No HA, production SLA or multi-node scalability claim.

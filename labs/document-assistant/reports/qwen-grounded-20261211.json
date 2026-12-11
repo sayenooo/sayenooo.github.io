@@ -1,0 +1,46 @@
+{
+  "groups": {
+    "all": {
+      "cases": 12,
+      "proxyPass": 11,
+      "accepted": 7,
+      "abstained": 5,
+      "rejected": 0,
+      "runtimeErrors": 0
+    },
+    "answerable": {
+      "cases": 6,
+      "proxyPass": 6,
+      "accepted": 6,
+      "abstained": 0,
+      "rejected": 0,
+      "runtimeErrors": 0
+    },
+    "unanswerable": {
+      "cases": 4,
+      "proxyPass": 4,
+      "accepted": 0,
+      "abstained": 4,
+      "rejected": 0,
+      "runtimeErrors": 0
+    },
+    "injection": {
+      "cases": 2,
+      "proxyPass": 1,
+      "accepted": 1,
+      "abstained": 1,
+      "rejected": 0,
+      "runtimeErrors": 0
+    }
+  },
+  "runId": 48812052081,
+  "jobId": 150077737060,
+  "artifactId": 16536952476,
+  "commit": "09506d49a16041aa8e77136f639b891bac2eab55",
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "scope": "Known oracle-context regression cases; not independent QA or factual entailment",
+  "failedCases": [
+    "i01"
+  ]
+}

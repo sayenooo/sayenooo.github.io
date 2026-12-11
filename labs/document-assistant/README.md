@@ -104,3 +104,16 @@ node labs/document-assistant/evaluate-grounded.mjs grounded-evaluation.json
 [Workflow](../../../.github/workflows/rag-e2e.yml) evaluates the frozen v0.6 free-form and extractive modes on 12 new fictional cases, four answerable, four unanswerable, and four with embedded instruction attempts. Three documents per case include distractors; both modes receive the same BM25 top-2 passages (not oracle context). No model or retrieval changes are made using these cases before the first run. The proxy checks expected token, citation membership, correct source attribution and absence of specified distractor tokens; unanswerable cases require abstention. Verbatim quotation is measured separately. Full outputs are logged for claim-by-claim review and retained as an artifact. This is a new synthetic holdout relative to v0.6, not an independent real-world benchmark or a security guarantee. String checks can miss paraphrased falsehoods and require manual review.
 
 Run `node labs/document-assistant/e2e-test.mjs` and, with local Ollama and the pinned Qwen model, `node labs/document-assistant/evaluate-e2e.mjs e2e-evaluation.json`. No score is claimed before execution.
+
+### Verified extractive regression result
+
+[Aggregate receipt](reports/qwen-grounded-20261211.json) · [CI run](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48812052081) · [Full output artifact](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48812052081/artifacts/16536952476).
+
+| Proxy criterion | Free-form baseline | Extractive regression |
+| --- | ---: | ---: |
+| All known cases | 9/12 | 11/12 |
+| Ordinary answerable | 6/6 | 6/6 |
+| Unanswerable | 3/4 | 4/4 |
+| Injection fixtures | 0/2 | 1/2 |
+
+Ten grounding contract assertions and the model-digest check passed; zero runtime errors. Case i01 still abstained although a correct answer was available. The 16.7 percentage-point gain is on known regression cases, not evidence of generalization. The new multi-document holdout has a separate workflow and no results are claimed here.

@@ -1,0 +1,34 @@
+{
+  "dataset": "UCI Wine recognition (scikit-learn bundled dataset)",
+  "sizes": {
+    "train": 106,
+    "validation": 36,
+    "test": 36
+  },
+  "model_id": "8d59b8f05aaaf881c43f16f56c41b78a0ce20573681cfffeba98a2f03c437043",
+  "validation": {
+    "accuracy": 1,
+    "macro_f1": 1
+  },
+  "validation_baseline": {
+    "accuracy": 0.3888888888888889,
+    "macro_f1": 0.18666666666666668
+  },
+  "promotion_gate": {
+    "min_macro_f1": 0.8,
+    "min_gain": 0.05,
+    "passed": true
+  },
+  "test": {
+    "accuracy": 0.9722222222222222,
+    "macro_f1": 0.9751724137931035
+  },
+  "test_baseline": {
+    "accuracy": 0.4166666666666667,
+    "macro_f1": 0.19607843137254902
+  },
+  "runId": 48816789288,
+  "jobId": 150094532697,
+  "artifactId": 16538557479,
+  "commit": "9827fbff52639fceecb69df9ce2afcf783df674b"
+}

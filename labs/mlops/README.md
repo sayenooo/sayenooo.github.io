@@ -19,3 +19,20 @@ python -m uvicorn service:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
 Open http://127.0.0.1:8000/docs for API exploration. GitHub Actions runs tests, training and publishes the model and report only if the gate passes. No measured metrics claimed until successful execution. Container build, external deployment, release registry and statistical monitoring remain open.
+
+## Verified training result
+
+[Training receipt](reports/wine-training-20261211.json) · [Successful CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48816789288).
+
+106 train, 36 validation, 36 test samples. Eight unit tests passed. Validation macro-F1 1.0 versus majority .186667, satisfying the gate. Held-out test accuracy 35/36 (.972222) and macro-F1 .975172 versus majority .196078. This small academic split is not external validation; do not infer production performance.
+
+## Containerized inference (v0.2)
+
+The two-stage Docker build trains the model behind the validation gate and copies only its JSON artifact and the inference code into the runtime image. Runtime dependencies exclude scikit-learn and httpx. The container runs as UID 10001, with a health check; the documented local run binds only to loopback. Base image tags and transitive dependencies are not digest-locked.
+
+```bash
+docker build -t mlops-lab:local labs/mlops
+docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:8766:8000 mlops-lab:local
+```
+
+Open http://127.0.0.1:8766/docs. The dedicated container CI builds the image, launches the service, checks non-root execution and performs real HTTP acceptance including 20 parallel predictions and metric accounting. No container acceptance or external deployment claimed before successful execution.

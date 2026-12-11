@@ -1,0 +1,50 @@
+name: MLOps container acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/mlops/**'
+      - '.github/workflows/mlops-container.yml'
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r labs/mlops/requirements.txt
+      - name: Build image with validation-gated model
+        run: docker build -t mlops-lab:ci labs/mlops
+      - name: Start constrained inference container
+        run: |
+          docker run -d --name mlops-ci --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop=ALL --security-opt=no-new-privileges --memory=512m -p 127.0.0.1:8766:8000 mlops-lab:ci
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8766/health >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8766/health
+          test "$(docker exec mlops-ci id -u)" = 10001
+      - name: Verify network contract
+        run: |
+          set -o pipefail
+          python labs/mlops/http_smoke.py | tee http-receipt.json
+          docker image inspect mlops-lab:ci --format '{{.Id}}' > image-id.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mlops-container-evidence
+          path: |
+            http-receipt.json
+            image-id.txt
+      - if: always()
+        run: |
+          docker logs mlops-ci || true
+          docker rm -f mlops-ci || true

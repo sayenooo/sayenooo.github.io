@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import '../labs/document-assistant/test.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
-const routes=['','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/','labs/document-assistant/'];
+const routes=['','dream/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/','labs/document-assistant/'];
 const browser=await chromium.launch({headless:true});
 try {
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
@@ -45,6 +45,22 @@ try {
    await page.waitForFunction(()=>document.querySelector('.copy-status').textContent.length>0);
    assert.match(await page.locator('.copy-status').innerText(),/Link copied|Copy the address/);
   }
+  await page.goto(base+'dream/');
+  assert.equal(await page.locator('.work:visible').count(),6);
+  assert(await page.locator('.portrait img').evaluate(img=>img.complete && img.naturalWidth>0),'Dream portrait loaded');
+  assert(await page.locator('.hero h1').isVisible(),'Dream hero');
+  for(const [kind,count] of [['ml',3],['software',2],['systems',1],['all',6]]){
+   await page.locator('.filters [data-filter="'+kind+'"]').click();
+   assert.equal(await page.locator('.work:visible').count(),count,'Dream '+kind+' filter');
+  }
+  await page.locator('.theme').click();
+  assert(await page.locator('body').evaluate(el=>el.classList.contains('light')));
+  await page.reload();
+  assert(await page.locator('body').evaluate(el=>el.classList.contains('light')),'Dream theme persisted');
+  await page.locator('.theme').click();
+  assert(!(await page.locator('body').evaluate(el=>el.classList.contains('light'))));
+  await page.locator('.navlinks a[href="#projects"]').click();
+  assert.equal(new URL(page.url()).hash,'#projects');
   await page.goto(base);
   await page.locator('.filter[data-filter="software"]').click();
   const visible=await page.locator('.project:visible').count();

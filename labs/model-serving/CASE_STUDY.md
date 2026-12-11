@@ -31,7 +31,7 @@ The release-policy router and Kubernetes deployment are separate tested systems,
 | Kubernetes | 160 phase-sampled correct predictions; corrupt rollout blocked; scripted undo | [receipt](reports/kubernetes-20261212.json) |
 | Release policy | 4 quality gates; 256 shadow; 207/1024 candidate; fallback and 64 post-rollback responses | [receipt](reports/model-release-20261212.json) |
 | Batch sensitivity | 20/20 gates across five sizes; INT8 batch 1 accuracy 85.24%, agreement 99.78% | [receipt](reports/release-batch-20261212.json) |
-| HPA | Initial CI failed on null currentMetrics; fix submitted, not yet accepted | [failure](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48855787200) · [protocol](autoscaling/README.md) |
+| HPA | Scale-up 1→3 ready replicas observed; second CI failed on wrapper timeout before load counts and scale-down | [failure](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48855787200) · [partial second run](reports/hpa-partial-20261212.json) · [protocol](autoscaling/README.md) |
 
 ## Engineering decisions
 

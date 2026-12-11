@@ -4,8 +4,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 CTX="kind-ml-serving-ci"
 NS="ml-serving-lab"
-def k(*args,check=True):
-    return subprocess.run(["kubectl","--context",CTX,"-n",NS,*args],capture_output=True,text=True,check=check,timeout=150)
+def k(*args,check=True,timeout=150):
+    return subprocess.run(["kubectl","--context",CTX,"-n",NS,*args],capture_output=True,text=True,check=check,timeout=timeout)
 def obj(*args):return json.loads(k(*args,"-o","json").stdout)
 def until(fn,timeout):
     start=time.monotonic()
@@ -42,7 +42,7 @@ def run(model,out):
     def scaled():
         s=sample();return s if s["ready"]>=2 and s["desired"]>=2 and s["cpu_percent"] is not None else None
     high,up_seconds=until(scaled,150)
-    k("wait","--for=condition=complete","job/hpa-load","--timeout=240s")
+    k("wait","--for=condition=complete","job/hpa-load","--timeout=240s",timeout=260)
     counts=json.loads(k("logs","job/hpa-load").stdout.strip().splitlines()[-1])
     assert counts["ok"]>0,counts
     low,down_seconds=until(idle,240)

@@ -9,3 +9,7 @@ Wait for real CPU metrics and one ready replica, then run a finite 180-second sy
 ## First CI failure and repair
 
 [Run 48855787200](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48855787200) installed Metrics Server successfully, but the first HPA poll crashed with TypeError because currentMetrics was null before initial samples. Handle null/missing lists as not-yet-measured, preserving the requirement to observe actual CPU utilization (including valid zero). Add two parser tests. No load, scale thresholds or timeout requirements relaxed. Scale-up and scale-down remain unverified pending rerun.
+
+## Second CI attempt: scale-up observed, acceptance incomplete
+
+[Run 48856884316](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48856884316) · [partial receipt](../reports/hpa-partial-20261212.json). Parser tests and Metrics Server installation passed. HPA reported 3% CPU utilization at one ready replica, then 492% utilization relative to CPU requests, desired three replicas, and three ready replicas. The load pod subsequently completed, but the Python wrapper timed out at 150 seconds while kubectl was allowed 240 seconds to await the Job Complete condition. Request counts and scale-down were not collected. Set the outer wait timeout to 260 seconds, preserving the inner 240-second limit and all load/scale criteria. Add a test for timeout forwarding. No complete HPA acceptance claim until the repeat finishes.

@@ -31,4 +31,8 @@ Before publishing a new repository: review upstream licenses and dataset terms; 
 
 **PASS** — [CI run 48867325043](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48867325043), job 150274070937, commit `dcce4f8ec5e2af5b972c2d91e57bcf642cd92d57`. Fresh export and extraction outside the checkout, pinned direct dependency installation, `pip check`, and all three extracted test modules succeeded with Hugging Face offline mode enabled. This checks four unit test methods, not fresh training or inference quality.
 
-**Status:** offline packaging and extracted LoRA runtime acceptance passed. Full extracted RAG ML dependency acceptance, fresh benchmark reproduction and repository publication remain pending. The original source and evaluation history are unchanged.
+## Verified extracted RAG runtime
+
+**PASS** — [CI run 48867684149](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48867684149), commit `5c581ef9f273224d09e6771e60f11dc3da2ba0b3`. Extracted dependency installation, pip check, retrieval tests, benchmark entry-point imports and Node syntax checks passed. No fresh model or corpus benchmark was performed.
+
+**Status:** offline packaging and both extracted runtime acceptance gates passed. Fresh benchmark reproduction, license review and separate repository publication remain pending.

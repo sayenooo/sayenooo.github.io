@@ -1,0 +1,24 @@
+name: Cloud acceptance client tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/model-serving/cloud_acceptance.py'
+      - 'labs/model-serving/test_cloud_acceptance.py'
+      - '.github/workflows/ml-cloud-client.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r labs/model-serving/requirements.txt httpx==0.28.1
+      - run: |
+          cd labs/model-serving
+          python -m unittest -v test_cloud_acceptance

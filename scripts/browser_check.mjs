@@ -1,7 +1,8 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import '../labs/document-assistant/test.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
-const routes=['','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/'];
+const routes=['','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/','labs/document-assistant/'];
 const browser=await chromium.launch({headless:true});
 try {
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
@@ -94,6 +95,19 @@ try {
   await page.goto(base+'healthcar/');
   await page.locator('#next').click();
   await page.locator('#prev').click();
+  await page.goto(base+'labs/document-assistant/');
+  await page.waitForFunction(()=>document.querySelector('#results article'));
+  assert.match(await page.locator('#results article').first().innerText(),/Battery research/);
+  await page.locator('#query').fill('xylophone zeppelin');
+  await page.locator('#query-form button').click();
+  assert.match(await page.locator('#results').innerText(),/Abstaining/);
+  await page.locator('#files').setInputFiles({name:'local-test.txt',mimeType:'text/plain',buffer:Buffer.from('Quasar calibration fixture.')});
+  await page.waitForFunction(()=>document.querySelector('#status').textContent==='Local files indexed.');
+  await page.locator('#query').fill('quasar calibration');
+  await page.locator('#query-form button').click();
+  assert.match(await page.locator('#results article').first().innerText(),/local-test.txt/);
+  await page.locator('#reset').click();
+  assert.match(await page.locator('#results').innerText(),/Abstaining/);
   assert.deepEqual(errors,[],'Uncaught JavaScript exceptions');
   await context.close();
   console.log('PASS',viewport.width+'px',routes.length+' pages + interaction smoke checks');

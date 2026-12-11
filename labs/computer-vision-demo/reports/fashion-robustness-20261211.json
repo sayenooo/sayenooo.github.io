@@ -1,0 +1,61 @@
+{
+  "scope": "Exploratory deterministic corruptions of official test images; no training, tuning or external validation",
+  "test_images": 10000,
+  "data_sha256": {
+    "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+    "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+    "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+    "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+  },
+  "weights_sha256": {
+    "linear": "5da70841b5db2904c14699d879c2a1f28b1adb6c2090e1d7b03b8cb7d1ee3da2",
+    "cnn": "31bda9bead9df7118b583c0220595d680930902c14a5c9f1d1c2a4d89f843af5"
+  },
+  "settings": {
+    "shift_pixels": 3,
+    "brightness_factor": 0.5,
+    "noise_sd_pixels": 25,
+    "noise_seed": 20261211
+  },
+  "results": {
+    "linear": {
+      "clean": {
+        "accuracy": 0.8359,
+        "macro_f1": 0.8345197820923309
+      },
+      "shift_right_3": {
+        "accuracy": 0.296,
+        "macro_f1": 0.25062159321972527
+      },
+      "dim_50pct": {
+        "accuracy": 0.8313,
+        "macro_f1": 0.8319315410240739
+      },
+      "noise_sd_25": {
+        "accuracy": 0.818,
+        "macro_f1": 0.8181286235877353
+      }
+    },
+    "cnn": {
+      "clean": {
+        "accuracy": 0.8864,
+        "macro_f1": 0.8871496141662032
+      },
+      "shift_right_3": {
+        "accuracy": 0.4585,
+        "macro_f1": 0.43094756436293996
+      },
+      "dim_50pct": {
+        "accuracy": 0.866,
+        "macro_f1": 0.8654821819763662
+      },
+      "noise_sd_25": {
+        "accuracy": 0.8067,
+        "macro_f1": 0.8121492253075349
+      }
+    }
+  },
+  "runId": 48820287120,
+  "jobId": 150106954629,
+  "commit": "f874f8b3c081f88fcdf7000d72ff793b12c801b0"
+}

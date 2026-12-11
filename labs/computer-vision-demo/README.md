@@ -19,3 +19,7 @@ The inference workflow also evaluates the saved models on the original 10,000 te
 ## Acceptance correction
 
 Run [48819961102](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48819961102) passed six demo/corruption contract tests, artifact download and verified model loading, HTTP health, and desktop browser acceptance. Mobile overflow failed at width 390px. The grid now allows tracks and children to shrink, file/model controls are width constrained, and the robustness report is uploaded before browser acceptance so a UI failure does not discard completed measurements. Both mobile acceptance and robustness results remain unverified until the new run completes.
+
+## Accepted local prototype v0.4
+
+[Verified inference and browser run](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48820287120) · [Robustness receipt](reports/fashion-robustness-20261211.json). Six demo tests, trained-weight loading, clean replay, all corruption evaluations and desktop/mobile acceptance passed. Accuracy: linear clean 83.59%, shift 29.60%, dim 83.13%, noise 81.80%; CNN clean 88.64%, shift 45.85%, dim 86.60%, noise 80.67%. CNN loses 42.79 percentage points under the three-pixel shift and trails linear under the chosen Gaussian noise. These are substantial limitations. No ordinary-photo or production validation claim.

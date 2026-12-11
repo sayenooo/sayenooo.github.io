@@ -1,39 +1,44 @@
 ZHANSAYA KENZHALIEVA
 Junior ML Engineer / Software Engineer
-Almaty, Kazakhstan | dearsayaaa@gmail.com
+Kazakhstan | dearsayaaa@gmail.com
 Portfolio: https://sayenooo.github.io/
 GitHub: https://github.com/sayenooo
 LinkedIn: https://www.linkedin.com/in/zhansaya-kenzhalieva-3aa95a450/
 
 PROFESSIONAL PROFILE
-Information Systems undergraduate focused on applied machine learning and Python software engineering. Developed EV research workflows for anomaly detection and forecasting, and contributed to secure backend architecture for a mobile team project. Experience with reproducible evaluation, data processing, REST APIs and database access control. Seeking junior or internship roles in ML, AI or backend engineering.
+Information Systems undergraduate and junior ML engineering candidate with academic and AI-assisted portfolio projects in predictive maintenance, retrieval, recommendation systems, computer vision and model deployment. Focused on reproducible experiments, Python APIs, validation, testing and documented engineering trade-offs.
 
 TECHNICAL SKILLS
 Programming: Python, SQL, C++, Java
-Machine learning: scikit-learn, PyTorch, TensorFlow; classification, regression, anomaly detection, time-series forecasting
-Data analysis: pandas, NumPy, Matplotlib; preprocessing and experimental evaluation
-Backend & tools: FastAPI, REST APIs, PostgreSQL, Supabase, Git, Docker, GitHub Actions, Linux
+ML & AI: scikit-learn, PyTorch, TensorFlow; classification, forecasting, anomaly detection, clustering, CNN, BM25 retrieval, RAG, collaborative filtering
+Data & evaluation: pandas, NumPy, Matplotlib; temporal splits, baseline comparison, ranking metrics, data provenance
+Engineering: FastAPI, REST, PostgreSQL, Supabase, Git, Docker, GitHub Actions, MQTT; model versioning, rollback, testing
 
 SELECTED ENGINEERING PROJECTS
-HealthCar — EV Health Monitoring & Predictive Maintenance
-Independent ML research project · 2026–present
-- Built Python data-processing and ML research workflows across battery, motor, inverter, thermal and charging domains.
-- Evaluated 10 research studies against task-specific baselines; NASA one-cycle SOH MAE was 0.4687 vs 0.5660 percentage points (17.2% lower).
-- Documented 10,957 source results in a scoped Linux archive scenario; independent physical-EV validation remains open.
-Case study: https://sayenooo.github.io/projects/ev-predictive-maintenance/
+HealthCar — EV Predictive Maintenance
+Independent academic research · 2026
+- Organized AI-assisted research workflows across five EV component domains and ten studies, with documented baselines and reproducibility checks.
+- NASA one-cycle SOH forecast: MAE 0.4687 vs 0.5660 percentage points (17.2% lower); independent physical-EV validation remains open.
+Evidence: https://sayenooo.github.io/projects/ev-predictive-maintenance/
 
-ActivityMap — Social Activity Discovery Platform
-System Architect & Backend Developer · Team project, 2026
-- Designed backend architecture and implemented FastAPI REST APIs for discovery, registration, messaging and organizer workflows.
-- Used PostgreSQL, Supabase Auth, JWT and row-level security for authorization; contributed to automated testing and React Native/Expo integration.
-- The candidate recorded 4,683/4,683 local regression tests before the Expo update; full post-update acceptance remains pending.
-Case study: https://sayenooo.github.io/projects/activitymap/
+Applied AI Engineering Labs
+AI-assisted independent learning projects · 2026
+- Document Assistant: BM25 on 5,183 SciFact documents / 300 queries, nDCG@10 0.6641; local Qwen and extractive RAG evaluated with documented failure cases.
+- Recommendation: MovieLens 100K temporal benchmark; Hybrid RRF Hit@10 93.23% on 192 cold-start users given three seed films.
+- MLOps: validation-gated training, JSON model registry, Docker/FastAPI, verified HTTP A→B→A rollback and concurrent inference checks.
+- Computer Vision: PyTorch CNN achieved 88.64% vs 83.59% linear baseline on 10,000 Fashion-MNIST test images; corruption and browser tests.
+Evidence: https://sayenooo.github.io/#labs
+
+ActivityMap — Social Activity Discovery
+Team software engineering project · 2026
+- Contributed to backend architecture and FastAPI/PostgreSQL workflows with Supabase Auth, JWT, row-level security and mobile integration.
+- Documented registration, access-control and attendance rules; pre-Expo-update regression recorded 4,683/4,683 tests. Full post-update acceptance remains pending.
+Evidence: https://sayenooo.github.io/projects/activitymap/
 
 Flight Trajectory Analysis
-Machine learning project · 2026
-- Contributed to trajectory preprocessing and HDBSCAN analysis of 309 accepted flights and 1,121,503 position points.
-- Evaluated 15 parameter configurations; the exploratory working setting contained four clusters and 14 noise flights.
-Case study: https://sayenooo.github.io/projects/flight-trajectory-analysis/
+Team aerospace AI project · 2026
+- Contributed to preprocessing and HDBSCAN analysis of 309 flights / 1,121,503 position points; compared 15 exploratory parameter configurations.
+Evidence: https://sayenooo.github.io/projects/flight-trajectory-analysis/
 
 ADDITIONAL EXPERIENCE
 Customer Service Specialist - Reception Administrator & Call Center Operator | May–September 2025

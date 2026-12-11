@@ -1,0 +1,35 @@
+name: Authenticated cloud inference acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cloud:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check required secret without displaying it
+        env:
+          ML_API_TOKEN: ${{ secrets.ML_API_TOKEN }}
+        run: |
+          python -c "import os,sys; sys.exit(0 if len(os.environ.get('ML_API_TOKEN',''))>=32 else 'Configure ML_API_TOKEN in repository Actions secrets')"
+      - run: python -m pip install -r labs/model-serving/requirements.txt httpx==0.28.1 requests==2.32.5
+      - name: Retrieve exact reference model
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python labs/model-serving/retrieve.py "$RUNNER_TEMP/model.onnx"
+      - name: Verify actual external predictions
+        env:
+          ML_API_TOKEN: ${{ secrets.ML_API_TOKEN }}
+        run: python labs/model-serving/cloud_acceptance.py --url https://sayenooo-ml-inference-7i58.onrender.com --model "$RUNNER_TEMP/model.onnx" --out "$RUNNER_TEMP/cloud-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: authenticated-cloud-evidence
+          path: ${{ runner.temp }}/cloud-report.json
+          if-no-files-found: error

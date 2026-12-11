@@ -1,0 +1,30 @@
+name: Standalone LLM export acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/export_llm_projects.py'
+      - 'scripts/test_llm_exports.py'
+      - '.github/workflows/llm-export.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/test_llm_exports.py
+      - run: python scripts/export_llm_projects.py --output "${{ runner.temp }}/llm-exports"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: standalone-llm-source-bundles
+          path: ${{ runner.temp }}/llm-exports/*.zip
+          if-no-files-found: error

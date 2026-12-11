@@ -16,4 +16,20 @@ Render's [free web service limits](https://render.com/docs/free) include idle sp
 - Check authenticated Prometheus counters; use bounded traffic only.
 - Record cold start, memory and restart behavior, and any proxy-level admission limits. No public launch or monitoring claim until these checks succeed.
 
-Status: configuration prepared; hosting, secret provisioning, build and external acceptance not performed.
+## Reviewed infrastructure plan
+
+[Render Blueprint plan](https://dashboard.render.com/blueprint/exs-dce5pn56e07s73dhv4c0/sync/exe-dce5pnl6e07s73dhv55g) was created successfully. It proposes one new free Singapore web service, `sayenooo-ml-inference-7i58`, with auto-sync disabled. It does not modify existing services. The plan requires a manually supplied GITHUB_TOKEN. Approval and build have not been performed.
+
+## External HTTPS acceptance client
+
+[cloud_acceptance.py](cloud_acceptance.py) is a bounded client restricted to the planned Render origin; confirm the actual assigned URL in Render before using it. It refuses redirects, uses TLS certificate verification, checks denied routes, verifies the model digest and compares up to eight synthetic predictions to the hash-verified local model. It reads ML_API_TOKEN from the local environment; no token is recorded in the report. It checks a process-local counter delta and the protected Prometheus endpoint, not durable monitoring.
+
+With the exact local model and a privately set ML_API_TOKEN, install requirements and httpx==0.28.1, then run:
+
+```bash
+python labs/model-serving/cloud_acceptance.py --url https://sayenooo-ml-inference-7i58.onrender.com --model /path/to/model.onnx --out cloud-report.json
+```
+
+[Offline client CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/ml-cloud-client.yml) uses mock HTTP responses only. It does not contact the planned host or use real credentials.
+
+Status: infrastructure plan and acceptance client prepared; approval, secret provisioning, build, offline client CI result and external acceptance pending.

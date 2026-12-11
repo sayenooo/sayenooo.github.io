@@ -95,6 +95,28 @@ try {
   assert.equal(await page.locator('#benchmark-delta').innerText(),'17.2%');
   assert.equal(await page.locator('#toolkit .toolkit-grid article').count(),4);
   if(process.env.CI){await page.locator('#model-comparison').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-benchmark.png'});}
+  await page.waitForFunction(()=>document.querySelector('#km-inertia').textContent!=='—');
+  const startInertia=Number(await page.locator('#km-inertia').innerText());
+  await page.locator('#km-step').click();
+  assert.equal(await page.locator('#km-iteration').innerText(),'1');
+  assert(Number(await page.locator('#km-inertia').innerText())<=startInertia);
+  await page.locator('#km-run').click();
+  assert.equal(await page.locator('#km-status').innerText(),'Converged');
+  await page.locator('#km-k').selectOption('4');
+  assert.equal(await page.locator('#km-iteration').innerText(),'0');
+  await page.locator('#km-data').selectOption('overlap');
+  await page.locator('#km-run').click();
+  assert.equal(await page.locator('#km-status').innerText(),'Converged');
+  await page.locator('#knn-k').selectOption('7');
+  assert.equal(Number(await page.locator('#knn-a').innerText())+Number(await page.locator('#knn-b').innerText()),7);
+  await page.locator('#knn-x').focus();
+  await page.keyboard.press('Home');
+  assert.equal(await page.locator('#knn-pred').innerText(),'Class A');
+  await page.keyboard.press('End');
+  assert.equal(await page.locator('#knn-pred').innerText(),'Class B');
+  await page.locator('#knn-reset').click();
+  assert.equal(await page.locator('#knn-k').inputValue(),'3');
+  if(process.env.CI){await page.locator('#playground').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-playground.png'});}
   const pdf=await page.request.get(base+'resume/Zhansaya_Kenzhalieva_Resume.pdf');
   assert(pdf.ok(),'PDF resume available');
   assert((await pdf.body()).subarray(0,8).toString().startsWith('%PDF-1.'),'PDF header');

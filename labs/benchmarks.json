@@ -686,6 +686,16 @@
       ],
       "scope": "540 held-out digits; five paired draws, simulated noise and idealized repair; no external validation.",
       "run_id": 48851079033
+    },
+    {
+      "id": "model-serving",
+      "title": "Bounded HTTP model serving",
+      "source": "model-serving/README.md",
+      "receipt": null,
+      "run_path": null,
+      "status": "pending",
+      "metrics": [],
+      "scope": "Loopback FastAPI and dynamic batching, first execution pending."
     }
   ]
 }

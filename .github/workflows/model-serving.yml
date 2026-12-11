@@ -1,0 +1,31 @@
+name: FastAPI dynamic batching serving benchmark
+on:
+  push:
+    branches: [main]
+    paths: ['labs/model-serving/**', '.github/workflows/model-serving.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 onnxruntime==1.21.0 fastapi==0.115.12 uvicorn==0.34.2 httpx==0.28.1 requests==2.32.5 pydantic==2.11.4
+      - run: python labs/model-serving/test_service.py
+      - run: python labs/model-serving/retrieve.py /tmp/serving/model.onnx
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: python labs/model-serving/benchmark.py --model /tmp/serving/model.onnx --out /tmp/serving/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serving-benchmark-evidence
+          path: /tmp/serving/report.json

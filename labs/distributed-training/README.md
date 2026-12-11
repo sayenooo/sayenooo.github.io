@@ -6,8 +6,13 @@ Measure training-loop time (excludes process launch and rendezvous), but two ran
 
 ```bash
 pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+pip install numpy==2.2.6
 python labs/distributed-training/test_ddp.py
 python labs/distributed-training/experiment.py --out artifacts
 ```
 
 [CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/distributed-training.yml).
+
+## Initial CI failure
+
+[Run 48844786010](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48844786010): all three unit tests passed and both Gloo ranks connected, but all_gather_object failed because PyTorch's deserialization calls tensor.numpy() and NumPy was missing. Pin NumPy 2.2.6 in CI and reproduction instructions; no parity tolerance or training protocol changed. Re-run required.

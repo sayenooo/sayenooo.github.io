@@ -29,6 +29,12 @@ Set ML_MODEL_PATH to the exact verified model file (see parent README), ML_API_T
 
 ## Real model HTTP gate
 
-[Real-model network acceptance workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/ml-network-real.yml) retrieves the retained hash-verified ONNX artifact, starts Uvicorn on loopback, compares 32 synthetic HTTP predictions to direct model outputs, and checks authentication, model identity, validation and protected metrics. This is a new CI gate, not a cloud deployment. Result pending verification.
+[Real-model network acceptance workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/ml-network-real.yml) retrieves the retained hash-verified ONNX artifact, starts Uvicorn on loopback, compares 32 synthetic HTTP predictions to direct model outputs, and checks authentication, model identity, validation and protected metrics. This is a new CI gate, not a cloud deployment. Result verified below.
 
-Status: unit acceptance passed; real-model network acceptance and hosting acceptance remain pending.
+## Verified real-model network acceptance
+
+**PASS** — [CI 48868269893](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48868269893), job 150277429465, commit `c39a8a0e686ae698231d71bce29896f6ae5edb3b`. The retained ONNX artifact was retrieved and checksum-verified. All 32 synthetic HTTP predictions matched direct ONNX class IDs and logits within the test tolerance; authentication, protected metrics, validation and model identity checks passed.
+
+[Original evidence artifact](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48868269893/artifacts/16566830695), outer archive SHA-256 `d625c79e5d4222a7e5811e2c006feebf057e43a2695e5e26e3368f5e7444d4e8`. This is loopback CI, not external HTTPS or a quality benchmark.
+
+Status: unit and real-model network acceptance passed; durable model supply, hosting and cloud monitoring remain pending.

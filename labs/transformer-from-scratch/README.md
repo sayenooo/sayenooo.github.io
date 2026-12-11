@@ -34,3 +34,7 @@ python experiment.py --output artifacts
 ```
 
 [Benchmark workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/transformer-recall.yml) publishes the checkpoint and report; metrics and limitations will be retained after actual execution. Do not treat a successful workflow as a model quality threshold.
+
+## Verified result
+
+[CI run 48839298029](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48839298029) · [receipt](reports/recall-20261212.json). Three tests passed; 102,728 parameters, 16 epochs. Test accuracy 100% (2,048/2,048), query-frequency baseline 12.06%, shifted-context accuracy 100%. Synthetic associative recall only, not natural-language or external validation.

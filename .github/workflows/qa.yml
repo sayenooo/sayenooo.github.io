@@ -23,6 +23,8 @@ jobs:
           node-version: '22'
       - name: Static checks
         run: python scripts/check_site.py
+      - name: Local RAG contract tests
+        run: node labs/document-assistant/test-local.mjs
       - name: Install browser
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1

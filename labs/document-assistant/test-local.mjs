@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {cosine,denseRank,fuse,validateAnswer,embed,generate} from './local-rag.mjs';
+const c=[{"id":"a","source":"A","text":"alpha"},{"id":"b","source":"B","text":"beta"}], v=[[1,0],[0,1]], h=denseRank(c,v,[1,0]);
+const raw="{\"abstain\":false,\"claims\":[{\"text\":\"alpha\",\"citations\":[\"a\"]}]}";
+const mock=async(url,opts)=>({ok:true,json:async()=>url.endsWith('/embed')?{embeddings:JSON.parse(opts.body).input.map(()=>[1,0])}:{response:raw}});
+assert.equal(cosine([2,0],[1,0]),1);
+assert.equal(cosine([1,0],[-1,0]),-1);
+assert.deepEqual(h.map(x=>x.id),['a']);
+assert.equal(fuse([c[1],c[0]],[c[0]])[0].id,'a');
+assert.equal(validateAnswer(raw,h).status,'citation_ids_valid');
+assert.equal(validateAnswer(raw.replace('["a"]','["z"]'),h).status,'rejected');
+assert.equal(validateAnswer('bad',h).status,'rejected');
+assert.equal(validateAnswer('{"abstain":true,"claims":[]}',h).status,'abstained');
+assert.deepEqual(await embed(['x','y'],mock),[[1,0],[1,0]]);
+assert.equal((await generate('q',h,mock)).status,'citation_ids_valid');
+assert.equal((await generate('q',[],()=>{throw Error('network')})).status,'abstained');
+console.log('11 fixture checks passed; no live model called');

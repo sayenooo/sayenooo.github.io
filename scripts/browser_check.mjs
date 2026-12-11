@@ -49,6 +49,18 @@ try {
   assert.equal(await page.locator('.work:visible').count(),6);
   assert(await page.locator('.portrait img').evaluate(img=>img.complete && img.naturalWidth>0),'Dream portrait loaded');
   assert(await page.locator('.hero h1').isVisible(),'Dream hero');
+  const heroGeometry=await page.evaluate(()=>{const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom}};return {hero:rect('.hero'),title:rect('.hero h1'),portrait:rect('.portrait'),buttons:rect('.hero .buttons'),socials:rect('.hero .socials'),viewport:innerHeight}});
+  assert(heroGeometry.title.bottom<heroGeometry.portrait.y,'Dream title and portrait do not overlap');
+  assert(heroGeometry.portrait.bottom<heroGeometry.buttons.y,'Dream portrait and buttons do not overlap');
+  assert(heroGeometry.buttons.bottom<heroGeometry.socials.y,'Dream buttons and social icons do not overlap');
+  if(viewport.width>600){
+   assert(Math.abs(heroGeometry.portrait.w/heroGeometry.hero.h-.35)<.04,'Dream reference portrait proportion');
+   assert(Math.abs(heroGeometry.title.y/heroGeometry.hero.h-.119)<.04,'Dream reference title proportion');
+   assert(heroGeometry.socials.bottom<=heroGeometry.viewport,'Dream hero fits desktop viewport');
+  }
+  console.log('Dream geometry',viewport.width,JSON.stringify(heroGeometry));
+  if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'.png'});
+
   for(const [kind,count] of [['ml',3],['software',2],['systems',1],['all',6]]){
    await page.locator('.filters [data-filter="'+kind+'"]').click();
    assert.equal(await page.locator('.work:visible').count(),count,'Dream '+kind+' filter');

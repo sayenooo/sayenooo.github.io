@@ -24,6 +24,7 @@ jobs:
       - run: python -m unittest discover -s labs/mlops -p 'test_*.py'
       - run: python labs/mlops/train.py --out /tmp/mlops-artifacts
       - run: python labs/mlops/drift.py --output /tmp/mlops-artifacts/drift-report.json
+      - run: python labs/mlops/lifecycle_smoke.py --output /tmp/mlops-artifacts/lifecycle-receipt.json
       - uses: actions/upload-artifact@v4
         with:
           name: mlops-training-evidence

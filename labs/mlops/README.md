@@ -55,3 +55,12 @@ Replace MODEL_ID with the ID printed by register. Stop/restart the server to app
 Batch diagnostics compare each feature with the training reference using asymptotic two-sample KS, Bonferroni correction and a minimum effect size .2, requiring >=30 samples in each batch. The demo compares the historical validation set and a synthetic shift of the alcohol feature. Ties, small samples and dependence limit inference; this is an exploratory diagnostic, not evidence of live drift or model degradation. SciPy is an existing scikit-learn dependency.
 
 Initial Docker build passed but runtime failed in [run 48817322746](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48817322746): root-owned model.json created with restricted permissions was unreadable by UID 10001. The COPY ownership is corrected without dropping non-root/read-only runtime constraints. New acceptance is pending. Five lifecycle tests added.
+
+## Real model activation and rollback acceptance (v0.4)
+
+The lifecycle smoke test fits two distinct logistic regression models (C=1 and C=.3) on the same training split, validates both against the original promotion gate and checks that their coefficients differ. It does not evaluate the test set again for this lifecycle experiment. It starts a real loopback Uvicorn server three times (version A, B, A after rollback), verifies health and prediction model IDs, checks that probability outputs change on activation, and requires exact restoration of the initial prediction on rollback. No new test accuracy claim or model selection on held-out test data. This is local restart-based deployment acceptance, not zero-downtime or external cloud deployment.
+
+```bash
+python labs/mlops/lifecycle_smoke.py --output lifecycle-receipt.json
+```
+The lifecycle receipt is retained in CI only after the test succeeds. Public hosting remains outside the current local release scope.

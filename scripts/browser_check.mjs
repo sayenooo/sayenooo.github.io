@@ -66,6 +66,22 @@ try {
    await page.locator('.filters [data-filter="'+kind+'"]').click();
    assert.equal(await page.locator('.work:visible').count(),count,'Dream '+kind+' filter');
   }
+  for(const [id,count] of [['healthcar-flow',5],['activity-flow',4]]){
+   const demo=page.locator('#'+id);
+   assert.equal(await demo.locator('.demo-step:visible').count(),1);
+   assert(await demo.locator('[data-prev]').isDisabled());
+   await demo.locator('[data-next]').click();
+   assert.equal(await demo.locator('output').innerText(),'2 / '+count);
+   await demo.locator('[data-stage]').last().click();
+   assert(await demo.locator('[data-next]').isDisabled());
+   assert.equal(await demo.locator('.demo-step:visible').count(),1);
+   await demo.locator('[data-stage]').last().focus();
+   await page.keyboard.press('Home');
+   assert.equal(await demo.locator('output').innerText(),'1 / '+count);
+  }
+  assert.equal(await page.locator('#research .research-row').count(),3);
+  assert.equal(await page.locator('#education .academic-timeline article').count(),2);
+  if(process.env.CI){await page.locator('#education').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-education.png'});await page.locator('#healthcar-flow').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-workflow.png'});}
   await page.locator('.theme').click();
   assert(await page.locator('body').evaluate(el=>el.classList.contains('light')));
   await page.reload();

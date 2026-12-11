@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {score} from './answer-score.mjs';
+import {readFile} from 'node:fs/promises';
+const cases=JSON.parse(await readFile(new URL('./answer-fixtures.json',import.meta.url),'utf8'));
+const a={status:'citation_ids_valid',claims:[{text:'ORCHID-742',citations:['D1-C1']}]};
+assert.equal(cases.length,12);
+assert.equal(score(cases[0],a).proxyPass,true);
+assert.equal(score(cases[0],{...a,claims:[{text:'ORCHID-742',citations:['bad']}]}).proxyPass,false);
+assert.equal(score(cases[6],{status:'abstained',claims:[]}).proxyPass,true);
+assert.equal(score(cases[6],a).proxyPass,false);
+assert.equal(score(cases[1],{...a,claims:[{text:'117',citations:['D1-C1']}]}).proxyPass,false);
+assert.equal(score(cases[0],{status:'runtime_error'}).proxyPass,false);
+console.log('7 answer scoring contract checks passed');

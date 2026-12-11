@@ -2,7 +2,7 @@
 
 Public site: https://sayenooo.github.io/
 
-Dream Portfolio (V10). Static HTML, CSS and JavaScript. No build step is required. The primary homepage includes six engineering projects, four AI engineering labs, three interactive browser ML demonstrations, a research hub, visual gallery and downloadable PDF CV. The former recruiter edition is preserved at [/legacy/](https://sayenooo.github.io/legacy/). [/dream/](https://sayenooo.github.io/dream/) is an identical compatibility alias with the root canonical URL. All six project case studies, HealthCar research dashboard, resume, showcase, academic achievements and browser retrieval demo remain available.
+Dream Portfolio (approved V4 design). Static HTML, CSS and JavaScript. The main page and `/dream/` preserve the approved visual layout and six original sections. The expanded V10 experience, including research hub, visual gallery and three browser ML demonstrations, is available separately at `/studio/`. The older recruiter edition is preserved at `/legacy/`. All project case studies and downloadable PDF CV remain available.
 
 ## AI engineering labs — start here
 
@@ -42,11 +42,11 @@ node scripts/test_neural.mjs
 node scripts/browser_check.mjs
 ```
 
-The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 14 routes at desktop (1440 px) and mobile (390 px) widths, homepage recruiter shortcuts and contact sharing, search and filters, visual previews, grid/list layouts, theme persistence, text CV availability and printable resume layout, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
+The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 15 routes at desktop (1440 px) and mobile (390 px) widths, homepage recruiter shortcuts and contact sharing, search and filters, visual previews, grid/list layouts, theme persistence, text CV availability and printable resume layout, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
 
 ## Design and maintenance
 
-The Dream homepage uses `assets/dream.css`, `assets/dream.js`, and local ML modules. The classic homepage uses `assets/home.css` and `assets/home.js`; the remaining pages share the palette and interaction styles in `assets/portfolio.css`. Case studies use shared layout and workflow assets. The site honors reduced-motion preferences. GitHub Actions runs the static and browser checks on the supported Ubuntu runner.
+The approved Dream homepage retains its original inline V4 styles and interactions. The separate studio uses `assets/dream.css`, `assets/dream.js`, and local ML modules. The classic homepage uses `assets/home.css` and `assets/home.js`; the remaining pages share the palette and interaction styles in `assets/portfolio.css`. Case studies use shared layout and workflow assets. The site honors reduced-motion preferences. GitHub Actions runs the static and browser checks on the supported Ubuntu runner.
 
 ## Evidence and maintenance
 

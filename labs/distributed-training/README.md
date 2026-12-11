@@ -1,0 +1,13 @@
+# Distributed training — PyTorch DDP numerical parity
+
+AI-assisted ML systems experiment. Compare single-process training and actual two-process CPU Gloo DistributedDataParallel with equal global batch 64 (local 32 per rank), identical initialization, SGD momentum, deterministic synthetic classification data, four epochs. 1,024 train and 256 held-out samples, no GPU requirement. DistributedSampler shuffles with fixed seed and epoch, exact rank partition interleaving must reproduce single-process sample order. Loss is reduced by sample count. Require exact final parameter agreement between ranks and tolerance 1e-5 for parameters and epoch loss against the one-process baseline. Three unit tests plus actual distributed assertions.
+
+Measure training-loop time (excludes process launch and rendezvous), but two ranks use two CPU threads in total versus one for single process; this is not a fair speed scaling study. No multi-node, NCCL, GPU, FSDP or large-model capability claim. First run pending.
+
+```bash
+pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+python labs/distributed-training/test_ddp.py
+python labs/distributed-training/experiment.py --out artifacts
+```
+
+[CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/distributed-training.yml).

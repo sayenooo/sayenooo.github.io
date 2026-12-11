@@ -11,4 +11,8 @@ python labs/inference-optimization/test_inference.py
 python labs/inference-optimization/experiment.py --data /tmp/fashion --out /tmp/inference-opt
 ```
 
-[CI workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/inference-optimization.yml). First execution pending; no performance result claimed.
+[CI workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/inference-optimization.yml). First execution completed.
+
+## Verified benchmark
+
+[CI 48844272591](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48844272591) · [Receipt](reports/inference-20261212.json). Three tests passed. PyTorch/ONNX FP32/INT8 accuracy 85.35%/85.35%/85.21%, artifact bytes 439796/438299/113460. FP32 export prediction agreement 100%, INT8 99.7%; ONNX INT8 74.11% smaller than ONNX FP32. Batch-1 median latency 35.09/6.17/9.16 microseconds; INT8 did not beat FP32 latency. Single CPU-runner microbenchmark, no production SLA or hardware-general speedup claim.

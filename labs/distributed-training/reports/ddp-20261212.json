@@ -1,0 +1,45 @@
+{
+  "scope": "Single-host CPU Gloo DDP numerical parity on synthetic classification; not GPU scaling",
+  "torch": "2.10.0+cpu",
+  "world_sizes": [
+    1,
+    2
+  ],
+  "global_batch": 64,
+  "local_batches": [
+    64,
+    32
+  ],
+  "epochs": 4,
+  "train": 1024,
+  "test": 256,
+  "steps_per_epoch": 16,
+  "rank_state_exact": true,
+  "sampler_coverage_exact": true,
+  "max_parameter_difference": 2.384185791015625e-7,
+  "max_epoch_loss_difference": 6.984919309616089e-9,
+  "single": {
+    "loss": [
+      1.1786547377705574,
+      0.5052679106593132,
+      0.20731991855427623,
+      0.1256851558573544
+    ],
+    "accuracy": 0.921875,
+    "seconds": 0.027752579999997806
+  },
+  "ddp": {
+    "loss": [
+      1.1786547414958477,
+      0.5052679115906358,
+      0.20731991156935692,
+      0.12568515294697136
+    ],
+    "accuracy": 0.921875,
+    "seconds": 0.06581775800000855
+  },
+  "threads_per_process": 1,
+  "run_id": 48845260291,
+  "job_id": 150195781373,
+  "revision": "57a5a0af3159d7c2352fd157f3ef3f4852ffffb2"
+}

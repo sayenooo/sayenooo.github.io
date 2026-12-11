@@ -37,3 +37,10 @@ jobs:
             sleep 1
           done
           node scripts/browser_check.mjs
+      - name: Save Dream visual previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dream-hero-previews
+          path: dream-hero-*.png
+          if-no-files-found: ignore

@@ -6,7 +6,7 @@ Dream Portfolio (approved V4 design). Static HTML, CSS and JavaScript. The main 
 
 ## AI engineering labs — start here
 
-**[ML/AI research laboratory](labs/README.md)** — 14 source-linked labs with retained metrics, original CI runs, negative findings, and explicit limitations. [Machine-readable benchmark index](labs/benchmarks.json) · [Evidence integrity checker](scripts/check_lab_evidence.py).
+**[ML/AI research laboratory](labs/README.md)** — 15 source-linked labs with retained metrics, original CI runs, negative findings, and explicit limitations. [Machine-readable benchmark index](labs/benchmarks.json) · [Evidence integrity checker](scripts/check_lab_evidence.py).
 
 The browser Document Assistant is lexical-only. Other model demonstrations may require local runtimes or downloaded artifacts; they are not hosted production APIs. Earlier cancelled/negative results remain documented. The interactive studio is separate from the approved main page.
 

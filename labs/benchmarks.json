@@ -280,7 +280,7 @@
       "title": "ViT and knowledge distillation",
       "source": "vision-distillation/README.md",
       "receipt": "vision-distillation/reports/vision-distillation-20261212.json",
-      "scope": "Fixed 12k train subset; distillation reduced accuracy.",
+      "scope": "V1 KD reduced accuracy; v2 selected KD improves mean by .356 pp over CE across 3 seeds, not consistently; see second receipt.",
       "run_path": [
         "run_id"
       ],
@@ -498,6 +498,16 @@
         }
       ],
       "run_id": 48846174285
+    },
+    {
+      "id": "model-calibration",
+      "title": "Confidence calibration and selective prediction",
+      "source": "model-calibration/README.md",
+      "receipt": null,
+      "run_path": null,
+      "status": "pending",
+      "metrics": [],
+      "scope": "Fixed corruption sensitivity and calibration-only threshold fitting; first execution pending."
     }
   ]
 }

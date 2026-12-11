@@ -117,6 +117,23 @@ try {
   await page.locator('#knn-reset').click();
   assert.equal(await page.locator('#knn-k').inputValue(),'3');
   if(process.env.CI){await page.locator('#playground').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-playground.png'});}
+  await page.waitForFunction(()=>document.querySelector('#nn-loss').textContent!=='—');
+  const nnStart=Number(await page.locator('#nn-loss').innerText());
+  await page.locator('#nn-step').click();
+  assert.equal(await page.locator('#nn-epoch').innerText(),'100');
+  assert(Number(await page.locator('#nn-loss').innerText())<nnStart);
+  await page.locator('#nn-run').click();
+  assert.equal(await page.locator('#nn-epoch').innerText(),'2600');
+  assert.equal(await page.locator('#nn-accuracy').innerText(),'4/4');
+  assert(Number(await page.locator('#nn-loss').innerText())<.08);
+  if(process.env.CI){await page.locator('#neural-lab').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-neural.png'});}
+  await page.locator('#nn-width').selectOption('8');
+  assert.equal(await page.locator('#nn-epoch').innerText(),'0');
+  await page.locator('#nn-activation').selectOption('relu');
+  await page.locator('#nn-step').click();
+  assert.equal(await page.locator('#nn-epoch').innerText(),'100');
+  await page.locator('#nn-reset').click();
+  assert.equal(await page.locator('#nn-epoch').innerText(),'0');
   const pdf=await page.request.get(base+'resume/Zhansaya_Kenzhalieva_Resume.pdf');
   assert(pdf.ok(),'PDF resume available');
   assert((await pdf.body()).subarray(0,8).toString().startsWith('%PDF-1.'),'PDF header');

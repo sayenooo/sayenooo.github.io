@@ -2,7 +2,7 @@
 
 Public site: https://sayenooo.github.io/
 
-Recruiter Ready Edition (V13.0). Static HTML, CSS and JavaScript. No build step is required. The site contains 11 content pages: a homepage, six project case studies, HealthCar research demo, resume, visual showcase and academic achievements.
+Dream Portfolio (V10). Static HTML, CSS and JavaScript. No build step is required. The primary homepage includes six engineering projects, four AI engineering labs, three interactive browser ML demonstrations, a research hub, visual gallery and downloadable PDF CV. The former recruiter edition is preserved at [/legacy/](https://sayenooo.github.io/legacy/). [/dream/](https://sayenooo.github.io/dream/) is an identical compatibility alias with the root canonical URL. All six project case studies, HealthCar research dashboard, resume, showcase, academic achievements and browser retrieval demo remain available.
 
 ## AI engineering labs — start here
 
@@ -37,18 +37,20 @@ npx playwright install chromium
 With the local HTTP server running, use a second terminal:
 
 ```bash
+node scripts/test_playground.mjs
+node scripts/test_neural.mjs
 node scripts/browser_check.mjs
 ```
 
-The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 11 routes at desktop (1440 px) and mobile (390 px) widths, homepage recruiter shortcuts and contact sharing, search and filters, visual previews, grid/list layouts, theme persistence, text CV availability and printable resume layout, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
+The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 14 routes at desktop (1440 px) and mobile (390 px) widths, homepage recruiter shortcuts and contact sharing, search and filters, visual previews, grid/list layouts, theme persistence, text CV availability and printable resume layout, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
 
 ## Design and maintenance
 
-The homepage uses `assets/home.css` and `assets/home.js`; the remaining pages share the palette and interaction styles in `assets/portfolio.css`. Case studies use shared layout and workflow assets. The site honors reduced-motion preferences. GitHub Actions runs the static and browser checks on the supported Ubuntu runner.
+The Dream homepage uses `assets/dream.css`, `assets/dream.js`, and local ML modules. The classic homepage uses `assets/home.css` and `assets/home.js`; the remaining pages share the palette and interaction styles in `assets/portfolio.css`. Case studies use shared layout and workflow assets. The site honors reduced-motion preferences. GitHub Actions runs the static and browser checks on the supported Ubuntu runner.
 
 ## Evidence and maintenance
 
-Project metrics describe their specific documented academic experiments or engineering test scenarios, not production performance. The original repository links provide provenance. Official certificate scans, a dedicated PDF CV and original ActivityMap screenshots are not currently published. The resume supports browser print-to-PDF. The showcase video is the published cinematic preview, not the final HD render.
+Project metrics describe their specific documented academic experiments or engineering test scenarios, not production performance. The original repository links provide provenance. Official certificate scans and original ActivityMap screenshots are not currently published. A compact one-page PDF CV is available at `/resume/Zhansaya_Kenzhalieva_Resume.pdf`; the detailed web resume also supports print-to-PDF. The showcase video is the published cinematic preview, not the final HD render.
 
 Keep project content synchronized with its source repository, rerun the checks after changes, and verify the GitHub Pages deployment. GitHub Actions success is distinct from an independent live-site or Lighthouse audit.
 

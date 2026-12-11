@@ -424,7 +424,7 @@
       "title": "Bounded LLM tool use",
       "source": "tool-agent/README.md",
       "receipt": "tool-agent/reports/agent-20261212.json",
-      "scope": "V1 failed every task; schema-constrained v2 in progress at snapshot.",
+      "scope": "V1 failed every task. V2: 1/12 known and 0/8 new; unused fields violate action contract. See lab README for full second receipt.",
       "run_path": [
         "run_id"
       ],

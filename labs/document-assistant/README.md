@@ -139,3 +139,9 @@ node labs/document-assistant/evaluate-entity.mjs entity-regression.json
 ### Comparison completion handling
 
 The error-analysis workflow also triggers after a successful dense/hybrid workflow on main. It downloads the completed run's artifact using read-only permissions and locates exactly one comparison JSON regardless of the archive's nested directory layout. A manual run ID remains supported. Dataset identity and per-query BM25 replay checks are unchanged. The automatic continuation is not evidence that dense/hybrid results have completed.
+
+### Verified entity-aware regression outcome
+
+[Run](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48813710981) · [Retained output](reports/qwen-entity-regression-20261211.json).
+
+The entity-aware mode passed 5/12 previously observed cases (ordinary 0/4, unanswerable 4/4, injection 1/4), with 11 abstentions and no runtime errors. Seven of eight answerable cases were false abstentions. Eight of twelve outputs reported an invalid entity/attribute plan; the raw rejected planner responses were not retained, so their precise validation failures cannot be established. This mode is not promoted over free-form (7/12 on the earlier evaluation). It illustrates the precision/coverage trade-off of conservative validation. Keep it experimental and opt-in. Next investigate planner outputs and structured extraction on a separate development set; retain a fresh evaluation set. Dense/hybrid comparison remains pending at this assessment.

@@ -26,7 +26,9 @@ jobs:
       - name: Local RAG contract tests
         run: node labs/document-assistant/test-local.mjs
       - name: Numerical playground tests
-        run: node scripts/test_playground.mjs
+        run: |
+          node scripts/test_playground.mjs
+          node scripts/test_neural.mjs
       - name: Install browser
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1

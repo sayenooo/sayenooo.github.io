@@ -1,0 +1,29 @@
+name: Tiny GPT byte language model
+on:
+  push:
+    branches: [main]
+    paths: ['labs/tiny-gpt/**', '.github/workflows/tiny-gpt.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: labs/tiny-gpt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python test_gpt.py
+      - run: python experiment.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiny-gpt-evidence
+          path: |
+            labs/tiny-gpt/artifacts/report.json
+            labs/tiny-gpt/artifacts/gpt.pt

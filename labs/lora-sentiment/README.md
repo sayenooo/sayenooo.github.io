@@ -14,4 +14,8 @@ python test_split.py
 python experiment.py
 ```
 
-[CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/lora-sentiment.yml). Initial execution pending. Only the adapter and report are retained on successful CI.
+[CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/lora-sentiment.yml). Initial execution completed. Only the adapter and report are retained on successful CI.
+
+## Verified result
+
+[CI 48841721150](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48841721150) · [Aggregate receipt](reports/lora-20261212.json). 460,800/134,975,808 trainable parameters (0.3414%). Base/LoRA accuracy 49.61%/57.03%, macro F1 .3316/.5356, cross entropy .9634/.6861. On 128 positive examples, adapted recall is only 38/128 (29.69%); modest overall accuracy exceeds balanced majority by 7.03 percentage points. Do not claim deployable sentiment quality. Frozen parameter version-counter assertion passed; not a cryptographic before/after comparison. Split IDs and actual adapter are in the original CI artifact.

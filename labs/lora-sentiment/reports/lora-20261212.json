@@ -1,0 +1,100 @@
+{
+  "scope": "Balanced fixed subset of official SST-2 validation, constrained two-label scoring, not instruction tuning or benchmark leaderboard",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "model_revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "dataset": "stanfordnlp/sst2",
+  "dataset_revision": "8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb",
+  "parquet_sha256": {
+    "train": "c7921283b75a42e685f50edecb96798607ea0fcbfd0739ee8975f22c12d55f09",
+    "validation": "fb00fe008f6828f86ba2beda8415a4cf5da0c884f21c5f238c87131b5aa19529"
+  },
+  "split_sizes": [
+    256,
+    64,
+    256
+  ],
+  "seed": 42,
+  "label_token_ids": [
+    330,
+    389
+  ],
+  "total_parameters": 134975808,
+  "trainable_parameters": 460800,
+  "trainable_fraction": 0.003413945112297457,
+  "base_frozen_version_check": true,
+  "selected_epoch": 2,
+  "majority_accuracy": 0.5,
+  "base": {
+    "n": 256,
+    "accuracy": 0.49609375,
+    "macro_f1": 0.33159268929503916,
+    "cross_entropy": 0.9633949156850576,
+    "confusion_matrix": [
+      [
+        127,
+        1
+      ],
+      [
+        128,
+        0
+      ]
+    ]
+  },
+  "adapted": {
+    "n": 256,
+    "accuracy": 0.5703125,
+    "macro_f1": 0.5355894188270994,
+    "cross_entropy": 0.6860750541090965,
+    "confusion_matrix": [
+      [
+        108,
+        20
+      ],
+      [
+        90,
+        38
+      ]
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "n": 64,
+      "accuracy": 0.515625,
+      "macro_f1": 0.3904761904761905,
+      "cross_entropy": 0.6753096207976341,
+      "confusion_matrix": [
+        [
+          31,
+          1
+        ],
+        [
+          30,
+          2
+        ]
+      ]
+    },
+    {
+      "epoch": 2,
+      "n": 64,
+      "accuracy": 0.578125,
+      "macro_f1": 0.502160760587727,
+      "cross_entropy": 0.6752747148275375,
+      "confusion_matrix": [
+        [
+          31,
+          1
+        ],
+        [
+          26,
+          6
+        ]
+      ]
+    }
+  ],
+  "torch": "2.10.0+cpu",
+  "run_id": 48841721150,
+  "job_id": 150183196999,
+  "revision": "21b7a32f27e5fcebbca719dd5f34e18bc81312da",
+  "receipt_scope": "Aggregate transcribed from CI log; split IDs and adapter retained in original workflow artifact"
+}

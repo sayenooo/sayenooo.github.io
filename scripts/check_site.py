@@ -67,6 +67,25 @@ for p,page in pages.items():
 for p in (ROOT/"assets").glob("*.js"):
     result=subprocess.run(["node","--check",str(p)],capture_output=True,text=True)
     if result.returncode: errors.append(result.stderr)
+# Approved V4 visual baseline. Change only after explicit design approval.
+import hashlib, json, re
+lock=json.loads((ROOT/"scripts/approved_design.json").read_text(encoding="utf-8"))
+patterns={"style":r"<style>[\s\S]*?</style>","hero":r'<header class="hero"[\s\S]*?</header>',"nav":r'<nav class="nav"[\s\S]*?</nav>'}
+for route in ("index.html","dream/index.html"):
+    html=(ROOT/route).read_text(encoding="utf-8")
+    for part,pattern in patterns.items():
+        match=re.search(pattern,html)
+        if not match:
+            errors.append(f"{route}: approved {part} missing")
+            continue
+        data=match.group(0).encode("utf-8")
+        digest=hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+        if digest!=lock["git_blob_sha1"][part]:
+            errors.append(f"{route}: approved {part} changed; design approval required")
+    sections=re.findall(r'<section[^>]*id="([^"]+)"',html)
+    if sections!=lock["sections"]:
+        errors.append(f"{route}: approved section order changed; design approval required")
+
 ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs={x.text for x in ET.parse(ROOT/"sitemap.xml").findall("s:url/s:loc",ns)}
 if locs!={p.canonical for p in pages.values()}: errors.append("sitemap and index pages differ")

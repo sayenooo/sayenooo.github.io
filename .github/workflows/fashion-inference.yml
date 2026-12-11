@@ -1,0 +1,51 @@
+name: Fashion MNIST inference acceptance
+on:
+  workflow_run:
+    workflows: ['Fashion MNIST computer vision benchmark']
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      training_run_id:
+        description: 'Successful Fashion-MNIST benchmark run ID'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1
+      - run: python -m unittest discover -s labs/computer-vision-demo -p 'test_*.py'
+      - uses: actions/download-artifact@v4
+        with:
+          name: fashion-mnist-models-and-report
+          run-id: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || inputs.training_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/fashion-artifacts
+      - run: npm install --no-save --no-package-lock playwright@1.56.1 && npx playwright install chromium
+      - name: Launch verified weights
+        run: |
+          python labs/computer-vision-demo/app.py --artifacts /tmp/fashion-artifacts > /tmp/fashion-app.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8767/health; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/fashion-app.log
+          exit 1
+      - run: node labs/computer-vision-demo/browser-test.mjs

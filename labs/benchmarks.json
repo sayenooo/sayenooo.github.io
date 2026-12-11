@@ -722,7 +722,7 @@
           "value": 293.6233989954792
         }
       ],
-      "scope": "2,304 loopback HTTP requests, no convincing dynamic batching speedup; pre-observability benchmark.",
+      "scope": "Two 2,304-request local benchmarks disagree on batching benefit; container acceptance passed, explicit restart; see lab README.",
       "run_id": 48851908468
     }
   ]

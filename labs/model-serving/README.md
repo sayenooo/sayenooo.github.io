@@ -22,6 +22,16 @@ python labs/model-serving/benchmark.py --model /path/to/model.fp32.onnx --out ar
 
 ## v2 container and observability
 
-Use Dockerfile with non-root UID 10001, read-only model mount and healthcheck. Local container acceptance runs read-only root, no capabilities, no-new-privileges, memory/PID bounds and loopback-published port. Default batch 1 based on v1 tradeoff; not a statistically established optimum. Preserve JSON /metrics; add Prometheus text /prometheus with prediction HTTP status counters, duration histograms and process-local queue/batch metrics. No raw inputs or high-cardinality labels. Metrics reset on restart; histogram durations include handler time but exclude network transfer. Unit test injects an inference failure and verifies next request succeeds. Container test checks exact model parity after explicit kill/start, rejects corrupted model, checks metrics and non-root/read-only operation. Container image tag and transitive dependencies are not digest locked; no HA, automated recovery, public hosting, Prometheus server deployment, alert delivery or production security certification. First container execution pending.
+Use Dockerfile with non-root UID 10001, read-only model mount and healthcheck. Local container acceptance runs read-only root, no capabilities, no-new-privileges, memory/PID bounds and loopback-published port. Default batch 1 based on v1 tradeoff; not a statistically established optimum. Preserve JSON /metrics; add Prometheus text /prometheus with prediction HTTP status counters, duration histograms and process-local queue/batch metrics. No raw inputs or high-cardinality labels. Metrics reset on restart; histogram durations include handler time but exclude network transfer. Unit test injects an inference failure and verifies next request succeeds. Container test checks exact model parity after explicit kill/start, rejects corrupted model, checks metrics and non-root/read-only operation. Container image tag and transitive dependencies are not digest locked; no HA, automated recovery, public hosting, Prometheus server deployment, alert delivery or production security certification. First container execution completed.
 
 [Container CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/serving-container.yml).
+
+## v2 verified acceptance and repeat benchmark
+
+[Container CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48852607887) · [receipt](reports/container-20261212.json): eight checks passed; UID 10001, exact prediction after explicit restart, metrics reset and corrupted model rejected. Restart-to-healthy polling 5.320 s; includes healthcheck cadence, not actual model initialization time. Four unit tests passed (three service and one observability).
+
+[Repeat HTTP CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48852608000) · [receipt](reports/serving-observed-20261212.json): all 2,304 measured requests successful and matched direct outputs. Single/dynamic rps at concurrency 1: 366.53/208.54; 16: 362.60/419.68; 64: 336.68/386.74. Unlike v1, dynamic batching improved throughput at 16 and 64 in this run. Different code and runner conditions, no controlled repeated-run speedup claim. No container latency comparison.
+
+## v3 observability stack
+
+[Prometheus/Grafana stack and alert protocol](observability/README.md), with separate CI acceptance. First execution pending; no live dashboard or alert delivery claim.

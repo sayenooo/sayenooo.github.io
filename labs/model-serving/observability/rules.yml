@@ -1,0 +1,24 @@
+groups:
+  - name: serving-slo
+    rules:
+      - alert: ModelServingTargetDown
+        expr: up{job="ml-serving"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: Model serving scrape target unavailable
+      - alert: ModelServingErrorBudget
+        expr: ((sum(increase(ml_predict_requests_total{job="ml-serving",status=~"503|504|other"}[5m])) or vector(0)) / clamp_min(sum(increase(ml_predict_requests_total{job="ml-serving",status=~"200|503|504|other"}[5m])), 1) > 0.01) and (sum(increase(ml_predict_requests_total{job="ml-serving",status=~"200|503|504|other"}[5m])) >= 20)
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Prediction response error ratio above 1 percent
+      - alert: ModelServingSlow
+        expr: (histogram_quantile(0.95, sum by (le) (rate(ml_predict_duration_seconds_bucket{job="ml-serving",status="200"}[5m]))) > 0.25) and (sum(increase(ml_predict_duration_seconds_count{job="ml-serving",status="200"}[5m])) >= 20)
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Successful prediction handler p95 above 250 ms

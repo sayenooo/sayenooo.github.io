@@ -1,0 +1,31 @@
+services:
+  inference:
+    build:
+      context: ..
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 128
+    volumes:
+      - "${MODEL_DIR:?Set MODEL_DIR to the directory containing model.onnx}:/model:ro"
+    ports: ["127.0.0.1:8768:8768"]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=1d"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./rules.yml:/etc/prometheus/rules.yml:ro
+      - ./rules-test.yml:/etc/prometheus/rules-test.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.3.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:?Set a unique local admin password}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - ./grafana/datasources.yml:/etc/grafana/provisioning/datasources/local.yml:ro
+      - ./grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/local.yml:ro
+      - ./grafana/dashboard.json:/var/lib/grafana/dashboards/ml-serving.json:ro
+    ports: ["127.0.0.1:3000:3000"]

@@ -1,0 +1,19 @@
+{
+  "scope": "Single-host Docker acceptance, explicit restart, not HA or production SLA",
+  "model_sha256": "4c246e7bea7b2719942a9514b2d9385359c8540e559796103e63340278f86ed9",
+  "source_run": 48844272591,
+  "uid": 10001,
+  "read_only": true,
+  "cap_drop_all": true,
+  "cold_health_wait_ms": 5316.836711999997,
+  "restart_health_wait_ms": 5319.681032000006,
+  "exact_prediction_after_restart": true,
+  "metrics_reset_on_restart": true,
+  "corrupt_model_rejected": true,
+  "corrupt_model_exit_code": 3,
+  "image_id": "sha256:9c484f4a63bf8431fc30e34cc71b84f4b09e970a6fbfeb4d06af11cc0b4a322e",
+  "checks": 8,
+  "run_id": 48852607887,
+  "job_id": 150221800156,
+  "revision": "09b80b10a49bc97fbf9ab4df3a43e6f52870fa14"
+}

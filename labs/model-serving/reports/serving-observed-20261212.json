@@ -1,0 +1,198 @@
+{
+  "scope": "Loopback HTTP CPU serving microbenchmark, synthetic pixel payloads, fixed order and one shared runner; no model quality or production SLA claim",
+  "model_sha256": "4c246e7bea7b2719942a9514b2d9385359c8540e559796103e63340278f86ed9",
+  "source_run": 48844272591,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "seed": 42,
+  "results": {
+    "single": {
+      "max_batch": 1,
+      "wait_ms": 0,
+      "runs": [
+        {
+          "requests": 384,
+          "concurrency": 1,
+          "statuses": {
+            "200": 384
+          },
+          "successful": 384,
+          "prediction_mismatches": 0,
+          "wall_seconds": 1.047673428000003,
+          "successful_rps": 366.5264286916694,
+          "p50_ms": 2.6838384999976483,
+          "p95_ms": 2.9357296000029005,
+          "p99_ms": 3.243603759999375,
+          "server_delta": {
+            "admitted": 384,
+            "completed": 384,
+            "batches": 384,
+            "model_samples": 384,
+            "rejected_full": 0,
+            "timed_out": 0,
+            "failed": 0
+          },
+          "mean_batch_size": 1
+        },
+        {
+          "requests": 384,
+          "concurrency": 16,
+          "statuses": {
+            "200": 384
+          },
+          "successful": 384,
+          "prediction_mismatches": 0,
+          "wall_seconds": 1.0590324269999982,
+          "successful_rps": 362.5951294879478,
+          "p50_ms": 33.522159499998594,
+          "p95_ms": 101.97209835000116,
+          "p99_ms": 129.720510250002,
+          "server_delta": {
+            "admitted": 384,
+            "completed": 384,
+            "batches": 384,
+            "model_samples": 384,
+            "rejected_full": 0,
+            "timed_out": 0,
+            "failed": 0
+          },
+          "mean_batch_size": 1
+        },
+        {
+          "requests": 384,
+          "concurrency": 64,
+          "statuses": {
+            "200": 384
+          },
+          "successful": 384,
+          "prediction_mismatches": 0,
+          "wall_seconds": 1.1405363030000046,
+          "successful_rps": 336.6837153626301,
+          "p50_ms": 128.9017319999992,
+          "p95_ms": 487.1375030499955,
+          "p99_ms": 598.8144770599991,
+          "server_delta": {
+            "admitted": 384,
+            "completed": 384,
+            "batches": 384,
+            "model_samples": 384,
+            "rejected_full": 0,
+            "timed_out": 0,
+            "failed": 0
+          },
+          "mean_batch_size": 1
+        }
+      ],
+      "final_metrics": {
+        "admitted": 1216,
+        "rejected_full": 0,
+        "timed_out": 0,
+        "completed": 1216,
+        "failed": 0,
+        "batches": 1216,
+        "model_samples": 1216,
+        "max_batch_observed": 1,
+        "queue_high_water": 15,
+        "queue_wait_ms_sum": 188.31088099992144,
+        "inference_ms_sum": 455.42711099995614,
+        "queue_depth": 0,
+        "max_batch": 1
+      }
+    },
+    "dynamic": {
+      "max_batch": 16,
+      "wait_ms": 2,
+      "runs": [
+        {
+          "requests": 384,
+          "concurrency": 1,
+          "statuses": {
+            "200": 384
+          },
+          "successful": 384,
+          "prediction_mismatches": 0,
+          "wall_seconds": 1.8413680370000023,
+          "successful_rps": 208.54060257590945,
+          "p50_ms": 4.722008000001665,
+          "p95_ms": 5.050431700000501,
+          "p99_ms": 5.308204919998616,
+          "server_delta": {
+            "admitted": 384,
+            "completed": 384,
+            "batches": 384,
+            "model_samples": 384,
+            "rejected_full": 0,
+            "timed_out": 0,
+            "failed": 0
+          },
+          "mean_batch_size": 1
+        },
+        {
+          "requests": 384,
+          "concurrency": 16,
+          "statuses": {
+            "200": 384
+          },
+          "successful": 384,
+          "prediction_mismatches": 0,
+          "wall_seconds": 0.9149922490000009,
+          "successful_rps": 419.67568623633184,
+          "p50_ms": 29.524872500001464,
+          "p95_ms": 85.17370994999708,
+          "p99_ms": 122.1323225800017,
+          "server_delta": {
+            "admitted": 384,
+            "completed": 384,
+            "batches": 242,
+            "model_samples": 384,
+            "rejected_full": 0,
+            "timed_out": 0,
+            "failed": 0
+          },
+          "mean_batch_size": 1.5867768595041323
+        },
+        {
+          "requests": 384,
+          "concurrency": 64,
+          "statuses": {
+            "200": 384
+          },
+          "successful": 384,
+          "prediction_mismatches": 0,
+          "wall_seconds": 0.9929033510000025,
+          "successful_rps": 386.7445906122227,
+          "p50_ms": 109.21095199999797,
+          "p95_ms": 431.3976297999975,
+          "p99_ms": 596.5723624500017,
+          "server_delta": {
+            "admitted": 384,
+            "completed": 384,
+            "batches": 204,
+            "model_samples": 384,
+            "rejected_full": 0,
+            "timed_out": 0,
+            "failed": 0
+          },
+          "mean_batch_size": 1.8823529411764706
+        }
+      ],
+      "final_metrics": {
+        "admitted": 1216,
+        "rejected_full": 0,
+        "timed_out": 0,
+        "completed": 1216,
+        "failed": 0,
+        "batches": 864,
+        "model_samples": 1216,
+        "max_batch_observed": 6,
+        "queue_high_water": 3,
+        "queue_wait_ms_sum": 2533.039908999882,
+        "inference_ms_sum": 331.56849000005195,
+        "queue_depth": 0,
+        "max_batch": 16
+      }
+    }
+  },
+  "run_id": 48852608000,
+  "job_id": 150221803337,
+  "revision": "09b80b10a49bc97fbf9ab4df3a43e6f52870fa14"
+}

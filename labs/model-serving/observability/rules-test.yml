@@ -1,0 +1,70 @@
+rule_files:
+  - /etc/prometheus/rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'up{job="ml-serving",instance="inference:8768"}'
+        values: '1 0 0 0 1 1'
+      - series: 'ml_predict_requests_total{job="ml-serving",status="200"}'
+        values: '0+20x10'
+      - series: 'ml_predict_requests_total{job="ml-serving",status="503"}'
+        values: '0+2x10'
+      - series: 'ml_predict_duration_seconds_count{job="ml-serving",status="200"}'
+        values: '0+20x10'
+      - series: 'ml_predict_duration_seconds_bucket{job="ml-serving",status="200",le="0.25"}'
+        values: '0+10x10'
+      - series: 'ml_predict_duration_seconds_bucket{job="ml-serving",status="200",le="0.5"}'
+        values: '0+20x10'
+      - series: 'ml_predict_duration_seconds_bucket{job="ml-serving",status="200",le="+Inf"}'
+        values: '0+20x10'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: ModelServingTargetDown
+        exp_alerts:
+          - exp_labels: {job: ml-serving, instance: "inference:8768", severity: critical}
+            exp_annotations: {summary: Model serving scrape target unavailable}
+      - eval_time: 5m
+        alertname: ModelServingTargetDown
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: ModelServingErrorBudget
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: Prediction response error ratio above 1 percent}
+      - eval_time: 5m
+        alertname: ModelServingSlow
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: Successful prediction handler p95 above 250 ms}
+  - interval: 1m
+    input_series:
+      - series: 'up{job="ml-serving",instance="inference:8768"}'
+        values: '1+0x10'
+      - series: 'ml_predict_requests_total{job="ml-serving",status="200"}'
+        values: '0+20x10'
+      - series: 'ml_predict_requests_total{job="ml-serving",status="422"}'
+        values: '0+10x10'
+      - series: 'ml_predict_duration_seconds_count{job="ml-serving",status="200"}'
+        values: '0+20x10'
+      - series: 'ml_predict_duration_seconds_bucket{job="ml-serving",status="200",le="0.05"}'
+        values: '0+20x10'
+      - series: 'ml_predict_duration_seconds_bucket{job="ml-serving",status="200",le="0.25"}'
+        values: '0+20x10'
+      - series: 'ml_predict_duration_seconds_bucket{job="ml-serving",status="200",le="+Inf"}'
+        values: '0+20x10'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: ModelServingErrorBudget
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: ModelServingSlow
+        exp_alerts: []
+  - interval: 1m
+    input_series:
+      - series: 'ml_predict_requests_total{job="ml-serving",status="503"}'
+        values: '0+1x10'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: ModelServingErrorBudget
+        exp_alerts: []

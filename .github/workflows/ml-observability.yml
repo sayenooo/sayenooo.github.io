@@ -1,0 +1,46 @@
+name: ML observability stack and SLO alerts
+on:
+  push:
+    branches: [main]
+    paths: ['labs/model-serving/observability/**', 'labs/model-serving/app.py', 'labs/model-serving/Dockerfile', 'labs/model-serving/requirements.txt', '.github/workflows/ml-observability.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MODEL_DIR: /tmp/serving
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r labs/model-serving/requirements.txt requests==2.32.5
+      - run: python labs/model-serving/retrieve.py /tmp/serving/model.onnx && chmod 755 /tmp/serving && chmod 644 /tmp/serving/model.onnx
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Generate local Grafana credential
+        run: |
+          password="$(python -c 'import secrets; print(secrets.token_hex(24))')"
+          echo "::add-mask::$password"
+          echo "GRAFANA_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
+      - name: Validate Prometheus config and synthetic rule tests
+        working-directory: labs/model-serving/observability
+        run: |
+          docker compose run --rm --no-deps --entrypoint /bin/promtool prometheus check config /etc/prometheus/prometheus.yml
+          docker compose run --rm --no-deps --entrypoint /bin/promtool prometheus test rules /etc/prometheus/rules-test.yml
+      - name: Start stack
+        working-directory: labs/model-serving/observability
+        run: docker compose up -d --build
+      - run: python labs/model-serving/observability/acceptance.py --out /tmp/observability/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: observability-evidence
+          path: /tmp/observability/report.json
+      - name: Cleanup
+        if: always()
+        working-directory: labs/model-serving/observability
+        run: docker compose down -v --remove-orphans

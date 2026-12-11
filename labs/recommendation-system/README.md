@@ -75,3 +75,7 @@ With three seeds, Hybrid has nDCG .336735 (+8.34% relative to popularity .310804
 ## Browser acceptance
 
 The separate workflow `movielens-browser.yml` downloads and verifies the official archive locally, launches the loopback demo and exercises the real UI on desktop and mobile. It tests catalog search, selected seed exclusion, all four engines, invalid API input and responsive overflow. No screenshots containing dataset titles are published. The actual result is pending until the workflow runs.
+
+### Confirmed local demo acceptance
+
+[Desktop/mobile browser CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48816357599), [14 unit tests and benchmark replay](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48816357640), [portfolio QA](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48816357575) passed on revision 19d38bfd. v0.4 research prototype accepted for local demonstration. No live deployment, commercial acceptance or causal online recommendation lift claimed. Cold-start benchmark remains exploratory.

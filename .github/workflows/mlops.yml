@@ -1,0 +1,29 @@
+name: MLOps training and inference
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/mlops/**'
+      - '.github/workflows/mlops.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r labs/mlops/requirements.txt
+      - run: python -m unittest discover -s labs/mlops -p 'test_*.py'
+      - run: python labs/mlops/train.py --out /tmp/mlops-artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlops-training-evidence
+          path: /tmp/mlops-artifacts/

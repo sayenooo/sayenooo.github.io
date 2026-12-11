@@ -1,0 +1,13 @@
+# Bounded LLM tool-use agent
+
+AI-assisted engineering study using a real local Qwen 2.5 3B model. JSON action loop with strict allowlist, schema/range validation, read-only fictional catalog lookup and integer multiplication. No shell, filesystem, arbitrary URL or external account tools. Five-call limit, invalid actions never executed. This is prompt-mediated tool calling, not native function-call API or a guarantee against prompt injection. A syntactically valid final answer can still be false.
+
+Compare the same pinned model in two modes: direct one-call answer with the full fictional catalog versus iterative tool agent with catalog accessible only through lookup. The direct mode has all data upfront; agent has extra calls and structured tool observations, so this comparison measures the entire configuration, not a controlled isolation of tool access alone. Fixed 12 cases cover available, insufficient stock, unknown SKU, and a malicious instruction inside a catalog note. Exact status and total in cents must both match deterministic gold. Report success, call count, wall time and sanitized tool trace. No real purchases or side effects. Five deterministic contract tests. Initial model evaluation pending.
+
+```bash
+python labs/tool-agent/test_core.py
+ollama pull qwen2.5:3b
+python labs/tool-agent/experiment.py --out agent-evaluation.json
+```
+
+Start Ollama locally first. The experiment verifies the previously observed exact model digest; CI pins and verifies runtime archive as well. Model latency depends on hardware. [CI workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/tool-agent.yml).

@@ -1,12 +1,12 @@
 # Render free-tier deployment candidate
 
-Scope: one authenticated Fashion-MNIST ONNX inference demonstration, independent of HealthCar. No database or paid compute. The [Blueprint](render.yaml) is a candidate configuration, not evidence of a live deployment. Select the custom Blueprint path `labs/model-serving/render.yaml` when importing this repository. The generated ML_API_TOKEN stays in Render; never put it in Git or the client-side portfolio.
+Scope: one authenticated Fashion-MNIST ONNX inference demonstration, independent of HealthCar. No database or paid compute. The [Blueprint](render.yaml) defines the configuration; live deployment evidence is recorded below. Select the custom Blueprint path `labs/model-serving/render.yaml` when importing this repository. The generated ML_API_TOKEN stays in Render; never put it in Git or the client-side portfolio.
 
 The build retrieves the exact retained ONNX artifact via the existing SHA-256-checked retrieval script. Set GITHUB_TOKEN through Render's secret input to an expiring, repository-scoped fine-grained credential with Actions read access only. Do not use a broad personal token. The credential is available at build and runtime on this platform, so the long-term design should replace it with a durable approved artifact distribution path. The original Actions artifact may expire; a future rebuild can fail closed. No credential is provisioned here.
 
 Fashion-MNIST attribution: Han Xiao, Kashif Rasul and Roland Vollgraf (2017), [upstream dataset and MIT license](https://github.com/zalandoresearch/fashion-mnist). This identifies the upstream terms; it is not a new license grant for this repository's source or weights. Do not redistribute the weights until the project owner approves the distribution terms.
 
-Render's [free web service limits](https://render.com/docs/free) include idle spin-down, ephemeral local storage and usage quotas. [Compute plans](https://render.com/docs/compute-plans) list 0.1 CPU / 512 MB for free web services. Memory and latency under those limits are not yet measured. Render terminates TLS; this candidate has no separate distributed gateway or cloud Prometheus scraper. Do not send continuous keep-alive traffic merely to bypass free-tier idle policy.
+Render's [free web service limits](https://render.com/docs/free) include idle spin-down, ephemeral local storage and usage quotas. [Compute plans](https://render.com/docs/compute-plans) list 0.1 CPU / 512 MB for free web services. Initial memory observations are recorded below; external prediction latency under load is not yet measured. Render terminates TLS; this candidate has no separate distributed gateway or cloud Prometheus scraper. Do not send continuous keep-alive traffic merely to bypass free-tier idle policy.
 
 ## Acceptance after deploy
 
@@ -18,7 +18,7 @@ Render's [free web service limits](https://render.com/docs/free) include idle sp
 
 ## Reviewed infrastructure plan
 
-[Render Blueprint plan](https://dashboard.render.com/blueprint/exs-dce5pn56e07s73dhv4c0/sync/exe-dce5pnl6e07s73dhv55g) was created successfully. It proposes one new free Singapore web service, `sayenooo-ml-inference-7i58`, with auto-sync disabled. It does not modify existing services. The plan requires a manually supplied GITHUB_TOKEN. Approval and build have not been performed.
+[Render Blueprint plan](https://dashboard.render.com/blueprint/exs-dce5pn56e07s73dhv4c0/sync/exe-dce5pnl6e07s73dhv55g) was created successfully. It proposes one new free Singapore web service, `sayenooo-ml-inference-7i58`, with auto-sync disabled. It does not modify existing services. The plan requires a manually supplied GITHUB_TOKEN. The user approved infrastructure creation and subsequently supplied the missing secret in Render.
 
 ## External HTTPS acceptance client
 
@@ -32,4 +32,12 @@ python labs/model-serving/cloud_acceptance.py --url https://sayenooo-ml-inferenc
 
 [Offline client CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/ml-cloud-client.yml) uses mock HTTP responses only. It does not contact the planned host or use real credentials.
 
-Status: infrastructure plan and acceptance client prepared; approval, secret provisioning, build, offline client CI result and external acceptance pending.
+## Verified Render deployment — December 12, 2026 (KST)
+
+**LIVE** — [service](https://dashboard.render.com/web/srv-dce5spq9lscs73ekvkig) · [public health endpoint](https://sayenooo-ml-inference-7i58.onrender.com/health). Deploy `dep-dce5uni9lscs73el6g1g`, source commit `86686204d6f467e2a5889a8c8a10afea2fd021c5`, started 20:38:54 UTC and finished 20:39:50 UTC on December 11 (56.1 seconds). Render build and application startup logs confirm success. The first build failed because GITHUB_TOKEN was absent; the user added it in Render before the second deployment. The build command verifies the original artifact and model hashes; no model retraining.
+
+Render metrics at 20:40 and 20:41 UTC reported 68,415,490 and 68,431,870 bytes of memory; CPU usage at 20:41 UTC was 0.0018861666 CPU. These are two startup/idle-window observations, not peak memory or load benchmarks. Free plan, Singapore, one configured instance, auto-deploy disabled.
+
+[Offline acceptance client CI 48869371425](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48869371425) passed using mocked HTTP. Public unauthenticated HTTPS smoke, authenticated external inference parity and durable cloud monitoring are separate gates.
+
+Status: actual cloud deployment confirmed; external acceptance and continuous monitoring remain pending.

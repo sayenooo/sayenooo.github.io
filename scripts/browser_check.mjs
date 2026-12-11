@@ -67,7 +67,8 @@ try {
    assert(await page.locator('#project-grid').evaluate(el=>el.classList.contains('list-view')));
    await page.locator('#grid-view').click();
   }
-  assert.equal(await page.locator('.recruiter-actions a').count(),4);
+  assert.equal(await page.locator('.recruiter-actions a').count(),5);
+   assert.equal(await page.locator('.recruiter-actions a[href="https://healthcar-telemetry.onrender.com/"]').count(),1);
   assert.equal(await page.locator('.recruiter-actions a[download]').getAttribute('href'),'resume/Zhansaya_Kenzhalieva_Resume.txt');
   await page.locator('[data-copy-contact="portfolio"]').click();
   await page.waitForFunction(()=>document.querySelector('#contact-feedback').textContent.length>0);

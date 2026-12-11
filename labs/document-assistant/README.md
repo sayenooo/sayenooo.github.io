@@ -135,3 +135,7 @@ node labs/document-assistant/evaluate-entity.mjs entity-regression.json
 ```
 
 [Regression workflow](../../../.github/workflows/rag-entity.yml) pins the same Qwen model digest and uses the observed 12 multi-document cases with unchanged retrieval and scoring. No gold labels are supplied to the planner, selector or verifier. This is development regression, not fresh generalization evidence. Exact matching can miss aliases, morphology and coreference; entity mention alone does not prove attribution. The verifier is the same model and may share its errors. Three model calls can increase latency. Not a formal security boundary or factual entailment guarantee. Do not claim improved results before the run completes.
+
+### Comparison completion handling
+
+The error-analysis workflow also triggers after a successful dense/hybrid workflow on main. It downloads the completed run's artifact using read-only permissions and locates exactly one comparison JSON regardless of the archive's nested directory layout. A manual run ID remains supported. Dataset identity and per-query BM25 replay checks are unchanged. The automatic continuation is not evidence that dense/hybrid results have completed.

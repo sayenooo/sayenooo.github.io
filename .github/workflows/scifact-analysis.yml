@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/scifact-analysis.yml'
+  workflow_run:
+    workflows: ['SciFact dense and hybrid comparison']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       comparison_run_id:
@@ -15,7 +19,10 @@ permissions:
   actions: read
 jobs:
   analyze:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
+    env:
+      COMPARISON_RUN_ID: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || inputs.comparison_run_id || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,15 +38,18 @@ jobs:
       - name: Analyze BM25 failures
         run: node labs/document-assistant/analyze-report.mjs /tmp/baseline/scifact-bm25.json bm25-analysis.json
       - uses: actions/download-artifact@v4
-        if: inputs.comparison_run_id != ''
+        if: env.COMPARISON_RUN_ID != ''
         with:
           name: scifact-comparison-evidence
-          run-id: ${{ inputs.comparison_run_id }}
+          run-id: ${{ env.COMPARISON_RUN_ID }}
           github-token: ${{ github.token }}
           path: /tmp/comparison
       - name: Analyze paired comparisons
-        if: inputs.comparison_run_id != ''
-        run: node labs/document-assistant/analyze-report.mjs /tmp/comparison/scifact-all.json comparison-analysis.json /tmp/baseline/scifact-bm25.json
+        if: env.COMPARISON_RUN_ID != ''
+        run: |
+          mapfile -d '' files < <(find /tmp/comparison -type f -name scifact-all.json -print0)
+          if [ "${#files[@]}" -ne 1 ]; then echo 'Expected exactly one comparison report'; exit 1; fi
+          node labs/document-assistant/analyze-report.mjs "${files[0]}" comparison-analysis.json /tmp/baseline/scifact-bm25.json
       - uses: actions/upload-artifact@v4
         with:
           name: scifact-error-analysis

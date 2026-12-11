@@ -15,3 +15,7 @@ Three contract tests use synthetic randomly initialized models, not training res
 ## Corruption sensitivity
 
 The inference workflow also evaluates the saved models on the original 10,000 test images and three fixed synthetic corruptions: 3-pixel right shift with zero padding, 50% brightness and Gaussian noise SD 25 pixel levels. Clean results must replay exactly within 1e-9, and source and weight hashes are verified. No retraining or tuning. Exploratory sensitivity only; not external robustness validation. On push the workflow uses successful run 48818852130 unless an explicit run or successful upstream workflow supplies another ID. The local-only UI is named app.html to avoid advertising an unusable static GitHub Pages endpoint.
+
+## Acceptance correction
+
+Run [48819961102](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48819961102) passed six demo/corruption contract tests, artifact download and verified model loading, HTTP health, and desktop browser acceptance. Mobile overflow failed at width 390px. The grid now allows tracks and children to shrink, file/model controls are width constrained, and the robustness report is uploaded before browser acceptance so a UI failure does not discard completed measurements. Both mobile acceptance and robustness results remain unverified until the new run completes.

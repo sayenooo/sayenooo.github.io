@@ -58,3 +58,20 @@ python labs/recommendation-system/cold_start.py --output cold-start.json
 ```
 
 Previous benchmark and ten unit tests passed in [run 48815602619](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48815602619). Portfolio QA failed before browser tests because packages.microsoft.com returned HTTP 403 during Playwright dependency installation. The hosted runner now installs Chromium without apt dependency refresh; actual browser execution still must pass.
+
+## Verified cold-start results
+
+[Aggregate receipt](reports/cold-start-20261211.json) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48816040975).
+
+| nDCG@10 | 1 seed (192 users) | 3 seeds (192 users) | 5 seeds (188 users) |
+| --- | ---: | ---: | ---: |
+| Popularity | .322030 | .310804 | .304423 |
+| Item-CF | .285538 | .330369 | .339064 |
+| SVD-32 | .269678 | .278129 | .269641 |
+| Hybrid RRF | .318449 | .336735 | .336299 |
+
+With three seeds, Hybrid has nDCG .336735 (+8.34% relative to popularity .310804), Hit@10 .932292 (179/192), recall .120180 and MRR .603249. Item-CF has higher recall .124744. Popularity leads nDCG with one seed and Item-CF with five seeds; no universal winner. These exploratory offline cohorts and future targets differ by seed count; no causal improvement from increasing onboarding length is established. The 14 unit tests and both benchmarks passed. The demo keeps Hybrid as an available option, not a universally validated production default.
+
+## Browser acceptance
+
+The separate workflow `movielens-browser.yml` downloads and verifies the official archive locally, launches the loopback demo and exercises the real UI on desktop and mobile. It tests catalog search, selected seed exclusion, all four engines, invalid API input and responsive overflow. No screenshots containing dataset titles are published. The actual result is pending until the workflow runs.

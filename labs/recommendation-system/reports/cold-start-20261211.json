@@ -1,0 +1,140 @@
+{
+  "dataset": "MovieLens 100K",
+  "protocol": "global chronological split; cold users absent from train; reveal first N known positive movies; exclude all rated films through boundary; future positive events strictly after boundary; same eligible cohort across methods within N",
+  "cutoff_epoch": 889237269,
+  "cold_users": 192,
+  "train_events": 79999,
+  "test_events": 20001,
+  "catalog_size": 1616,
+  "k": 10,
+  "rrf_constant": 60,
+  "cohorts": {
+    "1": {
+      "eligible_users": 192,
+      "excluded_users": 0,
+      "eligible_future_positives": 9250,
+      "results": {
+        "popularity": {
+          "precision": 0.2979166666666669,
+          "recall": 0.07866200432969307,
+          "ndcg": 0.3220301077570032,
+          "hit": 0.8177083333333334,
+          "mrr": 0.5249379960317461,
+          "catalog_coverage": 0.009282178217821782
+        },
+        "item_cf": {
+          "precision": 0.2645833333333334,
+          "recall": 0.10175582495783121,
+          "ndcg": 0.2855384670585227,
+          "hit": 0.859375,
+          "mrr": 0.5184379133597885,
+          "catalog_coverage": 0.1454207920792079
+        },
+        "svd32": {
+          "precision": 0.23802083333333346,
+          "recall": 0.09471617023201022,
+          "ndcg": 0.26967822314594536,
+          "hit": 0.8645833333333334,
+          "mrr": 0.5253678902116401,
+          "catalog_coverage": 0.10829207920792079
+        },
+        "hybrid": {
+          "precision": 0.2906250000000002,
+          "recall": 0.10574653368805846,
+          "ndcg": 0.31844912396213276,
+          "hit": 0.9322916666666666,
+          "mrr": 0.5865100033068782,
+          "catalog_coverage": 0.08044554455445545
+        }
+      }
+    },
+    "3": {
+      "eligible_users": 192,
+      "excluded_users": 0,
+      "eligible_future_positives": 8912,
+      "results": {
+        "popularity": {
+          "precision": 0.2828125000000002,
+          "recall": 0.07946960377058328,
+          "ndcg": 0.31080365737521226,
+          "hit": 0.7916666666666666,
+          "mrr": 0.5148933531746033,
+          "catalog_coverage": 0.009282178217821782
+        },
+        "item_cf": {
+          "precision": 0.3005208333333334,
+          "recall": 0.12474432285980906,
+          "ndcg": 0.33036910221511673,
+          "hit": 0.890625,
+          "mrr": 0.5569527116402117,
+          "catalog_coverage": 0.10334158415841584
+        },
+        "svd32": {
+          "precision": 0.24427083333333335,
+          "recall": 0.11286419308203817,
+          "ndcg": 0.27812882757569296,
+          "hit": 0.84375,
+          "mrr": 0.5269345238095237,
+          "catalog_coverage": 0.11262376237623763
+        },
+        "hybrid": {
+          "precision": 0.30364583333333345,
+          "recall": 0.12018044593186152,
+          "ndcg": 0.336735159202264,
+          "hit": 0.9322916666666666,
+          "mrr": 0.6032490079365079,
+          "catalog_coverage": 0.06930693069306931
+        }
+      }
+    },
+    "5": {
+      "eligible_users": 188,
+      "excluded_users": 4,
+      "eligible_future_positives": 8532,
+      "results": {
+        "popularity": {
+          "precision": 0.2728723404255321,
+          "recall": 0.08198137767624067,
+          "ndcg": 0.30442330345866425,
+          "hit": 0.7659574468085106,
+          "mrr": 0.5063850894967916,
+          "catalog_coverage": 0.009282178217821782
+        },
+        "item_cf": {
+          "precision": 0.30797872340425536,
+          "recall": 0.12973926924748355,
+          "ndcg": 0.3390640116674204,
+          "hit": 0.9042553191489362,
+          "mrr": 0.5690455082742315,
+          "catalog_coverage": 0.08044554455445545
+        },
+        "svd32": {
+          "precision": 0.23776595744680853,
+          "recall": 0.11395069634640077,
+          "ndcg": 0.2696411676764578,
+          "hit": 0.8138297872340425,
+          "mrr": 0.48683088483620385,
+          "catalog_coverage": 0.11819306930693069
+        },
+        "hybrid": {
+          "precision": 0.29468085106382974,
+          "recall": 0.11863176613623029,
+          "ndcg": 0.33629896180325936,
+          "hit": 0.9095744680851063,
+          "mrr": 0.606112799729821,
+          "catalog_coverage": 0.06683168316831684
+        }
+      }
+    }
+  },
+  "provenance": {
+    "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+    "published_md5": "0e33842e24a9c977be4e0107933c0723",
+    "archive_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+    "ratings_sha256": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490"
+  },
+  "runId": 48816040975,
+  "jobId": 150091891250,
+  "artifactId": 16538512091,
+  "commit": "ecf4646a10164fec93227d28fbce763cdb7fdfd9"
+}

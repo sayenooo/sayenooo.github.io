@@ -1,7 +1,7 @@
 ZHANSAYA KENZHALIEVA
 Junior ML / AI Engineering Candidate
 Kazakhstan | dearsayaaa@gmail.com
-Portfolio: https://sayenooo.github.io/
+Portfolio: https://sayenooo.github.io/studio/
 GitHub: https://github.com/sayenooo
 LinkedIn: https://www.linkedin.com/in/zhansaya-kenzhalieva-3aa95a450/
 
@@ -28,9 +28,10 @@ AI-assisted research lab · 2026
 - Compared BM25, dense MiniLM, hybrid RRF and reranking on 5,183 SciFact abstracts / 300 queries. Hybrid nDCG@10 0.6837 vs BM25 0.6641; reranking reduced hybrid score. Retrieval only.
 Evidence: https://github.com/sayenooo/sayenooo.github.io/tree/main/labs/advanced-rag
 
-End-to-end ML systems — local engineering experiments
+End-to-end ML systems — inference and cloud deployment
 AI-assisted engineering lab · 2026
-- ONNX INT8 artifact 74.11% smaller; two 2,304-request HTTP benchmarks. Verified Docker, Prometheus/Grafana, staged kind rollback and separate ASGI release gates. No production SLA; HPA acceptance open.
+- ONNX INT8 artifact 74.11% smaller; 2,304-request local HTTP benchmarks, Docker, Prometheus/Grafana and Kubernetes HPA 1 → 3 → 1. Deployed on Render; 6/6 public HTTPS checks passed. Authenticated cloud prediction parity pending; no production SLA.
+Live health: https://sayenooo-ml-inference-7i58.onrender.com/health
 Evidence: https://github.com/sayenooo/sayenooo.github.io/blob/main/labs/model-serving/CASE_STUDY.md
 
 Additional portfolio evidence: https://github.com/sayenooo/sayenooo.github.io/tree/main/labs

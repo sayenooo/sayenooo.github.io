@@ -50,3 +50,7 @@ The homepage uses `assets/home.css` and `assets/home.js`; the remaining pages sh
 Project metrics describe their specific documented academic experiments or engineering test scenarios, not production performance. The original repository links provide provenance. Official certificate scans, a dedicated PDF CV and original ActivityMap screenshots are not currently published. The resume supports browser print-to-PDF. The showcase video is the published cinematic preview, not the final HD render.
 
 Keep project content synchronized with its source repository, rerun the checks after changes, and verify the GitHub Pages deployment. GitHub Actions success is distinct from an independent live-site or Lighthouse audit.
+
+## Public repository security check
+
+[Public secret-pattern audit](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/public-secret-audit.yml) checks the current default branches of eight public repositories. It scans tracked UTF-8 text files up to 5 MiB for a small set of recognizable key and token formats; only paths, line numbers and rule names are reported. The script does not execute cloned project code. A match requires human review, and zero matches does not prove the absence of secrets. Git history, binary documents, large files, other branches, generic passwords and untracked content are outside scope. Private coursework and competition repositories are excluded. Initial run pending.

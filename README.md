@@ -44,6 +44,10 @@ node scripts/browser_check.mjs
 
 The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 15 routes at desktop (1440 px) and mobile (390 px) widths, homepage recruiter shortcuts and contact sharing, search and filters, visual previews, grid/list layouts, theme persistence, text CV availability and printable resume layout, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
 
+## Approved visual baseline
+
+The primary homepage and `/dream/` are locked to the approved V4 design. `scripts/approved_design.json` records Git blob hashes of the exact CSS, hero and navigation, plus section order. The static CI check fails when these change. Update this baseline only after explicit design approval. Experimental features belong in `/studio/`; do not change the approved homepage as part of unrelated work. This is a source-level safeguard, not a pixel-perfect screenshot comparison or enforced branch protection.
+
 ## Design and maintenance
 
 The approved Dream homepage retains its original inline V4 styles and interactions. The separate studio uses `assets/dream.css`, `assets/dream.js`, and local ML modules. The classic homepage uses `assets/home.css` and `assets/home.js`; the remaining pages share the palette and interaction styles in `assets/portfolio.css`. Case studies use shared layout and workflow assets. The site honors reduced-motion preferences. GitHub Actions runs the static and browser checks on the supported Ubuntu runner.

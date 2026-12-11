@@ -1,0 +1,28 @@
+name: CIFAR10 frozen feature transfer
+on:
+  push:
+    branches: [main]
+    paths: ['labs/transfer-learning/**', '.github/workflows/transfer-learning.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1
+      - run: python labs/transfer-learning/test_transfer.py
+      - run: python labs/transfer-learning/experiment.py --data /tmp/cifar10 --out /tmp/transfer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-learning-evidence
+          path: /tmp/transfer/report.json

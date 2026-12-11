@@ -1,0 +1,695 @@
+{
+  "scope": "Fixed subset Fashion-MNIST architecture and distillation experiment, not production or external validation",
+  "torch": "2.6.0+cpu",
+  "seed": 42,
+  "sizes": [
+    12000,
+    3000,
+    10000
+  ],
+  "data_sha256": {
+    "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+    "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+    "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+    "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+  },
+  "split_sha256": "b74a34c1c0869b2fef798bf506a39a88f94bcd2915c3abde6628cc3fe644ad1b",
+  "distillation": {
+    "alpha": 0.5,
+    "temperature": 2,
+    "teacher": "cnn_teacher"
+  },
+  "results": {
+    "cnn_teacher": {
+      "parameters": 105866,
+      "initial_parameter_sha256": "057edf70a8f11a6c43c39f9159aabfccea5c296a8b5c1fb113cfb718202402cb",
+      "weights_sha256": "9581dd4e7be16b43d2f83e31a5ebfad69ee97e3ef77090cd60e61ddcb60d1af9",
+      "history": [
+        {
+          "epoch": 1,
+          "train_objective": 1.066431493282318,
+          "validation_accuracy": 0.7493333333333333,
+          "validation_macro_f1": 0.7407606918526415
+        },
+        {
+          "epoch": 2,
+          "train_objective": 0.5975043983459473,
+          "validation_accuracy": 0.796,
+          "validation_macro_f1": 0.7930898716968156
+        },
+        {
+          "epoch": 3,
+          "train_objective": 0.5145587884585062,
+          "validation_accuracy": 0.807,
+          "validation_macro_f1": 0.797716189979775
+        },
+        {
+          "epoch": 4,
+          "train_objective": 0.4650883302688599,
+          "validation_accuracy": 0.8283333333333334,
+          "validation_macro_f1": 0.8211311187351209
+        },
+        {
+          "epoch": 5,
+          "train_objective": 0.4324225261211395,
+          "validation_accuracy": 0.839,
+          "validation_macro_f1": 0.8378403642754562
+        },
+        {
+          "epoch": 6,
+          "train_objective": 0.40133563963572183,
+          "validation_accuracy": 0.8533333333333334,
+          "validation_macro_f1": 0.8546760852925133
+        }
+      ],
+      "train_and_validation_seconds": 8.522091336999999,
+      "test": {
+        "accuracy": 0.8423,
+        "macro_f1": 0.8438214987485816,
+        "confusion_matrix": [
+          [
+            643,
+            1,
+            18,
+            53,
+            11,
+            4,
+            260,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            966,
+            2,
+            14,
+            10,
+            0,
+            7,
+            0,
+            1,
+            0
+          ],
+          [
+            7,
+            0,
+            741,
+            5,
+            162,
+            0,
+            81,
+            0,
+            4,
+            0
+          ],
+          [
+            11,
+            18,
+            11,
+            802,
+            83,
+            0,
+            74,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            10,
+            886,
+            0,
+            42,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            931,
+            0,
+            46,
+            1,
+            21
+          ],
+          [
+            57,
+            2,
+            93,
+            23,
+            194,
+            1,
+            618,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            922,
+            1,
+            61
+          ],
+          [
+            0,
+            2,
+            8,
+            4,
+            13,
+            2,
+            21,
+            4,
+            944,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            23,
+            1,
+            970
+          ]
+        ]
+      }
+    },
+    "vit": {
+      "parameters": 41770,
+      "initial_parameter_sha256": "a347ed8b3d026a2fbcd0e7a5eda387df2f7035c3f931e7b99e84677a9ef66e98",
+      "weights_sha256": "4bbfeed615665b4b382ccd06ccfb3a14d9bf56131534407714ca226208855e19",
+      "history": [
+        {
+          "epoch": 1,
+          "train_objective": 1.1342566739718118,
+          "validation_accuracy": 0.7376666666666667,
+          "validation_macro_f1": 0.7326442906549225
+        },
+        {
+          "epoch": 2,
+          "train_objective": 0.6545713520050049,
+          "validation_accuracy": 0.7576666666666667,
+          "validation_macro_f1": 0.7351087002932639
+        },
+        {
+          "epoch": 3,
+          "train_objective": 0.5642409292856853,
+          "validation_accuracy": 0.797,
+          "validation_macro_f1": 0.7915256762870582
+        },
+        {
+          "epoch": 4,
+          "train_objective": 0.50392271900177,
+          "validation_accuracy": 0.8136666666666666,
+          "validation_macro_f1": 0.8114018090375092
+        },
+        {
+          "epoch": 5,
+          "train_objective": 0.462815058072408,
+          "validation_accuracy": 0.8126666666666666,
+          "validation_macro_f1": 0.8144422446613909
+        },
+        {
+          "epoch": 6,
+          "train_objective": 0.4349150106906891,
+          "validation_accuracy": 0.816,
+          "validation_macro_f1": 0.8158355876684305
+        }
+      ],
+      "train_and_validation_seconds": 10.660529596000003,
+      "test": {
+        "accuracy": 0.8158,
+        "macro_f1": 0.8158532300130805,
+        "confusion_matrix": [
+          [
+            686,
+            4,
+            11,
+            49,
+            9,
+            4,
+            222,
+            0,
+            14,
+            1
+          ],
+          [
+            1,
+            953,
+            9,
+            23,
+            8,
+            0,
+            5,
+            0,
+            1,
+            0
+          ],
+          [
+            13,
+            4,
+            614,
+            14,
+            247,
+            2,
+            91,
+            0,
+            15,
+            0
+          ],
+          [
+            11,
+            45,
+            4,
+            769,
+            99,
+            2,
+            65,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            2,
+            42,
+            20,
+            853,
+            2,
+            73,
+            0,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            937,
+            0,
+            28,
+            11,
+            24
+          ],
+          [
+            98,
+            6,
+            103,
+            26,
+            158,
+            0,
+            574,
+            0,
+            34,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            52,
+            0,
+            870,
+            8,
+            70
+          ],
+          [
+            2,
+            0,
+            3,
+            8,
+            5,
+            6,
+            18,
+            3,
+            952,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            17,
+            1,
+            30,
+            2,
+            950
+          ]
+        ]
+      }
+    },
+    "student_ce": {
+      "parameters": 13978,
+      "initial_parameter_sha256": "17adf2ca7e823165d1ca36c968adaef69027ae85ffdff3f710a26bc838374780",
+      "weights_sha256": "2d48e0808cb0fb6913cad4e115206c4cf6e0ff8c07f9c2e9c8570b941d980bcd",
+      "history": [
+        {
+          "epoch": 1,
+          "train_objective": 1.6878705584208171,
+          "validation_accuracy": 0.645,
+          "validation_macro_f1": 0.6357583328387081
+        },
+        {
+          "epoch": 2,
+          "train_objective": 0.8354114549954732,
+          "validation_accuracy": 0.724,
+          "validation_macro_f1": 0.7145575425478885
+        },
+        {
+          "epoch": 3,
+          "train_objective": 0.6911659820874532,
+          "validation_accuracy": 0.7573333333333333,
+          "validation_macro_f1": 0.7520472378999088
+        },
+        {
+          "epoch": 4,
+          "train_objective": 0.614517273346583,
+          "validation_accuracy": 0.7816666666666666,
+          "validation_macro_f1": 0.7727467955851794
+        },
+        {
+          "epoch": 5,
+          "train_objective": 0.5657955783208212,
+          "validation_accuracy": 0.7986666666666666,
+          "validation_macro_f1": 0.7982012974066581
+        }
+      ],
+      "train_and_validation_seconds": 3.8287372509999926,
+      "test": {
+        "accuracy": 0.7896,
+        "macro_f1": 0.7895669913513592,
+        "confusion_matrix": [
+          [
+            681,
+            7,
+            4,
+            115,
+            9,
+            4,
+            160,
+            0,
+            19,
+            1
+          ],
+          [
+            0,
+            923,
+            2,
+            54,
+            7,
+            1,
+            11,
+            0,
+            2,
+            0
+          ],
+          [
+            6,
+            3,
+            495,
+            12,
+            240,
+            0,
+            227,
+            0,
+            15,
+            2
+          ],
+          [
+            10,
+            16,
+            1,
+            852,
+            28,
+            1,
+            87,
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            3,
+            54,
+            63,
+            761,
+            0,
+            111,
+            0,
+            6,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            920,
+            0,
+            51,
+            3,
+            23
+          ],
+          [
+            123,
+            1,
+            65,
+            69,
+            221,
+            1,
+            497,
+            0,
+            22,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            898,
+            0,
+            52
+          ],
+          [
+            0,
+            3,
+            10,
+            9,
+            4,
+            4,
+            25,
+            4,
+            939,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            20,
+            0,
+            49,
+            1,
+            930
+          ]
+        ]
+      }
+    },
+    "student_kd": {
+      "parameters": 13978,
+      "initial_parameter_sha256": "17adf2ca7e823165d1ca36c968adaef69027ae85ffdff3f710a26bc838374780",
+      "weights_sha256": "6f3535f39fd7d7930cc1be987bd583e8544199deb0d2c7a99cef037ebb3a3902",
+      "history": [
+        {
+          "epoch": 1,
+          "train_objective": 2.7671008427937824,
+          "validation_accuracy": 0.626,
+          "validation_macro_f1": 0.619379812199492
+        },
+        {
+          "epoch": 2,
+          "train_objective": 0.9339820597966512,
+          "validation_accuracy": 0.7366666666666667,
+          "validation_macro_f1": 0.7321708163429494
+        },
+        {
+          "epoch": 3,
+          "train_objective": 0.6207540407180786,
+          "validation_accuracy": 0.7606666666666667,
+          "validation_macro_f1": 0.7579931864085063
+        },
+        {
+          "epoch": 4,
+          "train_objective": 0.4947286744117737,
+          "validation_accuracy": 0.7796666666666666,
+          "validation_macro_f1": 0.778478158744057
+        },
+        {
+          "epoch": 5,
+          "train_objective": 0.42384756994247436,
+          "validation_accuracy": 0.7863333333333333,
+          "validation_macro_f1": 0.7867821915155059
+        }
+      ],
+      "train_and_validation_seconds": 7.351389640999997,
+      "test": {
+        "accuracy": 0.7817,
+        "macro_f1": 0.7835968628086369,
+        "confusion_matrix": [
+          [
+            616,
+            5,
+            4,
+            89,
+            17,
+            3,
+            254,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            939,
+            0,
+            38,
+            8,
+            0,
+            13,
+            0,
+            2,
+            0
+          ],
+          [
+            6,
+            2,
+            462,
+            10,
+            271,
+            0,
+            241,
+            0,
+            8,
+            0
+          ],
+          [
+            8,
+            25,
+            1,
+            804,
+            44,
+            1,
+            113,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            2,
+            43,
+            28,
+            834,
+            1,
+            87,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            923,
+            0,
+            54,
+            2,
+            20
+          ],
+          [
+            87,
+            1,
+            50,
+            52,
+            302,
+            3,
+            489,
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            906,
+            0,
+            46
+          ],
+          [
+            0,
+            3,
+            8,
+            11,
+            11,
+            8,
+            33,
+            4,
+            921,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            23,
+            0,
+            52,
+            1,
+            923
+          ]
+        ]
+      }
+    }
+  },
+  "run_id": 48845462967,
+  "job_id": 150196500522,
+  "revision": "3bbf353f31fbb1cf2638fe2f685bc41ee93f876d"
+}

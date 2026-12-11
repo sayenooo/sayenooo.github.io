@@ -606,6 +606,16 @@
       ],
       "scope": "120 images; zero-region deletion; not causal or general explanation validity.",
       "run_id": 48849601392
+    },
+    {
+      "id": "data-centric-ai",
+      "title": "Data quality and sample budget",
+      "source": "data-centric-ai/README.md",
+      "receipt": null,
+      "run_path": null,
+      "status": "pending",
+      "metrics": [],
+      "scope": "Six controlled data conditions, five paired training draws; first execution pending."
     }
   ]
 }

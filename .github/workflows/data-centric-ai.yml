@@ -1,0 +1,27 @@
+name: Data-centric AI controlled interventions
+on:
+  push:
+    branches: [main]
+    paths: ['labs/data-centric-ai/experiment.py', 'labs/data-centric-ai/test_design.py', '.github/workflows/data-centric-ai.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1
+      - run: python labs/data-centric-ai/test_design.py
+      - run: python labs/data-centric-ai/experiment.py --out /tmp/data-centric
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-centric-evidence
+          path: /tmp/data-centric/report.json

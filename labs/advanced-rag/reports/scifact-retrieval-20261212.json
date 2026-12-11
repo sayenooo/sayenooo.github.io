@@ -1,0 +1,76 @@
+{
+  "scope": "Official SciFact test document retrieval only; no generation",
+  "provenance": {
+    "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+    "published_md5": "5f7d1de60b170fc8027bb7898e2efca1",
+    "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+    "files": {
+      "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+      "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+      "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+    }
+  },
+  "corpusDocuments": 5183,
+  "testQueries": 300,
+  "models": {
+    "dense": "sentence-transformers/all-MiniLM-L6-v2",
+    "dense_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "cross": "cross-encoder/ms-marco-TinyBERT-L2-v2",
+    "cross_revision": "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc"
+  },
+  "settings": {
+    "max_tokens": 256,
+    "candidate_depth": 100,
+    "rrf_constant": 60,
+    "rerank_depth": 20
+  },
+  "results": {
+    "bm25": {
+      "ndcgAt10": 0.6641315752344965,
+      "recallAt10": 0.7856111111111111,
+      "mrrAt10": 0.6320489417989418,
+      "hitAt10": 0.8066666666666666,
+      "recallAt100": 0.8858888888888888
+    },
+    "dense": {
+      "ndcgAt10": 0.6450816521455774,
+      "recallAt10": 0.7833333333333333,
+      "mrrAt10": 0.6047248677248678,
+      "hitAt10": 0.7933333333333333,
+      "recallAt100": 0.925
+    },
+    "hybrid": {
+      "ndcgAt10": 0.6837123637156722,
+      "recallAt10": 0.8118888888888889,
+      "mrrAt10": 0.6488994708994709,
+      "hitAt10": 0.8266666666666667,
+      "recallAt100": 0.9543333333333334
+    },
+    "reranked": {
+      "ndcgAt10": 0.6657100166430577,
+      "recallAt10": 0.7982777777777778,
+      "mrrAt10": 0.6308505291005292,
+      "hitAt10": 0.8133333333333334,
+      "recallAt100": 0.9543333333333334
+    }
+  },
+  "timing_seconds": {
+    "encoding_with_model_load": 118.77698185199998,
+    "dense_and_fusion": 0.1604744109999956,
+    "rerank": 11.637351466999974
+  },
+  "paired_rerank_minus_bm25": {
+    "mean": 0.0015784414085612116,
+    "bootstrap95": [
+      -0.028701299037991117,
+      0.03303817331132863
+    ],
+    "improved": 63,
+    "worse": 58,
+    "tied": 179
+  },
+  "run_id": 48842163571,
+  "job_id": 150184798991,
+  "revision": "0f4a0aba208fbdc27bc01e8d39b0fd40fbe79cf7",
+  "receipt_scope": "Aggregate log receipt; full per-query artifact in original successful workflow"
+}

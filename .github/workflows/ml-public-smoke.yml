@@ -1,0 +1,55 @@
+name: Public ML HTTPS smoke
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ml-public-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify public health and protected routes once
+        run: |
+          python - <<'PY'
+          import json, urllib.request, urllib.error
+          origin = "https://sayenooo-ml-inference-7i58.onrender.com"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          client = urllib.request.build_opener(NoRedirect())
+          def request(path, payload=None):
+              req = urllib.request.Request(origin + path, data=payload,
+                  headers={"Content-Type":"application/json"} if payload is not None else {})
+              try:
+                  with client.open(req, timeout=90) as response:
+                      return response.status, response.read(8192)
+              except urllib.error.HTTPError as e:
+                  return e.code, b""
+          status, body = request("/health")
+          assert status == 200 and json.loads(body) == {"status":"alive"}
+          checks = {"health":status}
+          for path in ("/ready","/metrics","/prometheus"):
+              status,_ = request(path)
+              assert status == 401, path
+              checks[path] = status
+          status,_ = request("/predict", b'{"pixels":[]}')
+          assert status == 401
+          checks["/predict"] = status
+          status,_ = request("/docs")
+          assert status == 404
+          checks["/docs"] = status
+          print(json.dumps(checks))
+          with open("public-smoke.json","w") as f:
+              json.dump({"origin":origin,"checks":checks,"scope":"unauthenticated public HTTPS only"},f)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-https-smoke
+          path: public-smoke.json
+          if-no-files-found: error

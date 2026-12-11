@@ -1,5 +1,10 @@
 name: Fashion MNIST inference acceptance
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fashion-inference.yml'
+      - 'labs/computer-vision-demo/**'
   workflow_run:
     workflows: ['Fashion MNIST computer vision benchmark']
     branches: [main]
@@ -35,7 +40,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: fashion-mnist-models-and-report
-          run-id: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || inputs.training_run_id }}
+          run-id: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || inputs.training_run_id || '48818852130' }}
           github-token: ${{ github.token }}
           path: /tmp/fashion-artifacts
       - run: npm install --no-save --no-package-lock playwright@1.56.1 && npx playwright install chromium
@@ -49,3 +54,8 @@ jobs:
           cat /tmp/fashion-app.log
           exit 1
       - run: node labs/computer-vision-demo/browser-test.mjs
+      - run: python labs/computer-vision-demo/robustness.py --data /tmp/fashion-data --artifacts /tmp/fashion-artifacts --output /tmp/robustness.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fashion-robustness-receipt
+          path: /tmp/robustness.json

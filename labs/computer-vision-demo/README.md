@@ -11,3 +11,7 @@ python labs/computer-vision-demo/app.py --artifacts /path/to/extracted/artifact
 Open http://127.0.0.1:8767/ . Select a PNG/JPEG image under 5 MB, optionally invert colors and choose CNN or linear. The browser sends only the 784 preprocessed pixel values to the loopback server, which does not persist them. Ordinary images, arbitrary backgrounds and non-apparel inputs are out of the evaluated domain; softmax scores are uncalibrated. No public deployment.
 
 Three contract tests use synthetic randomly initialized models, not training results. A separate workflow is configured to run after successful training on main (also manually dispatchable with a successful run ID), loads real trained weights and performs desktop/mobile browser checks on a synthetic geometric image. This checks functionality, not accuracy. No acceptance claimed until the CI succeeds.
+
+## Corruption sensitivity
+
+The inference workflow also evaluates the saved models on the original 10,000 test images and three fixed synthetic corruptions: 3-pixel right shift with zero padding, 50% brightness and Gaussian noise SD 25 pixel levels. Clean results must replay exactly within 1e-9, and source and weight hashes are verified. No retraining or tuning. Exploratory sensitivity only; not external robustness validation. On push the workflow uses successful run 48818852130 unless an explicit run or successful upstream workflow supplies another ID. The local-only UI is named app.html to avoid advertising an unusable static GitHub Pages endpoint.

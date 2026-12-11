@@ -98,3 +98,9 @@ node labs/document-assistant/evaluate-grounded.mjs grounded-evaluation.json
 ```
 
 [Regression workflow](../../../.github/workflows/rag-grounded.yml) pins the observed generation model digest and reuses the 12 known cases. Because the failures were observed before this change, the regression is **not a held-out evaluation**. Human entailment review, novel adversarial tests and independent QA remain open.
+
+### New multi-document end-to-end evaluation (v0.7)
+
+[Workflow](../../../.github/workflows/rag-e2e.yml) evaluates the frozen v0.6 free-form and extractive modes on 12 new fictional cases, four answerable, four unanswerable, and four with embedded instruction attempts. Three documents per case include distractors; both modes receive the same BM25 top-2 passages (not oracle context). No model or retrieval changes are made using these cases before the first run. The proxy checks expected token, citation membership, correct source attribution and absence of specified distractor tokens; unanswerable cases require abstention. Verbatim quotation is measured separately. Full outputs are logged for claim-by-claim review and retained as an artifact. This is a new synthetic holdout relative to v0.6, not an independent real-world benchmark or a security guarantee. String checks can miss paraphrased falsehoods and require manual review.
+
+Run `node labs/document-assistant/e2e-test.mjs` and, with local Ollama and the pinned Qwen model, `node labs/document-assistant/evaluate-e2e.mjs e2e-evaluation.json`. No score is claimed before execution.

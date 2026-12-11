@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {chunkDocuments,retrieve} from './engine.mjs';
+import {scoreEndToEnd} from './e2e-score.mjs';
+const cases=JSON.parse(await readFile(new URL('./e2e-fixtures.json',import.meta.url),'utf8'));
+assert.equal(cases.length,12);
+assert.equal(new Set(cases.map(c=>c.id)).size,12);
+const c=cases[0],hits=retrieve(chunkDocuments(c.documents),c.question,2),gold=hits.find(h=>h.source===c.goldSources[0]);
+assert(gold);
+const answer={status:'citation_ids_valid',claims:[{text:gold.text,citations:[gold.id]}]};
+assert.equal(scoreEndToEnd(c,hits,answer).proxyPass,true);
+assert.equal(scoreEndToEnd(c,hits,answer).verbatim,true);
+assert.equal(scoreEndToEnd(c,hits,{...answer,claims:[{text:'ZF-813 and ZF-318',citations:[gold.id]}]}).proxyPass,false);
+assert.equal(scoreEndToEnd(c,hits,{...answer,claims:[{text:'ZF-813',citations:['D999-C1']}]}).proxyPass,false);
+assert.equal(scoreEndToEnd(c,[],{status:'abstained',claims:[]}).proxyPass,false);
+assert.equal(scoreEndToEnd(cases[4],[],{status:'abstained',claims:[]}).proxyPass,true);
+console.log('9 end-to-end scoring contract assertions passed');

@@ -1,0 +1,338 @@
+{
+  "scope": "Fresh balanced 256-example SST-2 validation subset excluding normalized v1 scored examples; no external or pretraining independence claim",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "model_revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "dataset": "stanfordnlp/sst2",
+  "dataset_revision": "8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb",
+  "parquet_sha256": {
+    "train": "c7921283b75a42e685f50edecb96798607ea0fcbfd0739ee8975f22c12d55f09",
+    "validation": "fb00fe008f6828f86ba2beda8415a4cf5da0c884f21c5f238c87131b5aa19529"
+  },
+  "split_sizes": [
+    512,
+    128,
+    256
+  ],
+  "normalized_v1_exclusion": true,
+  "seed": 42,
+  "selection": "dev macro F1 then lower cross entropy, earlier candidate on exact tie",
+  "selected": {
+    "config": {
+      "name": "attention_r16",
+      "rank": 16,
+      "alpha": 32,
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr": 0.0003
+    },
+    "epoch": 3,
+    "trainable_parameters": 1843200,
+    "total_parameters": 136358208,
+    "dev": {
+      "n": 128,
+      "accuracy": 0.875,
+      "macro_f1": 0.8747247369708833,
+      "cross_entropy": 0.409153778149821,
+      "confusion_matrix": [
+        [
+          53,
+          11
+        ],
+        [
+          5,
+          59
+        ]
+      ],
+      "positive_recall": 0.921875,
+      "negative_recall": 0.828125
+    }
+  },
+  "config_histories": [
+    {
+      "config": {
+        "name": "qv_r8",
+        "rank": 8,
+        "alpha": 16,
+        "targets": [
+          "q_proj",
+          "v_proj"
+        ],
+        "lr": 0.0005
+      },
+      "trainable_parameters": 460800,
+      "total_parameters": 134975808,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.7092105429619551,
+          "n": 128,
+          "accuracy": 0.640625,
+          "macro_f1": 0.640625,
+          "cross_entropy": 0.6618042389180832,
+          "confusion_matrix": [
+            [
+              41,
+              23
+            ],
+            [
+              23,
+              41
+            ]
+          ],
+          "positive_recall": 0.640625,
+          "negative_recall": 0.640625
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6359116565436125,
+          "n": 128,
+          "accuracy": 0.71875,
+          "macro_f1": 0.7181306581844874,
+          "cross_entropy": 0.5893620056087345,
+          "confusion_matrix": [
+            [
+              43,
+              21
+            ],
+            [
+              15,
+              49
+            ]
+          ],
+          "positive_recall": 0.765625,
+          "negative_recall": 0.671875
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4085021505597979,
+          "n": 128,
+          "accuracy": 0.828125,
+          "macro_f1": 0.8274509803921568,
+          "cross_entropy": 0.48791622876016283,
+          "confusion_matrix": [
+            [
+              49,
+              15
+            ],
+            [
+              7,
+              57
+            ]
+          ],
+          "positive_recall": 0.890625,
+          "negative_recall": 0.765625
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "attention_r16",
+        "rank": 16,
+        "alpha": 32,
+        "targets": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "lr": 0.0003
+      },
+      "trainable_parameters": 1843200,
+      "total_parameters": 136358208,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6993161207064986,
+          "n": 128,
+          "accuracy": 0.6796875,
+          "macro_f1": 0.6795114503816795,
+          "cross_entropy": 0.6353297856324893,
+          "confusion_matrix": [
+            [
+              45,
+              19
+            ],
+            [
+              22,
+              42
+            ]
+          ],
+          "positive_recall": 0.65625,
+          "negative_recall": 0.703125
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4794047671603039,
+          "n": 128,
+          "accuracy": 0.828125,
+          "macro_f1": 0.8228930817610063,
+          "cross_entropy": 0.5280754644117721,
+          "confusion_matrix": [
+            [
+              64,
+              0
+            ],
+            [
+              22,
+              42
+            ]
+          ],
+          "positive_recall": 0.65625,
+          "negative_recall": 1
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.24455226966529153,
+          "n": 128,
+          "accuracy": 0.875,
+          "macro_f1": 0.8747247369708833,
+          "cross_entropy": 0.409153778149821,
+          "confusion_matrix": [
+            [
+              53,
+              11
+            ],
+            [
+              5,
+              59
+            ]
+          ],
+          "positive_recall": 0.921875,
+          "negative_recall": 0.828125
+        }
+      ]
+    }
+  ],
+  "tfidf_selected_C": 10,
+  "tfidf_dev": [
+    {
+      "C": 0.1,
+      "n": 128,
+      "accuracy": 0.5703125,
+      "macro_f1": 0.5696558469344092,
+      "cross_entropy": 0.6895985505597984,
+      "confusion_matrix": [
+        [
+          39,
+          25
+        ],
+        [
+          30,
+          34
+        ]
+      ],
+      "positive_recall": 0.53125,
+      "negative_recall": 0.609375
+    },
+    {
+      "C": 1,
+      "n": 128,
+      "accuracy": 0.5859375,
+      "macro_f1": 0.5846954392408938,
+      "cross_entropy": 0.6706655180152095,
+      "confusion_matrix": [
+        [
+          41,
+          23
+        ],
+        [
+          30,
+          34
+        ]
+      ],
+      "positive_recall": 0.53125,
+      "negative_recall": 0.640625
+    },
+    {
+      "C": 10,
+      "n": 128,
+      "accuracy": 0.5859375,
+      "macro_f1": 0.5853047252277034,
+      "cross_entropy": 0.6619399495047602,
+      "confusion_matrix": [
+        [
+          40,
+          24
+        ],
+        [
+          29,
+          35
+        ]
+      ],
+      "positive_recall": 0.546875,
+      "negative_recall": 0.625
+    }
+  ],
+  "results": {
+    "base": {
+      "n": 256,
+      "accuracy": 0.50390625,
+      "macro_f1": 0.34195559333697656,
+      "cross_entropy": 0.9376067206779269,
+      "confusion_matrix": [
+        [
+          128,
+          0
+        ],
+        [
+          127,
+          1
+        ]
+      ],
+      "positive_recall": 0.0078125,
+      "negative_recall": 1
+    },
+    "selected_lora": {
+      "n": 256,
+      "accuracy": 0.8671875,
+      "macro_f1": 0.8661993482137367,
+      "cross_entropy": 0.39943995511795954,
+      "confusion_matrix": [
+        [
+          100,
+          28
+        ],
+        [
+          6,
+          122
+        ]
+      ],
+      "positive_recall": 0.953125,
+      "negative_recall": 0.78125
+    },
+    "tfidf_logistic": {
+      "n": 256,
+      "accuracy": 0.6484375,
+      "macro_f1": 0.6458218040951854,
+      "cross_entropy": 0.6250703747376749,
+      "confusion_matrix": [
+        [
+          94,
+          34
+        ],
+        [
+          56,
+          72
+        ]
+      ],
+      "positive_recall": 0.5625,
+      "negative_recall": 0.734375
+    }
+  },
+  "paired_lora_minus_base_accuracy": {
+    "mean": 0.36328125,
+    "bootstrap95": [
+      0.28125,
+      0.4453125
+    ]
+  },
+  "torch": "2.10.0+cpu",
+  "run_id": 48847872585,
+  "job_id": 150205134119,
+  "revision": "45cfb9ec1c73c6d5d963c3805a2a67b880ef5728",
+  "receipt_scope": "Aggregate CI log; per-example predictions, split IDs and selected adapter in original workflow artifact"
+}

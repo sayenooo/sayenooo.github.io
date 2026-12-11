@@ -167,41 +167,45 @@
       "id": "lora-sentiment",
       "title": "Parameter-efficient LM adaptation",
       "source": "lora-sentiment/README.md",
-      "receipt": "lora-sentiment/reports/lora-20261212.json",
-      "scope": "Balanced 256-example SST-2 validation subset; weak positive recall.",
+      "receipt": "lora-sentiment/reports/lora-optimization-20261212.json",
+      "scope": "Fresh 256-example SST-2 validation subset excluding v1 examples; v1 weak results retained separately. No external validation.",
       "run_path": [
         "run_id"
       ],
       "status": "measured",
       "metrics": [
         {
-          "name": "Trainable parameter fraction",
-          "path": [
-            "trainable_fraction"
-          ],
-          "format": "percent",
-          "value": 0.003413945112297457
-        },
-        {
-          "name": "Adapted accuracy",
-          "path": [
-            "adapted",
-            "accuracy"
-          ],
-          "format": "percent",
-          "value": 0.5703125
-        },
-        {
           "name": "Base accuracy",
           "path": [
+            "results",
             "base",
             "accuracy"
           ],
           "format": "percent",
-          "value": 0.49609375
+          "value": 0.50390625
+        },
+        {
+          "name": "TF-IDF accuracy",
+          "path": [
+            "results",
+            "tfidf_logistic",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.6484375
+        },
+        {
+          "name": "Selected LoRA accuracy",
+          "path": [
+            "results",
+            "selected_lora",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.8671875
         }
       ],
-      "run_id": 48841721150
+      "run_id": 48847872585
     },
     {
       "id": "computer-vision",

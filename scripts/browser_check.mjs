@@ -70,10 +70,10 @@ try {
    await page.locator('.filters [data-filter="'+kind+'"]').click();
    assert.equal(await page.locator('.work:visible').count(),count,'Dream '+kind+' filter');
   }
-  assert.equal(await page.locator('section.section').count(),6,'Approved V4 section structure');
-  assert.equal(await page.locator('#playground').count(),0,'No expanded modules on V4');
+  assert.equal(await page.locator('section.section').count(),10,'AI Studio section structure');
+  assert.equal(await page.locator('#playground').count(),1,'AI Studio playground retained');
   assert.equal(await page.locator('.hero a[download]').getAttribute('href'),'/resume/Zhansaya_Kenzhalieva_Resume.pdf');
-  if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-restored.png'});
+  if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-studio.png'});
   await page.goto(base+'studio/');
   assert.equal(await page.locator('#playground').count(),1);
   for(const [id,count] of [['healthcar-flow',5],['activity-flow',4]]){
@@ -187,40 +187,16 @@ try {
   await page.waitForFunction(()=>scrollY===0 && document.querySelector('.back-top').hidden && document.querySelector('.reading-progress').style.transform==='scaleX(0)');
   assert.equal(await page.locator('.reveal-ready').count(),0,'Reduced motion disables reveals');
   if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-final.png'});
-  await page.goto(base+'legacy/');
-  await page.locator('.filter[data-filter="software"]').click();
-  const visible=await page.locator('.project:visible').count();
-  assert(visible>0&&visible<6,'software filter');
-  await page.locator('.filter[data-filter="all"]').click();
-  assert.equal(await page.locator('.project:visible').count(),6);
-  await page.locator('#project-search').fill('HDBSCAN');
-  assert.equal(await page.locator('.project:visible').count(),1);
-  await page.locator('#project-search').fill('zz-no-project-match');
-  assert.equal(await page.locator('.project:visible').count(),0);
-  assert(await page.locator('#empty-results').isVisible());
-  await page.locator('#reset-search').click();
-  assert.equal(await page.locator('.project:visible').count(),6);
-  await page.locator('.project').nth(1).locator('.preview-button').click();
-  assert(await page.locator('#visual-dialog').isVisible(),'project preview');
-  assert.match(await page.locator('#visual-title').innerText(),/ActivityMap/);
-  await page.keyboard.press('Escape');
-  assert(!(await page.locator('#visual-dialog').isVisible()),'close preview');
-  if(viewport.width>680){
-   await page.locator('#list-view').click();
-   assert(await page.locator('#project-grid').evaluate(el=>el.classList.contains('list-view')));
-   await page.locator('#grid-view').click();
+  for(const alias of ['','dream/','studio/','legacy/']){
+   await page.goto(base+alias);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sayenooo.github.io/');
+   assert.equal(await page.locator('#neural-lab').count(),1,'Only AI Studio is served at '+alias);
+   assert.equal(await page.locator('.footer a[href="/legacy/"]').count(),0);
   }
-  assert.equal(await page.locator('.recruiter-actions a').count(),5);
-   assert.equal(await page.locator('.recruiter-actions a[href="https://healthcar-telemetry.onrender.com/"]').count(),1);
-  assert.equal(await page.locator('.recruiter-actions a[download]').getAttribute('href'),'/resume/Zhansaya_Kenzhalieva_Resume.txt');
-  await page.locator('[data-copy-contact="portfolio"]').click();
-  await page.waitForFunction(()=>document.querySelector('#contact-feedback').textContent.length>0);
-  assert.match(await page.locator('#contact-feedback').innerText(),/Portfolio link copied|Copy manually: https:\/\/sayenooo\.github\.io\//);
-  await page.locator('[data-copy-contact="email"]').click();
-  await page.waitForFunction(()=>/Email copied|Copy manually: dearsayaaa@gmail\.com/.test(document.querySelector('#contact-feedback').textContent));
+  await page.goto(base+'resume/');
   await page.locator('.theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-  await page.goto(base+'resume/');
+  await page.reload();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   assert.equal(await page.locator('#print-cv').count(),1);
   await page.emulateMedia({media:'print'});

@@ -23,4 +23,12 @@ Set ML_MODEL_PATH to the exact verified model file (see parent README), ML_API_T
 - Verify the actual deployed service: unauthorized access rejection, model hash, real inference parity, restart behavior and monitoring under bounded test traffic.
 - No public URL or external availability claim until an actual deployment passes.
 
-Status: source and CI prepared; execution and hosting acceptance pending.
+## Verified network unit acceptance
+
+**PASS** — [CI 48868033858](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48868033858), job 150276592964, commit `3463fc4c530ab0349419accc416f6f9539887123`. Dependency checks and network-boundary plus existing service regression tests succeeded using controlled inference.
+
+## Real model HTTP gate
+
+[Real-model network acceptance workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/ml-network-real.yml) retrieves the retained hash-verified ONNX artifact, starts Uvicorn on loopback, compares 32 synthetic HTTP predictions to direct model outputs, and checks authentication, model identity, validation and protected metrics. This is a new CI gate, not a cloud deployment. Result pending verification.
+
+Status: unit acceptance passed; real-model network acceptance and hosting acceptance remain pending.

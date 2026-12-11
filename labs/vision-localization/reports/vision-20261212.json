@@ -1,0 +1,212 @@
+{
+  "scope": "Synthetic multi-object scenes from disjoint Fashion-MNIST source images, not natural-scene detection",
+  "torch": "2.6.0+cpu",
+  "sizes": [
+    2048,
+    384,
+    768
+  ],
+  "epochs": 6,
+  "seed": 42,
+  "provenance": {
+    "data_sha256": {
+      "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+      "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+      "t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+      "t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+    },
+    "source_counts": [
+      4106,
+      760,
+      1517
+    ],
+    "source_index_sha256": [
+      "fdfb1a5701596e0450ab0bb8f0d4fc2a2cd17195e7417eef4e83072de6730f1d",
+      "48b573cf753414251f177aa0fd64109a3ba82801256793c06f8a76c02d88764e",
+      "dc0a83c64da2b60383d56088dac42b8d3f50b79f89ef113db6c267deefa4ba37"
+    ],
+    "train_val_source_disjoint": true,
+    "test_source": "official Fashion-MNIST test"
+  },
+  "results": {
+    "plain": {
+      "parameters": 51256,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 3.473350491374731,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.009013304301021454,
+          "map75": 0,
+          "occupied_cell_class_accuracy": 0.19736842105263158,
+          "occupied_cell_box_iou": 0.5125163406670148,
+          "mask_iou": 0,
+          "mask_dice": 0
+        },
+        {
+          "epoch": 2,
+          "train_loss": 2.2529372069984674,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.06721903826469851,
+          "map75": 0.004773517453733318,
+          "occupied_cell_class_accuracy": 0.3473684210526316,
+          "occupied_cell_box_iou": 0.5535956067516773,
+          "mask_iou": 0.7192229761650634,
+          "mask_dice": 0.8366837648591434
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.6778818424791098,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.18148781405944495,
+          "map75": 0.006459962112074831,
+          "occupied_cell_class_accuracy": 0.48026315789473684,
+          "occupied_cell_box_iou": 0.5765974847411429,
+          "mask_iou": 0.8100634126358056,
+          "mask_dice": 0.8950663352243502
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.4247647877782583,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.25589948343123503,
+          "map75": 0.013028005808747124,
+          "occupied_cell_class_accuracy": 0.5157894736842106,
+          "occupied_cell_box_iou": 0.590292021434621,
+          "mask_iou": 0.8171437540465774,
+          "mask_dice": 0.8993716124295493
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.3496967051178217,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.2836166655511807,
+          "map75": 0.02334549347970215,
+          "occupied_cell_class_accuracy": 0.531578947368421,
+          "occupied_cell_box_iou": 0.605970276604781,
+          "mask_iou": 0.8206863137066226,
+          "mask_dice": 0.9015131354899221
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.2435773871839046,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.33004551107242025,
+          "map75": 0.03995206485351284,
+          "occupied_cell_class_accuracy": 0.5671052631578948,
+          "occupied_cell_box_iou": 0.6303112575885834,
+          "mask_iou": 0.8196128069065122,
+          "mask_dice": 0.9008650673325604
+        }
+      ],
+      "test": {
+        "images": 768,
+        "objects": 1517,
+        "map50": 0.3155769246217849,
+        "map75": 0.03155312994347403,
+        "occupied_cell_class_accuracy": 0.5682267633487146,
+        "occupied_cell_box_iou": 0.632828748213084,
+        "mask_iou": 0.8231196084529636,
+        "mask_dice": 0.9029792720527365
+      },
+      "weights_sha256": "ca9f6e67dcb0b6db0b2320242f2b482599a83ff5e4613d6bf2c428c4e9eb8879"
+    },
+    "skip": {
+      "parameters": 57736,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 3.2040152102708817,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.019759570921086832,
+          "map75": 0.00009118861642968279,
+          "occupied_cell_class_accuracy": 0.2118421052631579,
+          "occupied_cell_box_iou": 0.5315661007733247,
+          "mask_iou": 0.8088716049203737,
+          "mask_dice": 0.8943383297301305
+        },
+        {
+          "epoch": 2,
+          "train_loss": 2.0502892322838306,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.10413925235569729,
+          "map75": 0.010918348487408688,
+          "occupied_cell_class_accuracy": 0.3526315789473684,
+          "occupied_cell_box_iou": 0.6164735430513709,
+          "mask_iou": 0.8607929547062605,
+          "mask_dice": 0.9251893957671855
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.608202377334237,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.18517884892008823,
+          "map75": 0.01213518306368636,
+          "occupied_cell_class_accuracy": 0.47368421052631576,
+          "occupied_cell_box_iou": 0.59875324075944,
+          "mask_iou": 0.8818157976301171,
+          "mask_dice": 0.9371967211037768
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.3521524704992771,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.24599137223898254,
+          "map75": 0.02047015821139559,
+          "occupied_cell_class_accuracy": 0.5078947368421053,
+          "occupied_cell_box_iou": 0.637517313780546,
+          "mask_iou": 0.9069031121220418,
+          "mask_dice": 0.9511790151863783
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.2746813260018826,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.3299729877838228,
+          "map75": 0.03357998246744785,
+          "occupied_cell_class_accuracy": 0.5697368421052632,
+          "occupied_cell_box_iou": 0.631988241031664,
+          "mask_iou": 0.9157965353444638,
+          "mask_dice": 0.9560478040845835
+        },
+        {
+          "epoch": 6,
+          "train_loss": 1.19772391859442,
+          "images": 384,
+          "objects": 760,
+          "map50": 0.35193585716870046,
+          "map75": 0.03412252248727014,
+          "occupied_cell_class_accuracy": 0.5592105263157895,
+          "occupied_cell_box_iou": 0.6404137316412211,
+          "mask_iou": 0.9209237583960735,
+          "mask_dice": 0.958834263328622
+        }
+      ],
+      "test": {
+        "images": 768,
+        "objects": 1517,
+        "map50": 0.3353274937258393,
+        "map75": 0.042696400242173124,
+        "occupied_cell_class_accuracy": 0.5557020435069215,
+        "occupied_cell_box_iou": 0.6406839044154287,
+        "mask_iou": 0.9212776595705855,
+        "mask_dice": 0.9590260470488117
+      },
+      "weights_sha256": "77f9b65665b5e49a2cb8eb9ba6a26c7692e9c3db69ae42b8de111dc6368b811f"
+    }
+  },
+  "run_id": 48842968763,
+  "job_id": 150187623792,
+  "revision": "abd8e839f9c4696082cc75012d14d003873fb33e"
+}

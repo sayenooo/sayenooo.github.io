@@ -13,4 +13,8 @@ python labs/vision-localization/test_vision.py
 python labs/vision-localization/experiment.py --data /tmp/fashion --out /tmp/vision-localization
 ```
 
-[CI workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/vision-localization.yml). Initial execution pending; no measured quality claimed.
+[CI workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/vision-localization.yml). Initial execution completed.
+
+## Verified results
+
+[CI 48842968763](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48842968763) · [receipt](reports/vision-20261212.json). Four tests passed. On 768 scenes containing 1,517 objects, plain/skip mask IoU .82312/.92128, Dice .90298/.95903, AP50 .31558/.33533 and AP75 .03155/.04270. The skip model has lower occupied-cell classification accuracy (.55570 vs .56823). Segmentation improves substantially; strict localization remains weak. No general natural-scene or COCO claim. Weights retained in original CI artifact.

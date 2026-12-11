@@ -21,7 +21,7 @@ A source-linked index of AI-assisted experiments, reproducible protocols and eng
 | [Confidence calibration and selective prediction](model-calibration/README.md) | Clean ECE **1.28%**; shifted ECE **24.93%**; shifted accepted risk **41.01%** · [receipt](model-calibration/reports/calibration-20261212.json) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48848968988) | Calibration did not resolve shift. |
 | [Attribution faithfulness](explainable-ai/README.md) | Grouped Shapley deletion AUC **7.9022**; IG **7.6691**; Grad-CAM **5.0106**; random **4.4386** · [receipt](explainable-ai/reports/attribution-20261212.json) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48849601392) | 120 images; perturbation-specific faithfulness, not causality. |
 | [Data quality and sample budget](data-centric-ai/README.md) | Balanced **96.41%**; noisy **81.33%**; oracle half repair **86.85%** · [receipt](data-centric-ai/reports/data-centric-20261212.json) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48851079033) | Five paired draws, fixed digits holdout; simulated corruption and idealized repair. |
-| [Bounded HTTP model serving](model-serving/README.md) | First evaluation pending | FastAPI, single versus dynamic batching, bounded queue and deadlines. |
+| [Bounded HTTP model serving](model-serving/README.md) | 2,304 successful requests; concurrency 64 single **308.85 rps** vs dynamic **293.62 rps** · [receipt](model-serving/reports/serving-20261212.json) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48851908468) | Local CPU benchmark, no convincing batching speedup; container acceptance pending. |
 
 ## Reproduction and evidence rules
 

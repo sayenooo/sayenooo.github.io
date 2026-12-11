@@ -2,7 +2,7 @@ name: FastAPI dynamic batching serving benchmark
 on:
   push:
     branches: [main]
-    paths: ['labs/model-serving/**', '.github/workflows/model-serving.yml']
+    paths: ['labs/model-serving/app.py', 'labs/model-serving/benchmark.py', 'labs/model-serving/retrieve.py', 'labs/model-serving/test_service.py', 'labs/model-serving/requirements.txt', '.github/workflows/model-serving.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy==2.2.6 onnxruntime==1.21.0 fastapi==0.115.12 uvicorn==0.34.2 httpx==0.28.1 requests==2.32.5 pydantic==2.11.4
+      - run: pip install -r labs/model-serving/requirements.txt httpx==0.28.1 requests==2.32.5
       - run: python labs/model-serving/test_service.py
       - run: python labs/model-serving/retrieve.py /tmp/serving/model.onnx
         env:

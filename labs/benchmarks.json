@@ -691,11 +691,39 @@
       "id": "model-serving",
       "title": "Bounded HTTP model serving",
       "source": "model-serving/README.md",
-      "receipt": null,
-      "run_path": null,
-      "status": "pending",
-      "metrics": [],
-      "scope": "Loopback FastAPI and dynamic batching, first execution pending."
+      "receipt": "model-serving/reports/serving-20261212.json",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Single concurrency 64 rps",
+          "path": [
+            "results",
+            "single",
+            "runs",
+            2,
+            "successful_rps"
+          ],
+          "format": "decimal",
+          "value": 308.8502826804069
+        },
+        {
+          "name": "Dynamic concurrency 64 rps",
+          "path": [
+            "results",
+            "dynamic",
+            "runs",
+            2,
+            "successful_rps"
+          ],
+          "format": "decimal",
+          "value": 293.6233989954792
+        }
+      ],
+      "scope": "2,304 loopback HTTP requests, no convincing dynamic batching speedup; pre-observability benchmark.",
+      "run_id": 48851908468
     }
   ]
 }

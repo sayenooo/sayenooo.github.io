@@ -8,7 +8,8 @@ from pathlib import Path
 import time
 import numpy as np
 import onnxruntime as ort
-from fastapi import FastAPI,Request,HTTPException
+from fastapi import FastAPI,Request,HTTPException,Response
+from prometheus_client import CollectorRegistry,Counter,Histogram,Gauge,generate_latest,CONTENT_TYPE_LATEST
 from pydantic import BaseModel,ConfigDict,Field,StrictInt,ValidationError
 from typing import Annotated
 
@@ -109,6 +110,35 @@ def create_app(path=None,max_batch=16,wait_ms=2,capacity=128,timeout=2,infer=Non
             try:await batcher.task
             except asyncio.CancelledError:pass
     app=FastAPI(lifespan=lifespan)
+    registry=CollectorRegistry()
+    requests=Counter("ml_predict_requests","Completed prediction HTTP responses",["status"],registry=registry)
+    duration=Histogram("ml_predict_duration_seconds","Prediction handler duration",["status"],buckets=(.001,.005,.01,.025,.05,.1,.25,.5,1.,2.,5.),registry=registry)
+    gauges={k:Gauge("ml_"+k,"Process-local "+k,registry=registry) for k in ("queue_depth","queue_high_water","max_batch_observed")}
+    counters={k:Counter("ml_"+k,"Process-local "+k,registry=registry) for k in ("admitted","rejected_full","timed_out","completed","failed","batches","model_samples")}
+    previous={k:0 for k in counters}
+    @app.middleware("http")
+    async def observe(request,call_next):
+        if request.url.path!="/predict" or request.method!="POST":
+            return await call_next(request)
+        start=time.perf_counter();status="500"
+        try:
+            result=await call_next(request);status=str(result.status_code)
+            return result
+        finally:
+            # Bounded status labels; no request IDs or user-supplied values.
+            label=status if status in ("200","413","415","422","503","504") else "other"
+            requests.labels(label).inc()
+            duration.labels(label).observe(time.perf_counter()-start)
+    @app.get("/prometheus",include_in_schema=False)
+    async def prometheus():
+        b=app.state.batcher
+        gauges["queue_depth"].set(b.q.qsize())
+        for k in ("queue_high_water","max_batch_observed"):gauges[k].set(b.stats[k])
+        for k,c in counters.items():
+            current=b.stats[k]
+            c.inc(current-previous[k]);previous[k]=current
+        return Response(generate_latest(registry),media_type=CONTENT_TYPE_LATEST)
+
     @app.get("/health")
     async def health():return {"status":"alive"}
     @app.get("/ready")
@@ -134,5 +164,5 @@ def create_app(path=None,max_batch=16,wait_ms=2,capacity=128,timeout=2,infer=Non
 
 if __name__=="__main__":
     import argparse,uvicorn
-    p=argparse.ArgumentParser();p.add_argument("--model",required=True);p.add_argument("--port",type=int,default=8768);p.add_argument("--batch",type=int,default=16);p.add_argument("--wait-ms",type=float,default=2);a=p.parse_args()
-    uvicorn.run(create_app(a.model,a.batch,a.wait_ms),host="127.0.0.1",port=a.port,access_log=False)
+    p=argparse.ArgumentParser();p.add_argument("--model",required=True);p.add_argument("--port",type=int,default=8768);p.add_argument("--host",default="127.0.0.1",choices=["127.0.0.1","0.0.0.0"]);p.add_argument("--batch",type=int,default=16);p.add_argument("--wait-ms",type=float,default=2);a=p.parse_args()
+    uvicorn.run(create_app(a.model,a.batch,a.wait_ms),host=a.host,port=a.port,access_log=False)

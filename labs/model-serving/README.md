@@ -4,10 +4,10 @@ AI-assisted local engineering study using the frozen ONNX FP32 model from run 48
 
 ## Benchmark
 
-64 fixed synthetic input arrays (not images for quality assessment), predictions verified against direct ONNX outputs. Actual HTTP via httpx and Uvicorn subprocess, 64 warmup requests then 384 requests at each concurrency 1, 16, 64 per mode. Same payloads, same model. Closed-loop concurrency limiter: latency includes JSON encoding, local transport, queue, compute and decoding, excludes client wait before semaphore; percentiles successful requests only, errors counted separately. Report throughput, p50/p95/p99, status counts, prediction parity and server batch statistics. Fixed order on a single shared CI runner, no confidence intervals or production SLA. Unit tests cover HTTP validation, batching, queue saturation and timeout using controlled fake inference. First real execution pending.
+64 fixed synthetic input arrays (not images for quality assessment), predictions verified against direct ONNX outputs. Actual HTTP via httpx and Uvicorn subprocess, 64 warmup requests then 384 requests at each concurrency 1, 16, 64 per mode. Same payloads, same model. Closed-loop concurrency limiter: latency includes JSON encoding, local transport, queue, compute and decoding, excludes client wait before semaphore; percentiles successful requests only, errors counted separately. Report throughput, p50/p95/p99, status counts, prediction parity and server batch statistics. Fixed order on a single shared CI runner, no confidence intervals or production SLA. Unit tests cover HTTP validation, batching, queue saturation and timeout using controlled fake inference. First real execution completed.
 
 ```bash
-pip install numpy==2.2.6 onnxruntime==1.21.0 fastapi==0.115.12 uvicorn==0.34.2 httpx==0.28.1 requests==2.32.5 pydantic==2.11.4
+pip install -r labs/model-serving/requirements.txt httpx==0.28.1 requests==2.32.5
 python labs/model-serving/test_service.py
 python labs/model-serving/app.py --model /path/to/model.fp32.onnx
 # separately, benchmark launches and stops its own servers
@@ -15,3 +15,13 @@ python labs/model-serving/benchmark.py --model /path/to/model.fp32.onnx --out ar
 ```
 
 [CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/model-serving.yml).
+
+## v1 verified benchmark
+
+[CI 48851908468](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48851908468) · [receipt](reports/serving-20261212.json). All 2,304 measured HTTP requests returned 200 and matched direct model outputs. Single/dynamic throughput at concurrency 1: 376.87/204.85 rps; 16: 324.20/325.83; 64: 308.85/293.62. P95 at 64: 488.69/518.13 ms. Dynamic batching showed no convincing speedup; observed max batch four. These measurements precede observability middleware and are not container measurements.
+
+## v2 container and observability
+
+Use Dockerfile with non-root UID 10001, read-only model mount and healthcheck. Local container acceptance runs read-only root, no capabilities, no-new-privileges, memory/PID bounds and loopback-published port. Default batch 1 based on v1 tradeoff; not a statistically established optimum. Preserve JSON /metrics; add Prometheus text /prometheus with prediction HTTP status counters, duration histograms and process-local queue/batch metrics. No raw inputs or high-cardinality labels. Metrics reset on restart; histogram durations include handler time but exclude network transfer. Unit test injects an inference failure and verifies next request succeeds. Container test checks exact model parity after explicit kill/start, rejects corrupted model, checks metrics and non-root/read-only operation. Container image tag and transitive dependencies are not digest locked; no HA, automated recovery, public hosting, Prometheus server deployment, alert delivery or production security certification. First container execution pending.
+
+[Container CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/serving-container.yml).

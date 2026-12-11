@@ -1,0 +1,29 @@
+name: Containerized ML serving acceptance
+on:
+  push:
+    branches: [main]
+    paths: ['labs/model-serving/app.py', 'labs/model-serving/Dockerfile', 'labs/model-serving/requirements.txt', 'labs/model-serving/test_observability.py', 'labs/model-serving/container_acceptance.py', 'labs/model-serving/retrieve.py', '.github/workflows/serving-container.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r labs/model-serving/requirements.txt httpx==0.28.1 requests==2.32.5
+      - run: python labs/model-serving/test_service.py && python labs/model-serving/test_observability.py
+      - run: python labs/model-serving/retrieve.py /tmp/serving/model.onnx && chmod 755 /tmp/serving && chmod 644 /tmp/serving/model.onnx
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: docker build -t ml-serving-lab:ci labs/model-serving
+      - run: python labs/model-serving/container_acceptance.py --model /tmp/serving/model.onnx --out /tmp/acceptance/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serving-container-evidence
+          path: /tmp/acceptance/report.json

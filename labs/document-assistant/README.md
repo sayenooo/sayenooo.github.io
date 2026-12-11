@@ -48,3 +48,17 @@ node labs/document-assistant/benchmark.mjs .scifact scifact-all.json --dense
 The downloader also accepts `--archive path/to/scifact.zip` for offline preparation. Keep downloaded data outside the public website checkout, or do not commit it. For privacy use a local model only. The optional dense run indexes all abstracts in memory and may be slow. The benchmark ranks whole documents (title + abstract), rather than application chunks; no dense abstention threshold is used. BM25 uses the same tokenizer and scoring as the lab with a precomputed inverted index. Hybrid uses RRF over the top 100 candidates per retriever. Metrics: nDCG@10, Recall@10/100, MRR@10 and Hit@10; per-query metrics and provenance are exported. Compare methods only on the same complete dataset.
 
 The separate GitHub workflow runs the lexical baseline and uploads its JSON report. Dense and hybrid need a local Ollama model; neither score is claimed until execution. Answer faithfulness and citation entailment remain separate evaluation tasks.
+
+### Verified lexical baseline — 11 December 2026
+
+[Aggregate receipt](reports/scifact-bm25-20261211.json) · [Successful CI run](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48807368453) · [Full per-query artifact](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48807368453/artifacts/16532619224).
+
+| Method | nDCG@10 | Recall@10 | MRR@10 | Hit@10 | Recall@100 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BM25 | 0.664132 | 0.785611 | 0.632049 | 0.806667 | 0.885889 |
+| Dense | pending | pending | pending | pending | pending |
+| Hybrid | pending | pending | pending | pending | pending |
+
+All 5,183 documents and 300 official test queries were evaluated after verifying the archive MD5. Ranking took 0.351857 seconds in the hosted run, excluding download, parsing and index construction. This is a single run, not a production latency benchmark. No test tuning or generated-answer assessment is claimed.
+
+A separate [dense/hybrid workflow](../../../.github/workflows/scifact-dense.yml) uses the checksum-verified Ollama v0.40.21 Linux release and checks the model manifest digest prefix against the published [Nomic model tag](https://ollama.com/library/nomic-embed-text/tags). It records the full runtime version and model digest as artifacts. Dense/hybrid use the same corpus and qrels, exact cosine and RRF. Results remain pending until the run finishes.

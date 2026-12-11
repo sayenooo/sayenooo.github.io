@@ -1,0 +1,42 @@
+{
+  "benchmark": "BEIR SciFact test",
+  "scope": "Document-level evidence retrieval; not answer generation",
+  "corpusDocuments": 5183,
+  "testQueries": 300,
+  "settings": {
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75,
+      "tokenizer": "existing lab tokenizer"
+    },
+    "dense": null,
+    "hybrid": null
+  },
+  "provenance": {
+    "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+    "published_md5": "5f7d1de60b170fc8027bb7898e2efca1",
+    "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+    "files": {
+      "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+      "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+      "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+    }
+  },
+  "results": {
+    "bm25": {
+      "ndcgAt10": 0.6641315752344966,
+      "recallAt10": 0.7856111111111095,
+      "mrrAt10": 0.6320489417989417,
+      "hitAt10": 0.8066666666666648,
+      "recallAt100": 0.8858888888888863
+    }
+  },
+  "rankingSeconds": 0.351857168,
+  "receipt": {
+    "runId": 48807368453,
+    "jobId": 150061252319,
+    "commit": "b3a0d55bbafb710e4fd8c5fc5fdc2a76de74d6d8",
+    "artifactId": 16532619224,
+    "scope": "Aggregate JSON transcribed programmatically from successful Actions job log; full per-query results in run artifact."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "approved_revision": "02793587e085e12af83e7677073ea30809471029",
+  "original_style_revision": "f020ade89dd8d2a40bed6d809aa555a97f8dd982",
+  "git_blob_sha1": {
+    "style": "06d7c4caddba6c5d42208c58ae23ec2c094df2b1",
+    "hero": "d96fe5018a30c6a808a862de9792ead8254801d8",
+    "nav": "ce3199bbe3e52e1e62ae17b3796dcdce6ca3dee3"
+  },
+  "sections": [
+    "expertise",
+    "education",
+    "projects",
+    "labs",
+    "experience",
+    "contact"
+  ]
+}

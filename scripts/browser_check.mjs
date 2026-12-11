@@ -95,6 +95,20 @@ try {
   assert.equal(await page.locator('#benchmark-delta').innerText(),'17.2%');
   assert.equal(await page.locator('#toolkit .toolkit-grid article').count(),4);
   if(process.env.CI){await page.locator('#model-comparison').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-benchmark.png'});}
+  const pdf=await page.request.get(base+'resume/Zhansaya_Kenzhalieva_Resume.pdf');
+  assert(pdf.ok(),'PDF resume available');
+  assert((await pdf.body()).subarray(0,8).toString().startsWith('%PDF-1.'),'PDF header');
+  assert.equal(await page.locator('.hero a[download]').getAttribute('href'),'/resume/Zhansaya_Kenzhalieva_Resume.pdf');
+  for(const [kind,count] of [['ev',2],['flight',3],['iot',1],['all',6]]){
+   await page.locator('[data-gallery-filter="'+kind+'"]').click();
+   assert.equal(await page.locator('.gallery-item:visible').count(),count);
+  }
+  await page.locator('[data-gallery-open="0"]').click();
+  assert(await page.locator('#dream-lightbox').isVisible());
+  assert.match(await page.locator('#dream-lightbox-title').innerText(),/NASA/);
+  await page.keyboard.press('Escape');
+  assert(!(await page.locator('#dream-lightbox').isVisible()));
+  if(process.env.CI){await page.locator('#gallery').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-gallery.png'});}
   assert.equal(await page.locator('#research .research-row').count(),3);
   assert.equal(await page.locator('#education .academic-timeline article').count(),2);
   if(process.env.CI){await page.locator('#education').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-education.png'});await page.locator('#healthcar-flow').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-workflow.png'});}

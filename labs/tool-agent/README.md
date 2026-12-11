@@ -15,3 +15,7 @@ Start Ollama locally first. The experiment verifies the previously observed exac
 ## Verified negative result
 
 [CI 48843529053](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48843529053) · [Retained receipt](reports/agent-20261212.json). Five contract tests passed. Direct 5/12; agent 0/12. All 60 agent actions rejected, all 12 agent cases exhausted the five-call budget. Raw invalid responses were not retained, so the exact rejection cause cannot be diagnosed from this run. No agent capability or injection resistance established. Next: explicit JSON schema output and safe diagnostic reason codes, regression on these known cases and new held-out tasks.
+
+## v2 schema-constrained experiment
+
+Preserve v1 code and negative receipt. A new explicit flat JSON schema uses an action enum and sentinel values for unused fields; translate into the same strict dispatcher. Reject type, field and range violations, retain bounded raw responses and reason codes only for fictional cases. Re-evaluate the 12 known v1 tasks and eight new cases on a separate fictional catalog (including embedded untrusted instructions). Known cases are regression, not held-out; new cohort is a small authored test, not general agent quality. No claim of native tool calling or security certification. [Workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/schema-agent.yml). First execution pending.

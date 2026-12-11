@@ -2,7 +2,7 @@
 
 Public site: https://sayenooo.github.io/
 
-Dream Portfolio (approved V4 design). Static HTML, CSS and JavaScript. The main page and `/dream/` preserve the approved visual layout and six original sections. The expanded V10 experience, including research hub, visual gallery and three browser ML demonstrations, is available separately at `/studio/`. The older recruiter edition is preserved at `/legacy/`. All project case studies and downloadable PDF CV remain available.
+AI Studio is the only public portfolio design, served at the canonical address https://sayenooo.github.io/. Historical `/dream/`, `/studio/` and `/legacy/` addresses serve the identical page for compatibility, not separate portfolios. All six project case studies, research hub, visual gallery, interactive ML demonstrations and downloadable PDF CV remain available.
 
 ## AI engineering labs — start here
 
@@ -46,7 +46,7 @@ The static checks cover internal targets and anchors, page metadata, image alt t
 
 ## Design and maintenance
 
-The approved Dream homepage retains its original inline V4 styles and interactions. The separate studio uses `assets/dream.css`, `assets/dream.js`, and local ML modules. The classic homepage uses `assets/home.css` and `assets/home.js`; the remaining pages share the palette and interaction styles in `assets/portfolio.css`. Case studies use shared layout and workflow assets. The site honors reduced-motion preferences. GitHub Actions runs the static and browser checks on the supported Ubuntu runner.
+AI Studio uses `assets/dream.css`, `assets/dream.js`, and local ML modules. The historical portfolio layouts are retained only in Git history. the remaining pages share the palette and interaction styles in `assets/portfolio.css`. Case studies use shared layout and workflow assets. The site honors reduced-motion preferences. GitHub Actions runs the static and browser checks on the supported Ubuntu runner.
 
 ## Evidence and maintenance
 

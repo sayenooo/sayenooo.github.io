@@ -2,7 +2,7 @@ name: Vision Transformer and knowledge distillation
 on:
   push:
     branches: [main]
-    paths: ['labs/vision-distillation/**', '.github/workflows/vision-distillation.yml']
+    paths: ['labs/vision-distillation/model.py', 'labs/vision-distillation/experiment.py', 'labs/vision-distillation/test_models.py', 'labs/computer-vision/experiment.py', '.github/workflows/vision-distillation.yml']
   workflow_dispatch:
 permissions:
   contents: read

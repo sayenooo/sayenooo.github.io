@@ -16,3 +16,11 @@ python labs/vision-distillation/experiment.py --data /tmp/fashion --out /tmp/vis
 ## Verified benchmark
 
 [CI 48845462967](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48845462967) · [Receipt](reports/vision-distillation-20261212.json). CNN / ViT / plain student / distilled student accuracy: 84.23% / 81.58% / 78.96% / 78.17%. Parameters: 105866 / 41770 / 13978 / 13978. Distillation lost 0.79 percentage points with this teacher, temperature, alpha and fixed budget; do not claim an improvement. ViT has fewer parameters but lower accuracy than this CNN. All comparisons are one seed on the specified Fashion-MNIST subset; no general architecture superiority.
+
+## v2 — paired three-seed distillation ablation
+
+Retain the v1 negative finding. Reuse the original 12,000 train / 3,000 validation split; draw a new stratified 3,000-example holdout from the remaining official training images, disjoint from those two sets. This holdout was not used by the v1 architecture/distillation experiment, but other portfolio labs may have used these images. The official test is not scored in v2. This is within-dataset evidence, not external validation.
+
+Seeds 42/43/44 share the fixed split. Train a CNN teacher for six epochs per seed, cache its frozen train-only logits, and train the same student for five epochs with CE alone and a 2×2 grid alpha .25/.5, temperature 2/4. Match student initialization and minibatch order within seed. Choose one KD configuration by average final-epoch validation macro F1, tie average accuracy, before constructing the held-out loader. Score only selected KD, CE and teacher on the held-out set. Report mean and sample standard deviation across three seeds, paired KD-minus-CE differences, per-seed confusion matrices, data/weight hashes. Three seeds measure initialization/order sensitivity on one split, not independent datasets or a significance test. No guarantee of improvement. Three additional tests check split integrity, selection and aggregation. The historical workflow now triggers on its own source dependencies rather than every documentation edit; it remains manually runnable.
+
+[CI](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/distillation-ablation.yml). First execution pending.

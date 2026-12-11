@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {chunkDocuments,retrieve,buildPrompt,evaluate} from './engine.mjs';
+import {sample,cases} from './fixtures.mjs';
+const chunks=chunkDocuments(sample);
+assert.equal(chunks.length,6);
+assert.equal(retrieve(chunks,cases[0].question)[0].source,sample[0].name);
+assert.deepEqual(retrieve(chunks,'xylophone zeppelin'),[]);
+assert.deepEqual(retrieve(chunks,'the and'),[]);
+assert.deepEqual(chunkDocuments([{name:'x',text:'a b c d e f g'}],4,1).map(x=>x.text),['a b c d','d e f g']);
+assert.equal(JSON.parse(buildPrompt('test',retrieve(chunks,'MQTT'))).evidence[0].id,'D4-C1');
+assert.equal(evaluate(chunks,cases).hitRateAtK,1);
+assert.deepEqual(retrieve(chunks,'model'),retrieve(chunks,'model'));
+console.log('8 checks passed',evaluate(chunks,cases));

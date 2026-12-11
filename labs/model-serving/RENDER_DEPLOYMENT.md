@@ -40,4 +40,8 @@ Render metrics at 20:40 and 20:41 UTC reported 68,415,490 and 68,431,870 bytes o
 
 [Offline acceptance client CI 48869371425](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48869371425) passed using mocked HTTP. Public unauthenticated HTTPS smoke, authenticated external inference parity and durable cloud monitoring are separate gates.
 
-Status: actual cloud deployment confirmed; external acceptance and continuous monitoring remain pending.
+## Verified external public HTTPS smoke
+
+**PASS** — [CI run 48871544770](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48871544770), job 150289080963. TLS-verified public health returned 200 with the expected response; unauthenticated readiness, metrics, Prometheus and prediction routes returned 401; documentation returned 404. All six checks passed. [Evidence artifact](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48871544770/artifacts/16567422164), archive SHA-256 `c359777f1b60ac1bbb57884e43acbf946e2cdbcf315e398ff6bdd1f6101e4f04`. No credentials used in this run.
+
+Status: actual cloud deployment and unauthenticated public HTTPS smoke passed; authenticated external prediction parity and continuous cloud monitoring remain pending.

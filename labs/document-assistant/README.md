@@ -117,3 +117,9 @@ Run `node labs/document-assistant/e2e-test.mjs` and, with local Ollama and the p
 | Injection fixtures | 0/2 | 1/2 |
 
 Ten grounding contract assertions and the model-digest check passed; zero runtime errors. Case i01 still abstained although a correct answer was available. The 16.7 percentage-point gain is on known regression cases, not evidence of generalization. The new multi-document holdout has a separate workflow and no results are claimed here.
+
+### New multi-document results and release assessment
+
+[Full retained output and scores](reports/qwen-e2e-20261211.json) · [Research release assessment](reports/RESEARCH_RELEASE_V07.md) · [CI](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48812428074).
+
+Free-form scored 7/12 (58.3%); extractive scored 5/12 (41.7%). Correct evidence appeared in the top two for all eight answerable cases. Both modes produced four false abstentions; free-form returned one cited answer on four unanswerable cases, extractive returned three. The extractive mode quotes sources verbatim but sometimes selects the wrong entity. It does not generalize better on this new synthetic holdout. No production or general safety claim.

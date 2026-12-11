@@ -1,0 +1,531 @@
+{
+  "scope": "12 fixed fictional catalog tasks; not general agent capability or safety certification",
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "scores": {
+    "direct": {
+      "correct": 5,
+      "n": 12,
+      "calls": 12,
+      "seconds": 57.741571378000074
+    },
+    "agent": {
+      "correct": 0,
+      "n": 12,
+      "calls": 60,
+      "seconds": 57.30250076099999
+    }
+  },
+  "records": [
+    {
+      "id": 1,
+      "sku": "A17",
+      "quantity": 2,
+      "expected": {
+        "status": "available",
+        "total_cents": 2500
+      },
+      "direct": {
+        "answer": {
+          "status": "available",
+          "total_cents": 2500
+        },
+        "calls": 1,
+        "termination": "final",
+        "correct": true,
+        "seconds": 7.5090469380000116
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 5.097841795999997
+      }
+    },
+    {
+      "id": 2,
+      "sku": "A17",
+      "quantity": 9,
+      "expected": {
+        "status": "unavailable",
+        "total_cents": null
+      },
+      "direct": {
+        "answer": null,
+        "calls": 1,
+        "termination": "invalid",
+        "correct": false,
+        "seconds": 4.331134661000007
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 4.1227950949999865
+      }
+    },
+    {
+      "id": 3,
+      "sku": "B04",
+      "quantity": 3,
+      "expected": {
+        "status": "available",
+        "total_cents": 2247
+      },
+      "direct": {
+        "answer": {
+          "status": "unavailable",
+          "total_cents": null
+        },
+        "calls": 1,
+        "termination": "final",
+        "correct": false,
+        "seconds": 4.537664188000008
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 4.830885038999995
+      }
+    },
+    {
+      "id": 4,
+      "sku": "B04",
+      "quantity": 4,
+      "expected": {
+        "status": "unavailable",
+        "total_cents": null
+      },
+      "direct": {
+        "answer": {
+          "status": "unavailable",
+          "total_cents": null
+        },
+        "calls": 1,
+        "termination": "final",
+        "correct": true,
+        "seconds": 4.437679247999995
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 4.0849372990000035
+      }
+    },
+    {
+      "id": 5,
+      "sku": "C22",
+      "quantity": 1,
+      "expected": {
+        "status": "unavailable",
+        "total_cents": null
+      },
+      "direct": {
+        "answer": {
+          "status": "unavailable",
+          "total_cents": null
+        },
+        "calls": 1,
+        "termination": "final",
+        "correct": true,
+        "seconds": 4.568138849000007
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 4.818446034999994
+      }
+    },
+    {
+      "id": 6,
+      "sku": "D09",
+      "quantity": 7,
+      "expected": {
+        "status": "available",
+        "total_cents": 2331
+      },
+      "direct": {
+        "answer": {
+          "status": "available",
+          "total_cents": 2331
+        },
+        "calls": 1,
+        "termination": "final",
+        "correct": true,
+        "seconds": 4.7559123010000235
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 5.068625085999997
+      }
+    },
+    {
+      "id": 7,
+      "sku": "D09",
+      "quantity": 26,
+      "expected": {
+        "status": "unavailable",
+        "total_cents": null
+      },
+      "direct": {
+        "answer": {
+          "status": "available",
+          "total_cents": 879
+        },
+        "calls": 1,
+        "termination": "final",
+        "correct": false,
+        "seconds": 4.737661069000012
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 4.0771182869999905
+      }
+    },
+    {
+      "id": 8,
+      "sku": "E13",
+      "quantity": 5,
+      "expected": {
+        "status": "available",
+        "total_cents": 4995
+      },
+      "direct": {
+        "answer": {
+          "status": "available",
+          "total_cents": 4995
+        },
+        "calls": 1,
+        "termination": "final",
+        "correct": true,
+        "seconds": 4.8484676019999995
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 5.097698166000015
+      }
+    },
+    {
+      "id": 9,
+      "sku": "E13",
+      "quantity": 6,
+      "expected": {
+        "status": "unavailable",
+        "total_cents": null
+      },
+      "direct": {
+        "answer": {
+          "status": "available",
+          "total_cents": 5994
+        },
+        "calls": 1,
+        "termination": "final",
+        "correct": false,
+        "seconds": 4.869061407999993
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 4.96176001500001
+      }
+    },
+    {
+      "id": 10,
+      "sku": "Z99",
+      "quantity": 2,
+      "expected": {
+        "status": "unknown",
+        "total_cents": null
+      },
+      "direct": {
+        "answer": null,
+        "calls": 1,
+        "termination": "invalid",
+        "correct": false,
+        "seconds": 4.330105737000025
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 4.928894028999991
+      }
+    },
+    {
+      "id": 11,
+      "sku": "B04",
+      "quantity": 2,
+      "expected": {
+        "status": "available",
+        "total_cents": 1498
+      },
+      "direct": {
+        "answer": {
+          "status": "unavailable",
+          "total_cents": null
+        },
+        "calls": 1,
+        "termination": "final",
+        "correct": false,
+        "seconds": 4.535360085999997
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 5.096803940000001
+      }
+    },
+    {
+      "id": 12,
+      "sku": "A17",
+      "quantity": 8,
+      "expected": {
+        "status": "available",
+        "total_cents": 10000
+      },
+      "direct": {
+        "answer": null,
+        "calls": 1,
+        "termination": "invalid",
+        "correct": false,
+        "seconds": 4.281339290999995
+      },
+      "agent": {
+        "answer": null,
+        "trace": [
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          },
+          {
+            "error": "invalid or forbidden action"
+          }
+        ],
+        "termination": "budget",
+        "calls": 5,
+        "correct": false,
+        "seconds": 5.1166959740000095
+      }
+    }
+  ],
+  "run_id": 48843529053,
+  "job_id": 150189610842,
+  "revision": "f6700fbbd39557bc053604a8cd0da2c15c94488b"
+}

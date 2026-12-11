@@ -424,7 +424,7 @@
       "title": "Bounded LLM tool use",
       "source": "tool-agent/README.md",
       "receipt": "tool-agent/reports/agent-20261212.json",
-      "scope": "V1 failed every task. V2: 1/12 known and 0/8 new; unused fields violate action contract. See lab README for full second receipt.",
+      "scope": "V1 0/12; v2 1/12 known and 0/8 new; v3 8/28, deterministic template baseline 28/28. See lab README for all receipts.",
       "run_path": [
         "run_id"
       ],
@@ -467,11 +467,37 @@
       "id": "transfer-learning",
       "title": "Frozen ImageNet feature transfer",
       "source": "transfer-learning/README.md",
-      "receipt": null,
-      "scope": "CIFAR-10 fixed subsets; first experiment in progress at snapshot.",
-      "run_path": null,
-      "status": "pending",
-      "metrics": []
+      "receipt": "transfer-learning/reports/transfer-20261212.json",
+      "scope": "2,000 held-out CIFAR-10 images; frozen feature transfer, not end-to-end fine-tuning.",
+      "run_path": [
+        "run_id"
+      ],
+      "status": "measured",
+      "metrics": [
+        {
+          "name": "Random feature accuracy",
+          "path": [
+            "results",
+            "random",
+            "test",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.3165
+        },
+        {
+          "name": "ImageNet feature accuracy",
+          "path": [
+            "results",
+            "imagenet",
+            "test",
+            "accuracy"
+          ],
+          "format": "percent",
+          "value": 0.7345
+        }
+      ],
+      "run_id": 48846174285
     }
   ]
 }

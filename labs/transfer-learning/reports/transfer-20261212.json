@@ -1,0 +1,335 @@
+{
+  "scope": "Frozen feature transfer on fixed CIFAR-10 subsets; no full fine-tuning or external validation",
+  "torch": "2.6.0+cpu",
+  "seed": 42,
+  "sizes": [
+    2000,
+    500,
+    2000
+  ],
+  "source_split_sizes": [
+    50000,
+    10000
+  ],
+  "dataset_archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "split_sha256": [
+    "01f384979faa6bf893436ced83840e3f681a15b588433346875a22a1f7e1ad38",
+    "6c118f29c90b0559eccb00b7d92636f60938b60cb017264f3ed82e9635b6240d",
+    "55790b05c5aab2e986385079f4611ed702c465df1c91c8e430a2b566d31a2e19"
+  ],
+  "weights_url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+  "weights_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+  "image_size": 96,
+  "results": {
+    "random": {
+      "backbone_parameters": 927008,
+      "feature_dim": 576,
+      "classifier_parameters": 5770,
+      "frozen_backbone": true,
+      "selected_C": 10,
+      "validation": [
+        {
+          "C": 0.1,
+          "accuracy": 0.332
+        },
+        {
+          "C": 1,
+          "accuracy": 0.332
+        },
+        {
+          "C": 10,
+          "accuracy": 0.344
+        }
+      ],
+      "train_validation_feature_seconds": 1.4362853569999743,
+      "test": {
+        "n": 2000,
+        "accuracy": 0.3165,
+        "macro_f1": 0.31267364625181227,
+        "confusion_matrix": [
+          [
+            65,
+            16,
+            14,
+            4,
+            9,
+            9,
+            3,
+            9,
+            53,
+            18
+          ],
+          [
+            15,
+            73,
+            5,
+            8,
+            3,
+            9,
+            18,
+            16,
+            19,
+            34
+          ],
+          [
+            19,
+            4,
+            31,
+            23,
+            48,
+            11,
+            32,
+            18,
+            11,
+            3
+          ],
+          [
+            18,
+            10,
+            23,
+            39,
+            12,
+            39,
+            26,
+            18,
+            6,
+            9
+          ],
+          [
+            8,
+            5,
+            28,
+            28,
+            52,
+            15,
+            31,
+            22,
+            4,
+            7
+          ],
+          [
+            2,
+            11,
+            24,
+            35,
+            19,
+            52,
+            24,
+            19,
+            10,
+            4
+          ],
+          [
+            2,
+            13,
+            27,
+            17,
+            16,
+            12,
+            89,
+            11,
+            6,
+            7
+          ],
+          [
+            9,
+            8,
+            19,
+            16,
+            24,
+            15,
+            28,
+            53,
+            11,
+            17
+          ],
+          [
+            28,
+            22,
+            9,
+            4,
+            0,
+            7,
+            7,
+            4,
+            103,
+            16
+          ],
+          [
+            17,
+            33,
+            7,
+            10,
+            5,
+            8,
+            7,
+            17,
+            20,
+            76
+          ]
+        ]
+      },
+      "test_feature_and_predict_seconds": 1.1253175759999294
+    },
+    "imagenet": {
+      "backbone_parameters": 927008,
+      "feature_dim": 576,
+      "classifier_parameters": 5770,
+      "frozen_backbone": true,
+      "selected_C": 0.1,
+      "validation": [
+        {
+          "C": 0.1,
+          "accuracy": 0.728
+        },
+        {
+          "C": 1,
+          "accuracy": 0.712
+        },
+        {
+          "C": 10,
+          "accuracy": 0.722
+        }
+      ],
+      "train_validation_feature_seconds": 1.4164267079999036,
+      "test": {
+        "n": 2000,
+        "accuracy": 0.7345,
+        "macro_f1": 0.7337368430027185,
+        "confusion_matrix": [
+          [
+            158,
+            5,
+            6,
+            2,
+            4,
+            1,
+            1,
+            4,
+            14,
+            5
+          ],
+          [
+            6,
+            167,
+            1,
+            1,
+            0,
+            2,
+            2,
+            1,
+            7,
+            13
+          ],
+          [
+            15,
+            2,
+            140,
+            8,
+            16,
+            8,
+            8,
+            3,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            12,
+            115,
+            13,
+            28,
+            16,
+            8,
+            0,
+            4
+          ],
+          [
+            6,
+            0,
+            19,
+            12,
+            123,
+            6,
+            10,
+            20,
+            4,
+            0
+          ],
+          [
+            1,
+            1,
+            9,
+            43,
+            7,
+            121,
+            9,
+            8,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            12,
+            10,
+            3,
+            2,
+            169,
+            0,
+            2,
+            1
+          ],
+          [
+            4,
+            0,
+            3,
+            14,
+            10,
+            10,
+            4,
+            150,
+            3,
+            2
+          ],
+          [
+            10,
+            6,
+            5,
+            2,
+            0,
+            1,
+            4,
+            0,
+            170,
+            2
+          ],
+          [
+            4,
+            22,
+            2,
+            1,
+            1,
+            4,
+            4,
+            2,
+            4,
+            156
+          ]
+        ]
+      },
+      "test_feature_and_predict_seconds": 1.1253737160000128
+    }
+  },
+  "paired_accuracy_delta": {
+    "mean": 0.418,
+    "bootstrap95": [
+      0.3915,
+      0.4440124999999999
+    ]
+  },
+  "run_id": 48846174285,
+  "job_id": 150199055648,
+  "revision": "56ac5a493bb56bd18b1dc2af7d2e3fd85c7fed7d"
+}

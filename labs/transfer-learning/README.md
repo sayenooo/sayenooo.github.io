@@ -11,4 +11,8 @@ python labs/transfer-learning/test_transfer.py
 python labs/transfer-learning/experiment.py --data /tmp/cifar10 --out /tmp/transfer
 ```
 
-[CI workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/transfer-learning.yml). Initial execution pending.
+[CI workflow](https://github.com/sayenooo/sayenooo.github.io/actions/workflows/transfer-learning.yml). Initial execution completed.
+
+## Verified benchmark
+
+[CI 48846174285](https://github.com/sayenooo/sayenooo.github.io/actions/runs/48846174285) · [receipt](reports/transfer-20261212.json). Random / ImageNet feature accuracy 31.65% / 73.45%; macro F1 .312674 / .733737. Paired accuracy difference +41.8 pp, descriptive bootstrap interval [+39.15,+44.40125] pp. Both use 927,008 frozen feature parameters and 5,770 classifier coefficients/intercepts; C selected separately on development set. One fixed stratified 2,000-example CIFAR-10 test subset, not full-test or external generalization. No end-to-end fine-tuning.

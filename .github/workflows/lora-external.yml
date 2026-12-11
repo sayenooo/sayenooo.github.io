@@ -1,0 +1,38 @@
+name: Frozen LoRA external IMDb evaluation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/lora-sentiment/external_eval.py'
+      - 'labs/lora-sentiment/test_external.py'
+      - '.github/workflows/lora-external.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+    defaults:
+      run:
+        working-directory: labs/lora-sentiment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.1 peft==0.17.1 pyarrow==20.0.0 scikit-learn==1.6.1 requests==2.32.5
+      - run: python test_external.py
+      - run: python external_eval.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lora-external-evidence
+          path: labs/lora-sentiment/external-results/report.json

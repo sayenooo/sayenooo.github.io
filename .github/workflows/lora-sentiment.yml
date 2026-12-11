@@ -3,7 +3,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'labs/lora-sentiment/**'
+      - 'labs/lora-sentiment/experiment.py'
+      - 'labs/lora-sentiment/test_split.py'
       - '.github/workflows/lora-sentiment.yml'
   workflow_dispatch:
 permissions:

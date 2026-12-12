@@ -368,6 +368,18 @@ try {
   await page.locator('#studio-home').waitFor({state:'visible'});
   assert(await page.locator('#studio-home').isVisible());
   assert.equal(await page.locator('.studio-destinations a').count(),3);
+  assert.equal(await page.locator('#feature-title').innerText(),'HealthCar');
+  await page.locator('#feature-next').click();
+  assert.equal(await page.locator('#feature-index').innerText(),'02 / 04');
+  await page.locator('#feature-open').click();
+  assert(await page.locator('#studio-case-dialog').isVisible());
+  assert.match(await page.locator('#studio-case-title').innerText(),/ML Systems/);
+  await page.keyboard.press('Escape');
+  assert(!(await page.locator('#studio-case-dialog').isVisible()));
+  await page.locator('[data-feature="3"]').click();
+  assert.equal(await page.locator('#feature-title').innerText(),'Advanced RAG');
+  await page.locator('#feature-next').click();
+  assert.equal(await page.locator('#feature-title').innerText(),'HealthCar');
   assert(await page.evaluate(()=>getComputedStyle(document.querySelector('#portfolio')).backgroundColor==='rgb(13, 22, 40)'));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'midnight portfolio horizontal overflow');
   assert.deepEqual(errors,[],'Uncaught JavaScript exceptions');

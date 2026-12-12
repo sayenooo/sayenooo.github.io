@@ -83,7 +83,7 @@ try {
   assert.match(await page.locator('#flagship-ml').innerText(),/309 req\/s/);
   assert.match(await page.locator('#flagship-ml').innerText(),/86\.72% accuracy/);
   assert.match(await page.locator('#flagship-ml').innerText(),/0\.6837 nDCG@10/);
-  assert.match(await page.locator('#experience').innerText(),/Asakabank/);
+  assert.doesNotMatch(await page.locator('body').textContent(),/asaka\s*bank/i,'bank experience excluded from public portfolio');
   assert.match(await page.locator('#toolkit').innerText(),/LightGBM/);
   assert.equal(await page.locator('a[href*="/resume/"]').count(),0,'CV remains withdrawn');
   for(const [id,count] of [['healthcar-flow',5],['activity-flow',4]]){
@@ -340,6 +340,7 @@ try {
   assert.equal(await page.locator('.studio-nav a').count(),5);
   await page.locator('.studio-nav [data-nav="about"]').click();
   assert(await page.locator('#about').isVisible());
+  assert.doesNotMatch(await page.locator('#portfolio').textContent(),/asaka\s*bank/i,'bank experience excluded from digital studio');
   await page.locator('#experience summary').click();
   assert.equal(await page.locator('#experience').getAttribute('open'),'');
   await page.locator('.studio-nav [data-nav="portfolio"]').click();

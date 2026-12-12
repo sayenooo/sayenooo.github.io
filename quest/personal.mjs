@@ -1,4 +1,4 @@
-import {answerGuide} from './guide-core.mjs?v=17';
+import {answerGuide} from './guide-core.mjs?v=18';
 import {dataset,initialize,iterate} from '../assets/playground-core.mjs';
 const root=document.querySelector('#portfolio.personal');const $=s=>root.querySelector(s);const $$=s=>[...root.querySelectorAll(s)];
 let category='all';
@@ -7,7 +7,7 @@ function filterProjects(){const terms=search.value.trim().toLowerCase().split(/\
 $$('[data-project-filter]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.projectFilter;$$('[data-project-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filterProjects();}));
 search.addEventListener('input',filterProjects);$('#clear-project-search').addEventListener('click',()=>{search.value='';filterProjects();search.focus();});
 const nav=$$('[data-nav]'),panels=$$('[data-panel]'),caseIds=["case-healthcar","case-ml-systems","case-lora","case-rag"];
-function route(){if(root.hidden)return;const hash=location.hash.slice(1)||'portfolio';const alias=['experience','stack'].includes(hash)?'about':hash;const id=panels.some(p=>p.dataset.panel===alias)?alias:'portfolio';panels.forEach(p=>p.hidden=p.dataset.panel!==id);const navId=caseIds.includes(id)?'work':id;nav.forEach(n=>{const active=n.dataset.nav===navId;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});if(['experience','stack'].includes(hash))document.getElementById(hash).open=true;window.scrollTo({top:0,behavior:'instant'});}
+function route(){if(root.hidden)return;const hash=location.hash.slice(1)||'portfolio';const alias=['experience','stack'].includes(hash)?'about':hash;const id=panels.some(p=>p.dataset.panel===alias)?alias:'portfolio';panels.forEach(p=>p.hidden=p.dataset.panel!==id);const navId=caseIds.includes(id)?'work':id;const label=panels.find(p=>p.dataset.panel===id)?.querySelector('h2')?.textContent?.trim();document.title=id==='portfolio'?'Zhansaya Kenzhalieva — Digital Studio':(label||'Digital Studio')+' | Zhansaya Kenzhalieva';nav.forEach(n=>{const active=n.dataset.nav===navId;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});if(['experience','stack'].includes(hash))document.getElementById(hash).open=true;window.scrollTo({top:0,behavior:'instant'});}
 function navigate(target){if(location.hash!==target)history.pushState(null,'',target);route();}
 root.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const target=a.getAttribute('href');if(!target||target==='#')return;e.preventDefault();navigate(target);});
 window.addEventListener('popstate',route);window.addEventListener('hashchange',route);new MutationObserver(route).observe(root,{attributes:true,attributeFilter:['hidden']});route();
@@ -40,6 +40,7 @@ const quickItems=[
  {name:'Project collection',kind:'PAGE',id:'work',terms:'gallery projects research'},
  {name:'AI Lab',kind:'PLAYGROUND',id:'playground',terms:'knn k nearest neighbors kmeans k-means clustering classification algorithm'},
  {name:'My story',kind:'PAGE',id:'about',terms:'about education interests journey skills'},
+ {name:'Research notes',kind:'PAGE',id:'notes',terms:'notes lessons research results limitations experiments baseline'},
  {name:'Contact',kind:'PAGE',id:'contact',terms:'email github linkedin'},
  ...caseIds.map((id,i)=>({name:featured[i].querySelector('.case-source h3').textContent,kind:'PROJECT',id,terms:featured[i].textContent.toLowerCase()}))
 ];let quickMatches=[],quickIndex=0;
@@ -56,6 +57,6 @@ const originalGuide=guideLog.firstElementChild.cloneNode(true);
 function showGuide(){if(root.hidden||guideDialog.open)return;guideDialog.showModal();guideInput.focus();}
 function appendGuide(kind,message,links=[]){const wrap=document.createElement('div');wrap.className=kind==='user'?'guide-user':'guide-answer';const title=document.createElement('b');title.textContent=kind==='user'?'You':'Studio Guide';const p=document.createElement('p');p.textContent=message;wrap.append(title,p);if(links.length){const row=document.createElement('div');row.className='guide-links';for(const item of links){const a=document.createElement('a');a.href='#'+item.id;a.textContent=item.title+' ↗';a.addEventListener('click',()=>guideDialog.close());row.append(a);}wrap.append(row);}guideLog.append(wrap);while(guideLog.children.length>41)guideLog.firstElementChild.remove();guideLog.scrollTop=guideLog.scrollHeight;}
 function askGuide(q){q=String(q).trim().slice(0,220);if(!q)return;appendGuide('user',q);const answer=answerGuide(q);appendGuide('answer',answer.text,answer.links);guideInput.value='';guideInput.focus();}
-$('#guide-open').addEventListener('click',showGuide);$('#guide-close').addEventListener('click',()=>guideDialog.close());guideDialog.addEventListener('click',e=>{if(e.target===guideDialog)guideDialog.close();});$('#guide-form').addEventListener('submit',e=>{e.preventDefault();askGuide(guideInput.value);});$$('[data-guide-prompt]').forEach(b=>b.addEventListener('click',()=>askGuide(b.dataset.guidePrompt)));$('#guide-reset').addEventListener('click',()=>{guideLog.replaceChildren(originalGuide.cloneNode(true));guideInput.value='';guideInput.focus();});
+$('#guide-open').addEventListener('click',showGuide);$('#guide-header-open').addEventListener('click',showGuide);$('#guide-close').addEventListener('click',()=>guideDialog.close());guideDialog.addEventListener('click',e=>{if(e.target===guideDialog)guideDialog.close();});$('#guide-form').addEventListener('submit',e=>{e.preventDefault();askGuide(guideInput.value);});$$('[data-guide-prompt]').forEach(b=>b.addEventListener('click',()=>askGuide(b.dataset.guidePrompt)));$('#guide-reset').addEventListener('click',()=>{guideLog.replaceChildren(originalGuide.cloneNode(true));guideInput.value='';guideInput.focus();});
 
 guideDialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();guideDialog.close();}});

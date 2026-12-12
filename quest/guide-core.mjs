@@ -14,6 +14,7 @@ export function answerGuide(question){
  if(/\b(llm|language model\w*|large language model\w*)\b/i.test(q)&&!topics[2].keys.test(q)&&!topics[3].keys.test(q))return {text:'Explore two language-model-related projects: SmolLM2 / LoRA for parameter-efficient adaptation, and Advanced RAG for retrieval evaluation.',links:topics.slice(2,4).map(({id,title})=>({id,title}))};
  const matches=topics.filter(t=>t.keys.test(q));
  if(matches.length){const specific=matches.filter(t=>t.id.startsWith('case-'));const selected=(specific.length?specific:matches).slice(0,2);return {text:selected.map(t=>t.text).join('\n\n'),links:selected.map(({id,title})=>({id,title}))};}
+ if(/\b(notes|notebook|takeaways|lessons)\b/i.test(q))return {text:'The Research Notes page explains what the experiments measured, what they did not establish, and the lessons from baseline comparisons, quantization, external evaluation and retrieval.',links:[{id:'notes',title:'Read research notes'}]};
  if(/\b(project\w*|work|portfolio|build\w*|research|results|metrics)\b/i.test(q))return {text:'The collection contains four flagship projects: HealthCar, ML Systems, SmolLM2 / LoRA and Advanced RAG. Open a project for its experiment details, comparison and limitations.',links:[{id:'work',title:'Browse the collection'}]};
  return {text:'I do not have a supported answer to that question. I only cover the published portfolio. Try asking about HealthCar, LLMs, ML systems, the lab, or Zhansaya’s academic journey.',links:[{id:'work',title:'Explore projects'},{id:'contact',title:'Contact Zhansaya'}]};
 }

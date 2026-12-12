@@ -9,6 +9,8 @@ Direct portfolio: https://sayenooo.github.io/quest/#portfolio
 - `style.css`, `game.mjs`, `core.mjs`, `arcade.mjs`, `arcade-core.mjs`, `sound.mjs`: game presentation, mechanics and original synthesized sounds.
 - `personal.css`, `personal.mjs`: studio presentation, hash navigation, project filtering, search and interactive lab.
 - `guide-core.mjs`: local rule-based portfolio guide; no LLM or external API.
+- `healthcar-evidence.mjs`, `ml-systems-evidence.mjs`, `language-evidence.mjs`: retained aggregate research data; the explorers are not live inference.
+- `test-evidence.mjs`: numerical regression tests against local source receipts, plus retained HealthCar report values. Imported by browser QA. Run `node quest/test-evidence.mjs` independently.
 - `portrait.jpg`: shared public portrait asset. Replace this single file to update both portrait placements.
 
 ## Routes

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {levels as questLevels} from '../quest/core.mjs';
 import {mazeStart,mazeMove,circuitSolution} from '../quest/arcade-core.mjs';
 import '../labs/document-assistant/test.mjs';
+import '../quest/test-evidence.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
 const routes=['','dream/','studio/','quest/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','showcase/','labs/document-assistant/'];
 const browser=await chromium.launch({headless:true});
@@ -475,9 +476,12 @@ try {
   await page.goto(base+'quest/#case-rag');
   await page.locator('#case-rag').waitFor({state:'visible'});
   assert.equal(await page.locator('#rag-best').innerText(),'0.6837');
+  assert.equal(await page.locator('#rag-bars .chart-row:has(.measured)').count(),1);
+  assert.match(await page.locator('#rag-bars .chart-row:has(.measured)').innerText(),/Hybrid RRF/);
   await page.locator('#rag-metric').selectOption('recallAt100');
   assert.match(await page.locator('#rag-delta').innerText(),/Hybrid RRF \/ Cross-encoder reranked/);
   assert.equal(await page.locator('#rag-bars .chart-row').count(),4);
+  assert.equal(await page.locator('#rag-bars .chart-row:has(.measured)').count(),2);
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

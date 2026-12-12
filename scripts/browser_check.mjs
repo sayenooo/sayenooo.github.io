@@ -464,6 +464,20 @@ try {
   assert.equal(await page.locator('.ms-pod.ready').count(),3);
   await page.locator('#ms-phase').selectOption('final');
   assert.equal(await page.locator('.ms-pod.ready').count(),1);
+  await page.goto(base+'quest/#case-lora');
+  await page.locator('#case-lora').waitFor({state:'visible'});
+  assert.equal(await page.locator('#lora-c11').innerText(),'122');
+  await page.locator('#lora-dataset').selectOption('imdb');
+  assert.equal(await page.locator('#lora-c11').innerText(),'108');
+  assert.match(await page.locator('#lora-gain').innerText(),/28.91/);
+  await page.locator('#lora-model').selectOption('base');
+  assert.equal(await page.locator('#lora-c11').innerText(),'1');
+  await page.goto(base+'quest/#case-rag');
+  await page.locator('#case-rag').waitFor({state:'visible'});
+  assert.equal(await page.locator('#rag-best').innerText(),'0.6837');
+  await page.locator('#rag-metric').selectOption('recallAt100');
+  assert.match(await page.locator('#rag-delta').innerText(),/Hybrid RRF \/ Cross-encoder reranked/);
+  assert.equal(await page.locator('#rag-bars .chart-row').count(),4);
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

@@ -254,6 +254,14 @@ try {
   assert.match(await page.locator('#results').innerText(),/Abstaining/);
   await page.goto(base+'quest/');
   assert(await page.locator('#quest').isVisible());
+  assert.match(await page.locator('#quest-title').innerText(),/Unlock my portfolio/);
+  assert.equal(await page.locator('#quest .chips').count(),0);
+  assert.equal(await page.locator('#quest .intro-footer #skip-game').count(),1);
+  assert(await page.evaluate(()=>getComputedStyle(document.body).colorScheme==='dark'));
+  const scene=await page.locator('#world').boundingBox(),skipBox=await page.locator('#skip-game').boundingBox();
+  assert(scene&&skipBox&&skipBox.y>scene.y+scene.height,'skip beneath game');
+  assert(scene.width>=Math.min(viewport.width*.65,550),'large game area');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'quest horizontal overflow');
   assert(!(await page.locator('#portfolio').isVisible()));
   await page.locator('#world').focus();
   const go=async x=>{if(Number(await page.locator('#world').getAttribute('data-x'))>=x)return;await page.keyboard.down('ArrowRight');try{await page.waitForFunction(t=>Number(document.querySelector('#world').dataset.x)>=t,x,{timeout:5000});}finally{await page.keyboard.up('ArrowRight');}};

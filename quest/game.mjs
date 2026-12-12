@@ -1,0 +1,16 @@
+import {MAP, MODULES, initial, move} from './core.mjs';
+const canvas=document.querySelector('#world'),ctx=canvas.getContext('2d'),quest=document.querySelector('#quest'),portfolio=document.querySelector('#portfolio'),status=document.querySelector('#game-status'),score=document.querySelector('#score'),skip=document.querySelector('#skip-game'),entry=document.querySelector('#entry-label');
+let state=initial();const size=50;
+function box(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+function label(t,x,y,color,size=12){ctx.fillStyle=color;ctx.font="bold "+size+"px monospace";ctx.textAlign="center";ctx.fillText(t,x,y);}
+function draw(){box(0,0,800,450,'#101f1b');for(let y=0;y<MAP.length;y++)for(let x=0;x<MAP[y].length;x++){const tile=MAP[y][x],a=x*size,b=y*size;box(a+1,b+1,48,48,(x+y)%2?'#172a24':'#1b3029');if(tile==='#'){box(a+2,b+2,46,46,'#28443a');box(a+5,b+5,40,5,'#486b54');box(a+5,b+42,40,3,'#14241e');}else if(Object.hasOwn(MODULES,tile)&&!state.modules.includes(tile)){const c={D:'#7fdbb7',M:'#bcb4ff',I:'#ffc77e'}[tile];box(a+12,b+7,26,26,c);box(a+17,b+12,16,16,'#20382e');label(tile,a+25,b+24,c,14);label(MODULES[tile],a+25,b+44,c,9);}else if(tile==='E'){const c=state.modules.length===3?'#b9f25d':'#617568';box(a+6,b+4,38,42,c);box(a+11,b+9,28,32,'#0d1917');label('EXIT',a+25,b+29,c,11);}}const a=state.x*size,b=state.y*size;box(a+12,b+8,26,30,'#eaf4e5');box(a+16,b+3,18,9,'#b9f25d');box(a+17,b+15,5,5,'#14231f');box(a+28,b+15,5,5,'#14231f');box(a+11,b+39,11,5,'#b9f25d');box(a+28,b+39,11,5,'#b9f25d');score.textContent=state.modules.length+' / 3 MODULES';status.textContent=state.message;}
+function openPortfolio(won=false){quest.hidden=true;portfolio.hidden=false;skip.hidden=true;entry.textContent=won?'PIPELINE COMPLETE / PORTFOLIO UNLOCKED':'THE PORTFOLIO / 02';history.replaceState(null,'','#portfolio');portfolio.setAttribute('tabindex','-1');portfolio.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+function act(dir){if(quest.hidden)return;state=move(state,dir);draw();if(state.won)openPortfolio(true);}
+const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',a:'left',s:'down',d:'right'};
+document.addEventListener('keydown',e=>{if(quest.hidden||e.ctrlKey||e.metaKey||e.altKey||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;const dir=keys[e.key]||keys[e.key.toLowerCase()];if(dir){e.preventDefault();act(dir);}});
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.dir)));
+document.querySelector('#reset-game').addEventListener('click',()=>{state=initial();draw();canvas.focus();});
+skip.addEventListener('click',e=>{e.preventDefault();openPortfolio();});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();openPortfolio();});
+document.querySelector('#replay').addEventListener('click',()=>{state=initial();portfolio.hidden=true;quest.hidden=false;skip.hidden=false;history.replaceState(null,'',location.pathname);draw();canvas.focus();window.scrollTo({top:0,behavior:'instant'});});
+if(location.hash&&document.querySelector('#portfolio')?.contains(document.getElementById(location.hash.slice(1)))){quest.hidden=true;skip.hidden=true;}else if(location.hash==='#portfolio'){quest.hidden=true;skip.hidden=true;}else{portfolio.hidden=true;draw();}

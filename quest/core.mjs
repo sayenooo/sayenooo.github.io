@@ -1,0 +1,5 @@
+export const MAP=["################","#.....#........#","#..D..#...M....#","#.....#........#","#S.............#","#........#.....#","#....I...#...E.#","#..............#","################"];
+export const DIRECTIONS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+export const MODULES={D:"DATA",M:"MODEL",I:"DEPLOY"};
+export function initial(){return {x:1,y:4,modules:[],won:false,message:"Collect all three modules to unlock the portal."};}
+export function move(state,dir){if(state.won||!Object.hasOwn(DIRECTIONS,dir))return state;const [dx,dy]=DIRECTIONS[dir],x=state.x+dx,y=state.y+dy,cell=MAP[y]?.[x];if(!cell||cell==="#")return state;const modules=[...state.modules];let message=state.message;if(Object.hasOwn(MODULES,cell)&&!modules.includes(cell)){modules.push(cell);message=MODULES[cell]+" collected. "+(modules.length===3?"Portal unlocked! Reach EXIT.":modules.length+" / 3 modules.");}const won=cell==="E"&&modules.length===3;if(cell==="E"&&!won)message="Portal locked. Collect all three modules first.";if(won)message="Pipeline complete. Welcome to the portfolio.";return {x,y,modules,won,message};}

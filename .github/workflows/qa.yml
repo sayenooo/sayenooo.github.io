@@ -29,6 +29,7 @@ jobs:
         run: |
           node scripts/test_playground.mjs
           node scripts/test_neural.mjs
+          node quest/test.mjs
       - name: Install browser
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1

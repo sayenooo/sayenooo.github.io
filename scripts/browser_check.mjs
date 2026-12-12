@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import '../labs/document-assistant/test.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
-const routes=['','dream/','studio/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','showcase/','labs/document-assistant/'];
+const routes=['','dream/','studio/','quest/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','showcase/','labs/document-assistant/'];
 const browser=await chromium.launch({headless:true});
 try {
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
@@ -250,6 +250,21 @@ try {
   assert.match(await page.locator('#results article').first().innerText(),/local-test.txt/);
   await page.locator('#reset').click();
   assert.match(await page.locator('#results').innerText(),/Abstaining/);
+  await page.goto(base+'quest/');
+  assert(await page.locator('#quest').isVisible());
+  assert(!(await page.locator('#portfolio').isVisible()));
+  await page.locator('#world').focus();
+  for(const [key,n] of [['ArrowUp',2],['ArrowRight',2],['ArrowDown',2],['ArrowRight',7],['ArrowUp',2],['ArrowDown',2],['ArrowLeft',5],['ArrowDown',3],['ArrowRight',8],['ArrowUp',1]])for(let i=0;i<n;i++)await page.keyboard.press(key);
+  assert(await page.locator('#portfolio').isVisible(),'quest completion unlocks portfolio');
+  assert.match(await page.locator('#entry-label').innerText(),/PIPELINE COMPLETE/);
+  await page.locator('#replay').click();
+  assert(await page.locator('#quest').isVisible());
+  await page.locator('[data-dir="up"]').click();
+  await page.locator('#skip-game').click();
+  assert(await page.locator('#portfolio').isVisible(),'direct recruiter access');
+  assert.equal(await page.locator('.project').count(),4);
+  await page.goto(base+'quest/#work');
+  assert(await page.locator('#portfolio').isVisible(),'direct project anchor');
   assert.deepEqual(errors,[],'Uncaught JavaScript exceptions');
   await context.close();
   console.log('PASS',viewport.width+'px',routes.length+' pages + interaction smoke checks');

@@ -258,9 +258,22 @@ try {
   const ground=async()=>{await page.waitForFunction(()=>document.querySelector('#world').dataset.grounded==='true',null,{timeout:5000});};
   const jump=async()=>{await page.keyboard.press('Space');await page.waitForFunction(()=>document.querySelector('#world').dataset.grounded==='false',null,{timeout:3000});};
   const collect=async n=>{if(Number(await page.locator('#world').getAttribute('data-relics'))<n){await jump();await ground();}assert.equal(Number(await page.locator('#world').getAttribute('data-relics')),n);};
+  await page.locator('#world').focus();
+  await page.keyboard.down('ArrowRight');
+  try{await page.locator('#respawn').waitFor({state:'visible',timeout:5000});}finally{await page.keyboard.up('ArrowRight');}
+  assert.equal(await page.locator('#death-count').innerText(),'1');
+  assert.equal(await page.locator('#world').getAttribute('data-last-cue'),'fall');
+  await page.waitForFunction(()=>document.querySelector('#world').dataset.lastPlayedCue==='fall',null,{timeout:3000});
+  await page.locator('#respawn').waitFor({state:'hidden'});
+  await page.locator('#sound').click();
+  assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false');
+  await page.locator('#sound').click();
+  await page.locator('#reset-game').click();
+  assert.equal(await page.locator('#death-count').innerText(),'0');
   await go(135);await collect(1);await go(220);await ground();await jump();await go(355);await ground();await collect(2);await go(490);await ground();await jump();await go(635);await ground();await collect(3);await go(745);
   await page.locator('#win').waitFor({state:'visible'});
   assert.equal(await page.locator('.confetti-piece').count(),46);
+  await page.waitForFunction(()=>document.querySelector('#world').dataset.lastPlayedCue==='victory',null,{timeout:1500});
   await page.locator('#portfolio').waitFor({state:'visible',timeout:6000});
   assert.match(await page.locator('#entry-label').innerText(),/QUEST COMPLETE \/ PORTFOLIO UNLOCKED/);
   await page.locator('#replay').click();

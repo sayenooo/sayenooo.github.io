@@ -262,7 +262,7 @@ try {
   await page.locator('#win').waitFor({state:'visible'});
   assert.equal(await page.locator('.confetti-piece').count(),46);
   await page.locator('#portfolio').waitFor({state:'visible',timeout:6000});
-  assert.match(await page.locator('#entry-label').innerText(),/PIPELINE COMPLETE/);
+  assert.match(await page.locator('#entry-label').innerText(),/QUEST COMPLETE \/ PORTFOLIO UNLOCKED/);
   await page.locator('#replay').click();
   assert(await page.locator('#quest').isVisible());
   await page.locator('[data-dir="jump"]').click();

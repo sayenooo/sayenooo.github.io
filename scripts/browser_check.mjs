@@ -510,6 +510,17 @@ try {
   await page.locator('#work').waitFor({state:'visible'});
   await page.goForward();
   await page.locator('#case-healthcar').waitFor({state:'visible'});
+  await page.goto(base+'quest/#portfolio');
+  await page.locator('#studio-home').waitFor({state:'visible'});
+  assert.equal(await page.locator('.studio-profile-links a').count(),2);
+  assert.equal(await page.locator('.studio-project-index a').count(),4);
+  for(const id of ['case-healthcar','case-ml-systems','case-lora','case-rag']){
+    await page.locator('.studio-project-index a[href="#'+id+'"]').click();
+    await page.locator('#'+id).waitFor({state:'visible'});
+    assert(await page.locator('#'+id+' .case-scope-line').isVisible());
+    await page.locator('.studio-nav [data-nav="portfolio"]').click();
+    await page.locator('#studio-home').waitFor({state:'visible'});
+  }
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

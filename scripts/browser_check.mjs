@@ -521,6 +521,18 @@ try {
     await page.locator('.studio-nav [data-nav="portfolio"]').click();
     await page.locator('#studio-home').waitFor({state:'visible'});
   }
+  await page.goto(base+'quest/#work');
+  await page.locator('.studio-atlas').waitFor({state:'visible'});
+  assert.equal(await page.locator('[data-atlas-project].atlas-related').count(),4);
+  await page.locator('[data-atlas="language"]').click();
+  assert.equal(await page.locator('[data-atlas="language"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('[data-atlas-project].atlas-related').count(),1);
+  assert.match(await page.locator('#atlas-description').innerText(),/frozen-adapter/);
+  await page.locator('[data-atlas-project="2"]').click();
+  await page.locator('#case-lora').waitFor({state:'visible'});
+  await page.locator('.studio-nav [data-nav="work"]').click();
+  await page.locator('[data-atlas="evaluation"]').click();
+  assert.equal(await page.locator('[data-atlas-project].atlas-related').count(),4);
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

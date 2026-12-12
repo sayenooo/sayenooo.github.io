@@ -302,6 +302,12 @@ try {
   assert.equal(await page.locator('.project').count(),4);
   await page.goto(base+'quest/#work');
   assert(await page.locator('#portfolio').isVisible(),'direct project anchor');
+  assert.equal(await page.locator('.ed-project').count(),4);
+  assert.equal(await page.locator('.ed-art svg').count(),4);
+  assert.match(await page.locator('.ed-hero h2').innerText(),/Zhansaya/);
+  assert.equal(await page.locator('.ed-portrait img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
+  assert.equal(await page.locator('.editorial a[href*="/resume/"]').count(),0);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'editorial portfolio horizontal overflow');
   assert.deepEqual(errors,[],'Uncaught JavaScript exceptions');
   await context.close();
   console.log('PASS',viewport.width+'px',routes.length+' pages + interaction smoke checks');

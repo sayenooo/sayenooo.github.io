@@ -427,6 +427,21 @@ try {
   await page.locator('#guide-form button[type=submit]').click();
   await page.locator('#guide-messages a[href="#notes"]').click();
   await page.locator('#notes').waitFor({state:'visible'});
+  // Every chapter and the mobile header must fit the viewport.
+  for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
+    await page.goto(base+'quest/#'+hash);
+    await page.locator('#portfolio').waitFor({state:'visible'});
+    await page.locator('[data-panel="'+hash+'"]').waitFor({state:'visible'});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'studio overflow: '+hash+' at '+viewport.width);
+  }
+  assert.equal(await page.locator('.studio-hero-photo img').getAttribute('src'),'/quest/portrait.jpg');
+  assert.equal(await page.locator('.story-portrait img').getAttribute('src'),'/quest/portrait.jpg');
+  await page.locator('.studio-nav [data-nav="portfolio"]').click();
+  await page.locator('#studio-home').waitFor({state:'visible'});
+  await page.waitForFunction(()=>document.querySelector('.studio-hero-photo img').naturalWidth>0);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await page.locator('#studio-home').evaluate(el=>getComputedStyle(el).animationName),'none');
+  await page.emulateMedia({reducedMotion:'no-preference'});
   assert.deepEqual(errors,[],'Uncaught JavaScript exceptions');
   await context.close();
   console.log('PASS',viewport.width+'px',routes.length+' pages + interaction smoke checks');

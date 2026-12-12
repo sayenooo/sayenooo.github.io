@@ -513,6 +513,8 @@ try {
   await page.goto(base+'quest/#portfolio');
   await page.locator('#studio-home').waitFor({state:'visible'});
   assert.equal(await page.locator('.studio-profile-links a').count(),2);
+  assert.equal(await page.locator('.studio-portrait-stage .studio-hero-photo img').count(),1);
+  assert.equal(await page.locator('.portrait-field').getAttribute('aria-hidden'),'true');
   assert.equal(await page.locator('.studio-project-index a').count(),4);
   for(const id of ['case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.locator('.studio-project-index a[href="#'+id+'"]').click();

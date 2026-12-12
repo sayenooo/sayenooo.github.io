@@ -374,8 +374,12 @@ try {
   assert.equal(await page.locator('.studio-destinations a').count(),3);
   assert(await page.evaluate(()=>Boolean(document.querySelector('.featured-work').compareDocumentPosition(document.querySelector('.studio-destinations')) & Node.DOCUMENT_POSITION_FOLLOWING)));
   assert.equal(await page.locator('#feature-title').innerText(),'HealthCar');
+  assert.equal(await page.locator('#feature-art').getAttribute('data-project'),'hc');
+  assert.equal(await page.locator('.case-cover .project-illustration').count(),4);
+  assert(await page.evaluate(()=>{const ids=[...document.querySelectorAll('#portfolio svg [id]')].map(e=>e.id);return ids.length===new Set(ids).size;}));
   await page.locator('#feature-next').click();
   assert.equal(await page.locator('#feature-index').innerText(),'02 / 04');
+  assert.equal(await page.locator('#feature-art').getAttribute('data-project'),'ms');
   await page.locator('#feature-open').click();
   await page.locator('#case-ml-systems').waitFor({state:'visible'});
   assert.match(await page.locator('#case-ml-systems h2').innerText(),/ML Systems/);

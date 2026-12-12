@@ -12,7 +12,6 @@ Stable release: [V29 verification record](RELEASE_V29.md).
 - `personal.css`, `personal.mjs`: studio presentation, hash navigation, project filtering, search and interactive lab.
 - `guide-core.mjs`: local rule-based portfolio guide; no LLM or external API.
 - `healthcar-evidence.mjs`, `ml-systems-evidence.mjs`, `language-evidence.mjs`: retained aggregate research data; the explorers are not live inference.
-- `gradient-core.mjs`, `test-gradient.mjs`: deterministic scalar quadratic optimization playground and numerical tests.
 - `test-evidence.mjs`: numerical regression tests against local source receipts, plus retained HealthCar report values. Imported by browser QA. Run `node quest/test-evidence.mjs` independently.
 - `portrait.jpg`: shared public portrait asset. Replace this single file to update both portrait placements.
 

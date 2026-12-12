@@ -76,6 +76,14 @@ try {
   if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-restored.png'});
   await page.goto(base+'studio/');
   assert.equal(await page.locator('#playground').count(),1);
+  assert.equal(await page.locator('#flagship-ml .lab').count(),4);
+  assert.match(await page.locator('#flagship-ml').innerText(),/34\.1% lower MAE/);
+  assert.match(await page.locator('#flagship-ml').innerText(),/309 req\/s/);
+  assert.match(await page.locator('#flagship-ml').innerText(),/86\.72% accuracy/);
+  assert.match(await page.locator('#flagship-ml').innerText(),/0\.6837 nDCG@10/);
+  assert.match(await page.locator('#experience').innerText(),/Asakabank/);
+  assert.match(await page.locator('#toolkit').innerText(),/LightGBM/);
+  assert.equal(await page.locator('a[href*="/resume/"]').count(),0,'CV remains withdrawn');
   for(const [id,count] of [['healthcar-flow',5],['activity-flow',4]]){
    const demo=page.locator('#'+id);
    assert.equal(await demo.locator('.demo-step:visible').count(),1);

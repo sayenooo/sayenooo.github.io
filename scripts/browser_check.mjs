@@ -4,6 +4,7 @@ import {levels as questLevels} from '../quest/core.mjs';
 import {mazeStart,mazeMove,circuitSolution} from '../quest/arcade-core.mjs';
 import '../labs/document-assistant/test.mjs';
 import '../quest/test-evidence.mjs';
+import '../quest/test-gradient.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
 const routes=['','dream/','studio/','quest/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','showcase/','labs/document-assistant/'];
 const browser=await chromium.launch({headless:true});
@@ -533,6 +534,22 @@ try {
   await page.locator('.studio-nav [data-nav="work"]').click();
   await page.locator('[data-atlas="evaluation"]').click();
   assert.equal(await page.locator('[data-atlas-project].atlas-related').count(),4);
+  await page.goto(base+'quest/#playground');
+  await page.locator('[data-lab="gradient"]').click();
+  await page.locator('#gradient-lab').waitFor({state:'visible'});
+  assert.equal(await page.locator('#gd-loss').innerText(),'16.0000');
+  await page.locator('#gd-step').click();
+  assert.equal(await page.locator('#gd-weight').innerText(),'-0.4000');
+  await page.locator('#gd-run').click();
+  assert.match(await page.locator('#gd-status').innerText(),/Converged/);
+  await page.locator('#gd-rate').evaluate(el=>{el.value='1.10';el.dispatchEvent(new Event('input',{bubbles:true}));});
+  await page.locator('#gd-run').click();
+  assert.match(await page.locator('#gd-status').innerText(),/Stopped: parameter/);
+  await page.locator('#gd-reset').click();
+  assert.equal(await page.locator('#gd-step-value').innerText(),'0');
+  await page.locator('[data-lab="knn"]').click();
+  assert(await page.locator('#knn-lab').isVisible());
+  assert(!(await page.locator('#gradient-lab').isVisible()));
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

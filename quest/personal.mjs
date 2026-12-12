@@ -1,3 +1,4 @@
+import {start as gdStart,step as gdStep,run as gdRun,loss as gdLoss} from './gradient-core.mjs?v=31';
 import {loraData,ragData,ragNames,bestRetrieval} from './language-evidence.mjs?v=24';
 import {getHttp,models as msModels,phases as msPhases} from './ml-systems-evidence.mjs?v=23';
 import {compare as healthcarCompare} from './healthcar-evidence.mjs?v=22';
@@ -53,7 +54,7 @@ function draw(){const qx=Number(x.value),qy=Number(y.value),n=Number(k.value);$(
 $('#personal-copy').addEventListener('click',async()=>{const email='dearsayaaa@gmail.com';try{await navigator.clipboard.writeText(email);$('#personal-copy-status').textContent='Email copied!';}catch{$('#personal-copy-status').textContent='Copy manually: '+email;}});
 
 svg.addEventListener('pointerdown',e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const matrix=svg.getScreenCTM();if(!matrix)return;const q=p.matrixTransform(matrix.inverse());x.value=String(Math.round(Math.max(0,Math.min(100,(q.x-22)/2.96))));y.value=String(Math.round(Math.max(0,Math.min(100,(238-q.y)/2.16))));draw();});
-$$('[data-lab]').forEach(b=>b.addEventListener('click',()=>{const km=b.dataset.lab==='kmeans';$('#knn-lab').hidden=km;$('#kmeans-lab').hidden=!km;$$('[data-lab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+$$('[data-lab]').forEach(b=>b.addEventListener('click',()=>{for(const name of ['knn','kmeans','gradient'])$('#'+name+'-lab').hidden=name!==b.dataset.lab;$$('[data-lab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
 const kmData=$('#studio-km-data'),kmK=$('#studio-km-k'),kmSvg=$('#studio-km-plot');let points,kmState;
 const palette=['#86aaff','#edac78','#6ecfb4','#c8a5ee','#e8d477'];
 function kmDraw(){kmSvg.replaceChildren();for(let i=0;i<=100;i+=20)kmSvg.append(el('path',{d:'M'+sx(i)+' 22V238M22 '+sy(i)+'H318',stroke:'#9db4d6',opacity:.15,fill:'none'}));points.forEach((p,i)=>kmSvg.append(el('circle',{cx:sx(p.x*100),cy:sy(p.y*100),r:4,fill:palette[kmState.assignments[i]],opacity:.85})));kmState.centers.forEach((p,i)=>{const xx=sx(p.x*100),yy=sy(p.y*100);kmSvg.append(el('circle',{cx:xx,cy:yy,r:9,fill:'#0f1a2d',stroke:palette[i],'stroke-width':2}));kmSvg.append(el('path',{d:'M'+(xx-5)+' '+yy+'h10M'+xx+' '+(yy-5)+'v10',stroke:palette[i],'stroke-width':2}));});$('#studio-km-iteration').textContent=kmState.iteration;$('#studio-km-inertia').textContent=kmState.inertia.toFixed(4);$('#studio-km-status').textContent=kmState.converged?'Converged':kmState.iteration?'Ready for next iteration':'Initialized';$('#studio-km-step').disabled=kmState.converged;$('#studio-km-run').disabled=kmState.converged;}
@@ -113,3 +114,25 @@ $$('[data-evidence-jump]').forEach(button=>button.addEventListener('click',()=>{
 const atlasDirections={"applied":{"cases":[0],"description":"Source-specific EV component experiments, time-series forecasting and baseline comparisons."},"systems":{"cases":[1],"description":"Model export, CPU serving, optimization benchmarks, monitoring and local autoscaling."},"language":{"cases":[2],"description":"Parameter-efficient adaptation, held-out evaluation and frozen-adapter transfer."},"retrieval":{"cases":[3],"description":"Lexical and dense search, reciprocal rank fusion and retrieval evaluation."},"evaluation":{"cases":[0,1,2,3],"description":"Every case compares measured outcomes against a reference or alternative under a documented protocol."}};
 function selectAtlas(key){const item=atlasDirections[key];if(!item)return;$$('[data-atlas]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.atlas===key)));$$('[data-atlas-node]').forEach(n=>n.classList.toggle('atlas-dim',!item.cases.includes(Number(n.dataset.atlasNode))));$$('[data-atlas-project]').forEach(a=>{const related=item.cases.includes(Number(a.dataset.atlasProject));a.classList.toggle('atlas-related',related);a.classList.toggle('atlas-dim',!related);});$('#atlas-description').textContent=item.description;}
 $$('[data-atlas]').forEach(b=>b.addEventListener('click',()=>selectAtlas(b.dataset.atlas)));selectAtlas('evaluation');
+
+// Interactive scalar gradient descent; bounded iterations and no timers.
+let gdState=gdStart(-2,.2);
+function gdRender(){
+ const values=gdState.values,w=values.at(-1),l=gdLoss(w),rate=gdState.rate;
+ $('#gd-rate-value').textContent=rate.toFixed(2);$('#gd-start-value').textContent=String(values[0]);
+ $('#gd-step-value').textContent=String(values.length-1);$('#gd-weight').textContent=w.toFixed(4);$('#gd-loss').textContent=l.toFixed(4);
+ const message={ready:'Ready to optimize.',running:rate===1?'Oscillating: loss stays constant.':rate>1?'Moving away from the minimum.':rate>.5?'Alternating around the minimum.':'Moving toward the minimum.',converged:'Converged: loss ≤ 0.00000001.',diverged:'Stopped: parameter moved more than 100 units from the minimum.',limit:'Stopped at the 30-step demonstration limit.'};
+ $('#gd-status').textContent=message[gdState.status];
+ const done=['converged','diverged','limit'].includes(gdState.status);$('#gd-step').disabled=done;$('#gd-run').disabled=done;
+ const span=Math.max(4,...values.map(v=>Math.abs(v-2)))*1.12,top=span*span;
+ const X=v=>30+(v-(2-span))/(2*span)*280,Y=v=>224-v/top*194;
+ const p=Array.from({length:121},(_,i)=>{const v=2-span+i/120*span*2;return (i?'L':'M')+X(v).toFixed(2)+' '+Y(gdLoss(v)).toFixed(2);}).join(' ');
+ const trajectory=values.map((v,i)=>(i?'L':'M')+X(v).toFixed(2)+' '+Y(gdLoss(v)).toFixed(2)).join(' ');
+ const dots=values.slice(0,-1).map(v=>'<circle cx="'+X(v).toFixed(2)+'" cy="'+Y(gdLoss(v)).toFixed(2)+'" r="3" fill="#718db8" opacity=".8"/>').join('');
+ $('#gd-plot').innerHTML='<g stroke="#344967" fill="none"><path d="M30 30V224H310"/><path d="M170 30V224" stroke-dasharray="4 5"/><path d="M30 127H310" stroke-dasharray="3 5"/></g><g fill="#aab8d0" font-size="10" font-family="monospace"><text x="10" y="20">Loss</text><text x="170" y="245" text-anchor="middle">w = 2</text><text x="310" y="245" text-anchor="end">w</text></g><path d="'+p+'" stroke="#789bc9" stroke-width="2" fill="none"/><path d="'+trajectory+'" stroke="#adc8f6" stroke-width="1.5" stroke-dasharray="3 4" fill="none"/>'+dots+'<circle cx="'+X(w).toFixed(2)+'" cy="'+Y(l).toFixed(2)+'" r="5" fill="#dceaff" stroke="#668dbf" stroke-width="2"/>';
+}
+function gdReset(){gdState=gdStart(Number($('#gd-start').value),Number($('#gd-rate').value));gdRender();}
+['#gd-rate','#gd-start'].forEach(id=>$(id).addEventListener('input',gdReset));
+$('#gd-step').addEventListener('click',()=>{gdState=gdStep(gdState);gdRender();});
+$('#gd-run').addEventListener('click',()=>{gdState=gdRun(gdState);gdRender();});
+$('#gd-reset').addEventListener('click',gdReset);gdRender();

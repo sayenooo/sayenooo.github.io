@@ -372,6 +372,7 @@ try {
   await page.locator('#studio-home').waitFor({state:'visible'});
   assert(await page.locator('#studio-home').isVisible());
   assert.equal(await page.locator('.studio-destinations a').count(),3);
+  assert(await page.evaluate(()=>Boolean(document.querySelector('.featured-work').compareDocumentPosition(document.querySelector('.studio-destinations')) & Node.DOCUMENT_POSITION_FOLLOWING)));
   assert.equal(await page.locator('#feature-title').innerText(),'HealthCar');
   await page.locator('#feature-next').click();
   assert.equal(await page.locator('#feature-index').innerText(),'02 / 04');
@@ -482,6 +483,13 @@ try {
   assert.match(await page.locator('#rag-delta').innerText(),/Hybrid RRF \/ Cross-encoder reranked/);
   assert.equal(await page.locator('#rag-bars .chart-row').count(),4);
   assert.equal(await page.locator('#rag-bars .chart-row:has(.measured)').count(),2);
+  for(const [hash,title] of [["case-healthcar","hc-evidence-title"],["case-ml-systems","ms-evidence-title"],["case-lora","lora-evidence-title"],["case-rag","rag-evidence-title"]]){
+    await page.goto(base+'quest/#'+hash);
+    await page.locator('#'+hash).waitFor({state:'visible'});
+    await page.locator('#'+hash+' [data-evidence-jump]').click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),title);
+    assert.equal(new URL(page.url()).hash,'#'+hash);
+  }
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

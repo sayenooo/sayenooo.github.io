@@ -82,3 +82,5 @@ function drawLora(){const d=loraData[$('#lora-dataset').value],k=$('#lora-metric
 const ragLabels={ndcgAt10:'nDCG@10',recallAt10:'Recall@10',recallAt100:'Recall@100',mrrAt10:'MRR@10',hitAt10:'Hit@10'};
 function drawRag(){const k=$('#rag-metric').value;$('#rag-unit').textContent=ragLabels[k]+' · higher is better';const b=bestRetrieval(k);msBars($('#rag-bars'),Object.entries(ragData).map(([id,v])=>[ragNames[id],v[k]]),4,b.names);$('#rag-best').textContent=b.value.toFixed(4);$('#rag-delta').textContent=b.names.join(' / ')+' · +'+b.delta.toFixed(4)+' absolute vs BM25. Observed ranking only; no significance claim.';}
 $('#rag-metric').addEventListener('change',drawRag);drawRag();
+
+$$('[data-evidence-jump]').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.evidenceJump);if(!target)return;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));

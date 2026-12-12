@@ -494,6 +494,22 @@ try {
     assert.equal(await page.evaluate(()=>document.activeElement.id),title);
     assert.equal(new URL(page.url()).hash,'#'+hash);
   }
+  await page.goto(base+'quest/#portfolio');
+  await page.locator('#studio-home').waitFor({state:'visible'});
+  await page.locator('.studio-skip-content').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>document.activeElement.closest('[data-panel]')?.dataset.panel),'portfolio');
+  await page.locator('.studio-nav [data-nav="work"]').click();
+  await page.locator('#work').waitFor({state:'visible'});
+  assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H2');
+  assert.equal(await page.evaluate(()=>document.activeElement.closest('[data-panel]')?.dataset.panel),'work');
+  await page.locator('[data-case="0"]').click();
+  await page.locator('#case-healthcar').waitFor({state:'visible'});
+  assert.equal(await page.evaluate(()=>document.activeElement.closest('[data-panel]')?.dataset.panel),'case-healthcar');
+  await page.goBack();
+  await page.locator('#work').waitFor({state:'visible'});
+  await page.goForward();
+  await page.locator('#case-healthcar').waitFor({state:'visible'});
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

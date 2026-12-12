@@ -10,10 +10,34 @@ function filterProjects(){const terms=search.value.trim().toLowerCase().split(/\
 $$('[data-project-filter]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.projectFilter;$$('[data-project-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filterProjects();}));
 search.addEventListener('input',filterProjects);$('#clear-project-search').addEventListener('click',()=>{search.value='';filterProjects();search.focus();});
 const nav=$$('[data-nav]'),panels=$$('[data-panel]'),caseIds=["case-healthcar","case-ml-systems","case-lora","case-rag"];
-function route(){if(root.hidden){document.title='Zhansaya Kenzhalieva — The ML Quest';return;}const hash=location.hash.slice(1)||'portfolio';const alias=['experience','stack'].includes(hash)?'about':hash;const id=panels.some(p=>p.dataset.panel===alias)?alias:'portfolio';panels.forEach(p=>p.hidden=p.dataset.panel!==id);const navId=caseIds.includes(id)?'work':id;const label=panels.find(p=>p.dataset.panel===id)?.querySelector('h2')?.textContent?.trim();document.title=id==='portfolio'?'Zhansaya Kenzhalieva — Digital Studio':(label||'Digital Studio')+' | Zhansaya Kenzhalieva';nav.forEach(n=>{const active=n.dataset.nav===navId;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});if(['experience','stack'].includes(hash))document.getElementById(hash).open=true;window.scrollTo({top:0,behavior:'instant'});}
-function navigate(target){if(location.hash!==target)history.pushState(null,'',target);route();}
+let currentPage=null,currentHash=null;
+function pageHeading(){return panels.find(p=>!p.hidden)?.querySelector('h2');}
+function focusPage(){const heading=pageHeading();if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
+function route({focus=false,restore=false,force=false}={}){
+ if(root.hidden){currentPage=null;currentHash=null;document.title='Zhansaya Kenzhalieva — The ML Quest';return;}
+ const hash=location.hash.slice(1)||'portfolio',alias=['experience','stack'].includes(hash)?'about':hash;
+ const id=panels.some(p=>p.dataset.panel===alias)?alias:'portfolio';
+ if(!force&&currentPage===id&&currentHash===hash)return;
+ currentPage=id;currentHash=hash;
+ panels.forEach(p=>p.hidden=p.dataset.panel!==id);
+ const navId=caseIds.includes(id)?'work':id,label=pageHeading()?.textContent?.trim();
+ document.title=id==='portfolio'?'Zhansaya Kenzhalieva — Digital Studio':(label||'Digital Studio')+' | Zhansaya Kenzhalieva';
+ nav.forEach(n=>{const active=n.dataset.nav===navId;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});
+ if(['experience','stack'].includes(hash))document.getElementById(hash).open=true;
+ if(focus)focusPage();
+ const y=restore&&Number.isFinite(history.state?.studioScroll)?history.state.studioScroll:0;
+ window.scrollTo({top:y,behavior:'instant'});
+}
+function navigate(target){
+ if(location.hash!==target){history.replaceState({...history.state,studioScroll:window.scrollY},'');history.pushState({studioScroll:0},'',target);}
+ route({focus:true,force:true});
+}
 root.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const target=a.getAttribute('href');if(!target||target==='#')return;e.preventDefault();navigate(target);});
-window.addEventListener('popstate',route);window.addEventListener('hashchange',route);new MutationObserver(route).observe(root,{attributes:true,attributeFilter:['hidden']});route();
+window.addEventListener('popstate',()=>route({focus:true,restore:true}));
+window.addEventListener('hashchange',()=>route({focus:true,restore:true}));
+new MutationObserver(()=>route()).observe(root,{attributes:true,attributeFilter:['hidden']});
+$('.studio-skip-content').addEventListener('click',()=>{focusPage();pageHeading()?.scrollIntoView({block:'start',behavior:'instant'});});
+route();
 $$('[data-case]').forEach(button=>button.addEventListener('click',()=>navigate('#'+caseIds[Number(button.dataset.case)])));
 const featured=$$('.studio-case');let featureIndex=0;
 function showFeature(index){featureIndex=(index+featured.length)%featured.length;const card=featured[featureIndex],cover=card.querySelector('.case-cover'),source=card.querySelector('.case-source');$('#feature-index').textContent=String(featureIndex+1).padStart(2,'0')+' / '+String(featured.length).padStart(2,'0');$('#feature-kind').textContent=cover.querySelector('.cover-kind').textContent;$('#feature-title').textContent=source.querySelector('h3').textContent;$('#feature-question').textContent=cover.querySelector('.cover-question').textContent;$('#feature-metric').textContent=source.querySelector('.personal-result b').textContent;$('#feature-scope').textContent=source.querySelector('.personal-result span').textContent;const art=cover.querySelector('svg').cloneNode(true);for(const e of art.querySelectorAll('[id]')){const old=e.id;e.id='feature-'+old;for(const child of art.querySelectorAll('*'))for(const attr of Array.from(child.attributes)){if(attr.value.includes('url(#'+old+')'))child.setAttribute(attr.name,attr.value.replaceAll('url(#'+old+')','url(#feature-'+old+')'));}}$('#feature-art').replaceChildren(art);$('#feature-art').dataset.project=art.dataset.illustration;$$('[data-feature]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.feature)===featureIndex)));}

@@ -1,7 +1,5 @@
-import assert from 'node:assert/strict';import {MAP,initial,move} from './core.mjs';
-assert.equal(MAP.length,9);assert(MAP.every(row=>row.length===16));
-let s=initial();assert.deepEqual(move(s,'left'),s);
-const run=(state,dir,n)=>{for(let i=0;i<n;i++)state=move(state,dir);return state;};
-let locked=run(s,'right',12);locked=run(locked,'down',2);assert.equal(locked.won,false);assert.match(locked.message,/locked/);
-for(const [dir,n] of [['up',2],['right',2],['down',2],['right',7],['up',2],['down',2],['left',5],['down',2],['down',1],['right',8],['up',1]])s=run(s,dir,n);
-assert.deepEqual(s.modules,['D','M','I']);assert.equal(s.won,true);assert.deepEqual(move(s,'left'),s);assert.equal(initial().modules.length,0);console.log('Quest: collision, locked exit, collection, win, reset PASS');
+import assert from 'node:assert/strict';import {initial,step} from './core.mjs';
+let s=initial();const go=t=>{for(let i=0;i<250&&Math.abs(s.x-t)>4;i++)s=step(s,{right:s.x<t,left:s.x>t});};const idle=(n=90)=>{for(let i=0;i<n;i++)s=step(s)};const jumpTo=t=>{s=step(s,{jump:true,right:true});go(t);idle();};
+let p=step(initial(),{jump:true});assert(p.y<initial().y);assert(!p.grounded);assert(!step({...initial(),x:751},{right:true}).won);
+go(137);s=step(s,{jump:true});idle();assert(s.collected.includes('DATA'));go(222);idle();jumpTo(359);if(!s.collected.includes('MODEL')){s=step(s,{jump:true});idle();}go(492);idle();jumpTo(639);if(!s.collected.includes('DEPLOY')){s=step(s,{jump:true});idle();}go(755);idle();assert(s.won);assert.equal(s.deaths,0);assert.equal(s.collected.length,3);
+let dead={...initial(),x:260,y:455,vy:9,collected:['DATA']};dead=step(dead);assert.equal(dead.deaths,1);assert.deepEqual(dead.collected,['DATA']);console.log('Platformer: physics, relics, locked portal, full route, respawn PASS');

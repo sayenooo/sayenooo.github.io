@@ -3,6 +3,8 @@
 Public entry: https://sayenooo.github.io/quest/  
 Direct portfolio: https://sayenooo.github.io/quest/#portfolio
 
+Stable release: [V29 verification record](RELEASE_V29.md).
+
 ## Structure
 
 - `index.html`: five-game entrance, studio chapters and project notebooks.

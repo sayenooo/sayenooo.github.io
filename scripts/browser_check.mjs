@@ -311,9 +311,9 @@ try {
   await page.goto(base+'quest/#work');
   assert(await page.locator('#portfolio').isVisible(),'direct project anchor');
   assert.equal(await page.locator('.personal-project').count(),4);
-  assert.equal(await page.locator('.personal-art svg').count(),4);
-  assert.match(await page.locator('.personal-hero h2').innerText(),/Zhansaya/);
-  assert.equal(await page.locator('.about-photo img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
+  assert.equal(await page.locator('.case-chart').count(),4);
+  assert.match(await page.locator('.professional-hero h2').innerText(),/Zhansaya/);
+  assert.equal(await page.locator('.hero-portrait img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
   assert.equal(await page.locator('.personal a[href*="/resume/"]').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'personal portfolio horizontal overflow');
   await page.locator('[data-project-filter="llm"]').click();
@@ -328,10 +328,10 @@ try {
   assert.equal(await page.locator('#personal-prediction').innerText(),'Class B');
   await page.locator('#personal-reset').click();
   assert.equal(await page.locator('#personal-x').inputValue(),'50');
-  await page.locator('#personal-theme').click();
   assert.equal(await page.locator('#portfolio').getAttribute('data-theme'),'dark');
-  await page.locator('#personal-theme').click();
-  assert.equal(await page.locator('#portfolio').getAttribute('data-theme'),'light');
+  assert.equal(await page.locator('.professional-header .personal-nav a').count(),5);
+  assert(await page.evaluate(()=>getComputedStyle(document.querySelector('#portfolio')).backgroundColor==='rgb(13, 22, 40)'));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'midnight portfolio horizontal overflow');
   assert.deepEqual(errors,[],'Uncaught JavaScript exceptions');
   await context.close();
   console.log('PASS',viewport.width+'px',routes.length+' pages + interaction smoke checks');

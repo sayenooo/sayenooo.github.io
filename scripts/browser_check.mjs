@@ -447,6 +447,23 @@ try {
   assert.match(await page.locator('#hc-delta').innerText(),/higher/);
   await page.locator('#hc-task').selectOption('motor');
   assert.match(await page.locator('#hc-scope').innerText(),/Negative comparison/);
+  await page.goto(base+'quest/#case-ml-systems');
+  await page.locator('#case-ml-systems').waitFor({state:'visible'});
+  assert.equal(await page.locator('#ms-bars .chart-row').count(),2);
+  assert.match(await page.locator('#ms-delta').innerText(),/lower/);
+  await page.locator('#ms-run').selectOption('v2');
+  assert.match(await page.locator('#ms-delta').innerText(),/higher/);
+  await page.locator('#ms-metric').selectOption('p95_ms');
+  assert.match(await page.locator('#ms-delta').innerText(),/lower/);
+  await page.locator('[data-ms-mode="model"]').click();
+  assert.equal(await page.locator('#ms-model-delta').innerText(),'74.1% lower');
+  await page.locator('#ms-model-metric').selectOption('accuracy');
+  assert.equal(await page.locator('#ms-model-delta').innerText(),'-0.14 pp');
+  await page.locator('[data-ms-mode="hpa"]').click();
+  await page.locator('#ms-phase').selectOption('scaled');
+  assert.equal(await page.locator('.ms-pod.ready').count(),3);
+  await page.locator('#ms-phase').selectOption('final');
+  assert.equal(await page.locator('.ms-pod.ready').count(),1);
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

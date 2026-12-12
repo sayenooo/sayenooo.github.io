@@ -427,6 +427,7 @@ try {
   await page.locator('#guide-form button[type=submit]').click();
   await page.locator('#guide-messages a[href="#notes"]').click();
   await page.locator('#notes').waitFor({state:'visible'});
+  assert.equal(await page.locator('#world').getAttribute('data-loop'),'paused','arcade canvas is idle inside portfolio');
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);
@@ -434,14 +435,18 @@ try {
     await page.locator('[data-panel="'+hash+'"]').waitFor({state:'visible'});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'studio overflow: '+hash+' at '+viewport.width);
   }
-  assert.equal(await page.locator('.studio-hero-photo img').getAttribute('src'),'/quest/portrait.jpg');
-  assert.equal(await page.locator('.story-portrait img').getAttribute('src'),'/quest/portrait.jpg');
+  assert.equal(await page.locator('.studio-hero-photo img').getAttribute('src'),'/quest/portrait.jpg?v=20');
+  assert.equal(await page.locator('.story-portrait img').getAttribute('src'),'/quest/portrait.jpg?v=20');
   await page.locator('.studio-nav [data-nav="portfolio"]').click();
   await page.locator('#studio-home').waitFor({state:'visible'});
   await page.waitForFunction(()=>document.querySelector('.studio-hero-photo img').naturalWidth>0);
   await page.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await page.locator('#studio-home').evaluate(el=>getComputedStyle(el).animationName),'none');
   await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.locator('#replay').click();
+  assert.equal(await page.locator('#world').getAttribute('data-loop'),'running');
+  await page.locator('#skip-game').click();
+  assert.equal(await page.locator('#world').getAttribute('data-loop'),'paused');
   assert.deepEqual(errors,[],'Uncaught JavaScript exceptions');
   await context.close();
   console.log('PASS',viewport.width+'px',routes.length+' pages + interaction smoke checks');

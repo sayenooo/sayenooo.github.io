@@ -1,3 +1,4 @@
+import {compare as healthcarCompare} from './healthcar-evidence.mjs?v=22';
 import {answerGuide} from './guide-core.mjs?v=18';
 import {dataset,initialize,iterate} from '../assets/playground-core.mjs';
 const root=document.querySelector('#portfolio.personal');const $=s=>root.querySelector(s);const $$=s=>[...root.querySelectorAll(s)];
@@ -60,3 +61,7 @@ function askGuide(q){q=String(q).trim().slice(0,220);if(!q)return;appendGuide('u
 $('#guide-open').addEventListener('click',showGuide);$('#guide-header-open').addEventListener('click',showGuide);$('#guide-close').addEventListener('click',()=>guideDialog.close());guideDialog.addEventListener('click',e=>{if(e.target===guideDialog)guideDialog.close();});$('#guide-form').addEventListener('submit',e=>{e.preventDefault();askGuide(guideInput.value);});$$('[data-guide-prompt]').forEach(b=>b.addEventListener('click',()=>askGuide(b.dataset.guidePrompt)));$('#guide-reset').addEventListener('click',()=>{guideLog.replaceChildren(originalGuide.cloneNode(true));guideInput.value='';guideInput.focus();});
 
 guideDialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();guideDialog.close();}});
+
+const hcTask=$('#hc-task');
+function drawHealthcar(){const r=healthcarCompare(hcTask.value), values=[['Candidate / selected',r.model], [r.baselineName,r.baseline]];if(r.drift!==null)values.push(['Drift',r.drift]);const max=Math.max(...values.map(v=>v[1]));const bars=$('#hc-bars');bars.replaceChildren();for(const [i,[label,value]] of values.entries()){const row=document.createElement('div');row.className='chart-row';const head=document.createElement('div');const name=document.createElement('span');name.textContent=label;const number=document.createElement('b');number.textContent=String(value);head.append(name,number);const track=document.createElement('div');track.className='chart-track';const fill=document.createElement('i');fill.className=i===0?'measured':'baseline';fill.style.width=(100*value/max)+'%';track.append(fill);row.append(head,track);bars.append(row);}$('#hc-unit').textContent='MAE · '+r.unit+' · lower is better';$('#hc-comparison-label').textContent='VS '+r.baselineName.toUpperCase();$('#hc-delta').textContent=Math.abs(r.relative).toFixed(1)+'% '+(r.relative>=0?'lower':'higher');$('#hc-scope').textContent=r.note;}
+hcTask.addEventListener('change',drawHealthcar);drawHealthcar();

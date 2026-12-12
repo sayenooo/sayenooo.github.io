@@ -436,6 +436,17 @@ try {
   await page.locator('#studio-home').waitFor({state:'visible'});
   assert.equal(new URL(page.url()).hash,'#portfolio');
   assert(!(await page.locator('#quest').isVisible()));
+  await page.goto(base+'quest/#case-healthcar');
+  await page.locator('#case-healthcar').waitFor({state:'visible'});
+  await page.locator('#hc-task').selectOption('thermal-120');
+  assert.equal(await page.locator('#hc-delta').innerText(),'34.1% lower');
+  await page.locator('#hc-task').selectOption('nasa-5');
+  assert.equal(await page.locator('#hc-bars .chart-row').count(),3);
+  assert.match(await page.locator('#hc-scope').innerText(),/Drift has lower MAE/);
+  await page.locator('#hc-task').selectOption('bmw');
+  assert.match(await page.locator('#hc-delta').innerText(),/higher/);
+  await page.locator('#hc-task').selectOption('motor');
+  assert.match(await page.locator('#hc-scope').innerText(),/Negative comparison/);
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

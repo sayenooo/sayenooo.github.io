@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import {levels as questLevels} from '../quest/core.mjs';
 import '../labs/document-assistant/test.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
 const routes=['','dream/','studio/','quest/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','showcase/','labs/document-assistant/'];
@@ -254,7 +255,7 @@ try {
   assert(await page.locator('#quest').isVisible());
   assert(!(await page.locator('#portfolio').isVisible()));
   await page.locator('#world').focus();
-  const go=async x=>{await page.keyboard.down('ArrowRight');try{await page.waitForFunction(t=>Number(document.querySelector('#world').dataset.x)>=t,x,{timeout:5000});}finally{await page.keyboard.up('ArrowRight');}};
+  const go=async x=>{if(Number(await page.locator('#world').getAttribute('data-x'))>=x)return;await page.keyboard.down('ArrowRight');try{await page.waitForFunction(t=>Number(document.querySelector('#world').dataset.x)>=t,x,{timeout:5000});}finally{await page.keyboard.up('ArrowRight');}};
   const ground=async()=>{await page.waitForFunction(()=>document.querySelector('#world').dataset.grounded==='true',null,{timeout:5000});};
   const jump=async()=>{await page.keyboard.press('Space');await page.waitForFunction(()=>document.querySelector('#world').dataset.grounded==='false',null,{timeout:3000});};
   const collect=async n=>{if(Number(await page.locator('#world').getAttribute('data-relics'))<n){await jump();await ground();}assert.equal(Number(await page.locator('#world').getAttribute('data-relics')),n);};
@@ -270,14 +271,27 @@ try {
   await page.locator('#sound').click();
   await page.locator('#reset-game').click();
   assert.equal(await page.locator('#death-count').innerText(),'0');
-  await go(135);await collect(1);await go(220);await ground();await jump();await go(355);await ground();await collect(2);await go(490);await ground();await jump();await go(635);await ground();await collect(3);await go(745);
-  await page.locator('#win').waitFor({state:'visible'});
-  assert.equal(await page.locator('.confetti-piece').count(),46);
-  await page.waitForFunction(()=>document.querySelector('#world').dataset.lastPlayedCue==='victory',null,{timeout:1500});
-  await page.locator('#portfolio').waitFor({state:'visible',timeout:6000});
+  for(const [i,level] of questLevels.entries()){
+   assert.equal(await page.locator('#level-count').innerText(),(i+1)+' / 10');
+   for(let j=0;j<3;j++){
+    await go(level.gems[j].x-11);await ground();await collect(j+1);
+    if(j<2){await go(level.gaps[j][0]-24);await ground();await jump();await go(level.gaps[j][0]+level.gaps[j][1]+24);await ground();}
+   }
+   await go(745);
+   await page.locator('#win').waitFor({state:'visible'});
+   assert(!(await page.locator('#portfolio').isVisible()));
+   if(i<9){assert(await page.locator('#next-level').isVisible());assert(!(await page.locator('#enter-now').isVisible()));await page.locator('#next-level').click();}
+   else{assert.equal(await page.locator('.confetti-piece').count(),46);await page.waitForFunction(()=>document.querySelector('#world').dataset.lastPlayedCue==='victory',null,{timeout:1500});assert(await page.locator('#enter-now').isVisible());assert(await page.locator('#play-again').isVisible());}
+  }
+  await page.waitForTimeout(2100);
+  assert(await page.locator('#win').isVisible(),'final screen remains until choice');
+  assert(!(await page.locator('#portfolio').isVisible()));
+  await page.locator('#enter-now').click();
+  await page.locator('#portfolio').waitFor({state:'visible'});
   assert.match(await page.locator('#entry-label').innerText(),/QUEST COMPLETE \/ PORTFOLIO UNLOCKED/);
   await page.locator('#replay').click();
   assert(await page.locator('#quest').isVisible());
+  assert.equal(await page.locator('#level-count').innerText(),'1 / 10');
   await page.locator('[data-dir="jump"]').click();
   await page.locator('#skip-game').click();
   assert(await page.locator('#portfolio').isVisible(),'direct recruiter access');

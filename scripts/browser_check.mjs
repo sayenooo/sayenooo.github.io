@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import '../labs/document-assistant/test.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
-const routes=['','dream/','studio/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','resume/','showcase/','labs/document-assistant/'];
+const routes=['','dream/','studio/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','showcase/','labs/document-assistant/'];
 const browser=await chromium.launch({headless:true});
 try {
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
@@ -72,7 +72,7 @@ try {
   }
   assert.equal(await page.locator('section.section').count(),6,'Approved V4 section structure');
   assert.equal(await page.locator('#playground').count(),0,'No expanded modules on V4');
-  assert.equal(await page.locator('.hero a[download]').getAttribute('href'),'/resume/Zhansaya_Kenzhalieva_Resume.pdf');
+  assert.equal(await page.locator('.hero a[href*="/resume/"]').count(),0);
   if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-restored.png'});
   await page.goto(base+'studio/');
   assert.equal(await page.locator('#playground').count(),1);
@@ -144,10 +144,7 @@ try {
   assert.equal(await page.locator('#nn-epoch').innerText(),'100');
   await page.locator('#nn-reset').click();
   assert.equal(await page.locator('#nn-epoch').innerText(),'0');
-  const pdf=await page.request.get(base+'resume/Zhansaya_Kenzhalieva_Resume.pdf');
-  assert(pdf.ok(),'PDF resume available');
-  assert((await pdf.body()).subarray(0,8).toString().startsWith('%PDF-1.'),'PDF header');
-  assert.equal(await page.locator('.hero a[download]').getAttribute('href'),'/resume/Zhansaya_Kenzhalieva_Resume.pdf');
+  assert.equal(await page.locator('.hero a[href*="/resume/"]').count(),0);
   for(const [kind,count] of [['ev',2],['flight',3],['iot',1],['all',6]]){
    await page.locator('[data-gallery-filter="'+kind+'"]').click();
    assert.equal(await page.locator('.gallery-item:visible').count(),count);
@@ -210,9 +207,9 @@ try {
    assert(await page.locator('#project-grid').evaluate(el=>el.classList.contains('list-view')));
    await page.locator('#grid-view').click();
   }
-  assert.equal(await page.locator('.recruiter-actions a').count(),5);
+  assert.equal(await page.locator('.recruiter-actions a').count(),4);
    assert.equal(await page.locator('.recruiter-actions a[href="https://healthcar-telemetry.onrender.com/"]').count(),1);
-  assert.equal(await page.locator('.recruiter-actions a[download]').getAttribute('href'),'/resume/Zhansaya_Kenzhalieva_Resume.txt');
+  assert.equal(await page.locator('a[href*="/resume/"]').count(),0);
   await page.locator('[data-copy-contact="portfolio"]').click();
   await page.waitForFunction(()=>document.querySelector('#contact-feedback').textContent.length>0);
   assert.match(await page.locator('#contact-feedback').innerText(),/Portfolio link copied|Copy manually: https:\/\/sayenooo\.github\.io\//);
@@ -220,15 +217,10 @@ try {
   await page.waitForFunction(()=>/Email copied|Copy manually: dearsayaaa@gmail\.com/.test(document.querySelector('#contact-feedback').textContent));
   await page.locator('.theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-  await page.goto(base+'resume/');
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-  assert.equal(await page.locator('#print-cv').count(),1);
-  await page.emulateMedia({media:'print'});
-  assert(!(await page.locator('#print-cv').isVisible()),'print hides controls');
-  assert(await page.locator('.cv h1').isVisible(),'print retains resume');
-  await page.emulateMedia({media:'screen'});
-  const cv=await page.request.get(base+'resume/Zhansaya_Kenzhalieva_Resume.txt');
-  assert(cv.ok(),'CV download');
+  for(const path of ['resume/','resume/Zhansaya_Kenzhalieva_Resume.pdf','resume/Zhansaya_Kenzhalieva_Resume.txt','resume/EVIDENCE.md']){
+   const response=await page.request.get(base+path);
+   assert.equal(response.status(),404,path+' temporarily withdrawn');
+  }
   await page.goto(base+'showcase/');
   await page.locator('#model-task').selectOption('2');
   assert.match(await page.locator('#model-summary').innerText(),/higher/);

@@ -2,7 +2,7 @@
 
 Public site: https://sayenooo.github.io/
 
-Dream Portfolio (approved V4 design). Static HTML, CSS and JavaScript. The main page and `/dream/` preserve the approved visual layout and six original sections. The expanded V10 experience, including research hub, visual gallery and three browser ML demonstrations, is available separately at `/studio/`. The older recruiter edition is preserved at `/legacy/`. All project case studies and downloadable PDF CV remain available.
+Dream Portfolio (approved V4 design). Static HTML, CSS and JavaScript. The main page and `/dream/` preserve the approved visual layout and six original sections. The expanded V10 experience, including research hub, visual gallery and three browser ML demonstrations, is available separately at `/studio/`. The older recruiter edition is preserved at `/legacy/`. All project case studies remain available. The public resume is temporarily withdrawn.
 
 ## AI engineering labs — start here
 
@@ -36,7 +36,7 @@ node scripts/test_neural.mjs
 node scripts/browser_check.mjs
 ```
 
-The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 15 routes at desktop (1440 px) and mobile (390 px) widths, homepage recruiter shortcuts and contact sharing, search and filters, visual previews, grid/list layouts, theme persistence, text CV availability and printable resume layout, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
+The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 14 routes at desktop (1440 px) and mobile (390 px) widths, homepage recruiter shortcuts and contact sharing, search and filters, visual previews, grid/list layouts, theme persistence, absence of public resume downloads, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
 
 ## Design and maintenance
 
@@ -44,7 +44,7 @@ The approved Dream homepage retains its original inline V4 styles and interactio
 
 ## Evidence and maintenance
 
-Project metrics describe their specific documented academic experiments or engineering test scenarios, not production performance. The original repository links provide provenance. Official certificate scans and original ActivityMap screenshots are not currently published. A compact one-page PDF CV is available at `/resume/Zhansaya_Kenzhalieva_Resume.pdf`; the detailed web resume also supports print-to-PDF. The showcase video is the published cinematic preview, not the final HD render.
+Project metrics describe their specific documented academic experiments or engineering test scenarios, not production performance. The original repository links provide provenance. Official certificate scans and original ActivityMap screenshots are not currently published. The public resume and downloads are temporarily withdrawn. The showcase video is the published cinematic preview, not the final HD render.
 
 Keep project content synchronized with its source repository, rerun the checks after changes, and verify the GitHub Pages deployment. GitHub Actions success is distinct from an independent live-site or Lighthouse audit.
 

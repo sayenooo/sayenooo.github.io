@@ -41,13 +41,8 @@ jobs:
             sleep 1
           done
           node scripts/browser_check.mjs
-      - name: Verify and render resume PDF
-        run: |
-          command -v pdfinfo >/dev/null || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-          pdfinfo resume/Zhansaya_Kenzhalieva_Resume.pdf
-          test "$(pdfinfo resume/Zhansaya_Kenzhalieva_Resume.pdf | awk '/^Pages:/{print $2}')" = 1
-          pdftotext resume/Zhansaya_Kenzhalieva_Resume.pdf - | grep -F 'ZHANSAYA KENZHALIEVA'
-          pdftoppm -f 1 -l 1 -r 140 -png -singlefile resume/Zhansaya_Kenzhalieva_Resume.pdf dream-hero-cv
+      - name: Verify resume is withdrawn
+        run: test ! -e resume
       - name: Save Dream visual previews
         if: always()
         uses: actions/upload-artifact@v4

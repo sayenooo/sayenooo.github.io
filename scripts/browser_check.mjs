@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import {levels as questLevels} from '../quest/core.mjs';
+import {mazeStart,mazeMove,circuitSolution} from '../quest/arcade-core.mjs';
 import '../labs/document-assistant/test.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
 const routes=['','dream/','studio/','quest/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','showcase/','labs/document-assistant/'];
@@ -271,18 +272,21 @@ try {
   await page.locator('#sound').click();
   await page.locator('#reset-game').click();
   assert.equal(await page.locator('#death-count').innerText(),'0');
-  for(const [i,level] of questLevels.entries()){
-   assert.equal(await page.locator('#level-count').innerText(),(i+1)+' / 10');
-   for(let j=0;j<3;j++){
-    await go(level.gems[j].x-11);await ground();await collect(j+1);
-    if(j<2){await go(level.gaps[j][0]-24);await ground();await jump();await go(level.gaps[j][0]+level.gaps[j][1]+24);await ground();}
-   }
-   await go(745);
-   await page.locator('#win').waitFor({state:'visible'});
-   assert(!(await page.locator('#portfolio').isVisible()));
-   if(i<9){assert(await page.locator('#next-level').isVisible());assert(!(await page.locator('#enter-now').isVisible()));await page.locator('#next-level').click();}
-   else{assert.equal(await page.locator('.confetti-piece').count(),46);await page.waitForFunction(()=>document.querySelector('#world').dataset.lastPlayedCue==='victory',null,{timeout:1500});assert(await page.locator('#enter-now').isVisible());assert(await page.locator('#play-again').isVisible());}
-  }
+  const level=questLevels[0];assert.equal(await page.locator('#level-count').innerText(),'1 / 5');
+  for(let j=0;j<3;j++){await go(level.gems[j].x-11);await ground();await collect(j+1);if(j<2){await go(level.gaps[j][0]-24);await ground();await jump();await go(level.gaps[j][0]+level.gaps[j][1]+24);await ground();}}
+  await go(745);await page.locator('#win').waitFor({state:'visible'});await page.locator('#next-level').click();
+  assert.equal(await page.locator('#level-count').innerText(),'2 / 5');
+  const queue=[[mazeStart(),[]]],seen=new Set();let route=null;
+  while(queue.length){const [s,p]=queue.shift(),key=s.x+','+s.y;if(seen.has(key))continue;seen.add(key);if(s.won){route=p;break;}for(const d of ['up','down','left','right']){const n=mazeMove(s,d);if(n!==s)queue.push([n,[...p,d]]);}}
+  assert(route);for(const d of route)await page.locator('#arcade-board [data-action="'+d+'"]').click();
+  await page.locator('#win').waitFor({state:'visible'});await page.locator('#next-level').click();
+  assert.equal(await page.locator('#level-count').innerText(),'3 / 5');for(const i of [0,2,1,4,3,6,5,7])await page.locator('[data-card="'+i+'"]').click();
+  await page.locator('#win').waitFor({state:'visible'});await page.locator('#next-level').click();
+  assert.equal(await page.locator('#level-count').innerText(),'4 / 5');for(const i of circuitSolution)await page.locator('[data-cell="'+i+'"]').click();
+  await page.locator('#win').waitFor({state:'visible'});await page.locator('#next-level').click();
+  assert.equal(await page.locator('#level-count').innerText(),'5 / 5');
+  for(let i=0;i<12;i++){if(await page.locator('#win').isVisible())break;const target=await page.locator('#arcade-board').getAttribute('data-target');const before=Number(await page.locator('#arcade-board').getAttribute('data-caught'));await page.locator('#arcade-board [data-action="'+target+'"]').click();await page.waitForFunction(n=>Number(document.querySelector('#arcade-board').dataset.caught)>n||!document.querySelector('#win').hidden,before,{timeout:4000});}
+  await page.locator('#win').waitFor({state:'visible'});assert.equal(await page.locator('.confetti-piece').count(),46);await page.waitForFunction(()=>document.querySelector('#world').dataset.lastPlayedCue==='victory',null,{timeout:1500});assert(await page.locator('#enter-now').isVisible());assert(await page.locator('#play-again').isVisible());
   await page.waitForTimeout(2100);
   assert(await page.locator('#win').isVisible(),'final screen remains until choice');
   assert(!(await page.locator('#portfolio').isVisible()));
@@ -291,7 +295,7 @@ try {
   assert.match(await page.locator('#entry-label').innerText(),/QUEST COMPLETE \/ PORTFOLIO UNLOCKED/);
   await page.locator('#replay').click();
   assert(await page.locator('#quest').isVisible());
-  assert.equal(await page.locator('#level-count').innerText(),'1 / 10');
+  assert.equal(await page.locator('#level-count').innerText(),'1 / 5');
   await page.locator('[data-dir="jump"]').click();
   await page.locator('#skip-game').click();
   assert(await page.locator('#portfolio').isVisible(),'direct recruiter access');

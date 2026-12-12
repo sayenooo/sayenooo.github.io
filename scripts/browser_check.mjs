@@ -520,6 +520,8 @@ try {
     await page.locator('.studio-project-index a[href="#'+id+'"]').click();
     await page.locator('#'+id).waitFor({state:'visible'});
     assert(await page.locator('#'+id+' .case-scope-line').isVisible());
+    assert(await page.locator('#'+id+' .case-editorial-heading').isVisible());
+    assert.equal(await page.locator('#'+id+' .case-method-flow .detail-flow > div').count(),4);
     await page.locator('.studio-nav [data-nav="portfolio"]').click();
     await page.locator('#studio-home').waitFor({state:'visible'});
   }

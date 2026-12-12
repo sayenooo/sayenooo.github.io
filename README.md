@@ -2,6 +2,10 @@
 
 Public site: https://sayenooo.github.io/
 
+**[Digital Studio — current interactive portfolio](https://sayenooo.github.io/quest/#portfolio)** · [Five-game arcade entrance](https://sayenooo.github.io/quest/) · [Studio maintenance guide](quest/README.md)
+
+The Digital Studio includes four shareable project notebooks, a project collection, research notes, KNN and K-means demonstrations, global search and a local rule-based guide. The direct link opens the portfolio without requiring the games.
+
 Dream Portfolio (approved V4 design). Static HTML, CSS and JavaScript. The main page and `/dream/` preserve the approved visual layout and six original sections. The expanded V10 experience, including research hub, visual gallery and three browser ML demonstrations, is available separately at `/studio/`. The older recruiter edition is preserved at `/legacy/`. All project case studies remain available. The public resume is temporarily withdrawn.
 
 ## AI engineering labs — start here
@@ -36,7 +40,7 @@ node scripts/test_neural.mjs
 node scripts/browser_check.mjs
 ```
 
-The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 14 routes at desktop (1440 px) and mobile (390 px) widths, homepage recruiter shortcuts and contact sharing, search and filters, visual previews, grid/list layouts, theme persistence, absence of public resume downloads, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
+The static checks cover internal targets and anchors, page metadata, image alt text, language and viewport, skip links, ARIA control references, external-link safety, sitemap coverage and JavaScript syntax. Browser smoke checks cover 15 routes at desktop (1440 px) and mobile (390 px) widths, homepage recruiter shortcuts and contact sharing, search and filters, visual previews, grid/list layouts, theme persistence, absence of public resume downloads, case-study workflow controls and keyboard navigation, sharing feedback, model selection, showcase filters and the research dashboard's previous/next controls. External media are deliberately blocked in the browser smoke test to isolate local behavior. Check video playback and external images separately on the published site.
 
 ## Design and maintenance
 

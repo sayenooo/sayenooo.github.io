@@ -428,6 +428,14 @@ try {
   await page.locator('#guide-messages a[href="#notes"]').click();
   await page.locator('#notes').waitFor({state:'visible'});
   assert.equal(await page.locator('#world').getAttribute('data-loop'),'paused','arcade canvas is idle inside portfolio');
+  await page.goto(base);
+  assert.equal(await page.locator('footer a[href="/quest/#portfolio"]').count(),1);
+  await page.goto(base+'studio/');
+  assert.equal(await page.locator('footer a[href="/quest/#portfolio"]').count(),1);
+  await page.locator('footer a[href="/quest/#portfolio"]').click();
+  await page.locator('#studio-home').waitFor({state:'visible'});
+  assert.equal(new URL(page.url()).hash,'#portfolio');
+  assert(!(await page.locator('#quest').isVisible()));
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

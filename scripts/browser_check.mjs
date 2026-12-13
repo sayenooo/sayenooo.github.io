@@ -537,6 +537,15 @@ try {
   await page.locator('.studio-nav [data-nav="work"]').click();
   await page.locator('[data-atlas="evaluation"]').click();
   assert.equal(await page.locator('[data-atlas-project].atlas-related').count(),4);
+  await page.goto(base+'quest/#about');
+  await page.locator('#about').waitFor({state:'visible'});
+  if(!(await page.locator('#experience').getAttribute('open')!==null)) await page.locator('#experience summary').click();
+  assert.equal(await page.locator('#experience .story-timeline > div').count(),3);
+  assert(await page.locator('#experience .story-timeline').isVisible());
+  await page.goto(base+'quest/#contact');
+  await page.locator('.contact-editorial').waitFor({state:'visible'});
+  assert.equal(await page.locator('.contact-destination > a').count(),3);
+  assert(await page.locator('#personal-copy').isVisible());
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
     await page.goto(base+'quest/#'+hash);

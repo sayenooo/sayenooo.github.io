@@ -5,7 +5,7 @@ import {mazeStart,mazeMove,circuitSolution} from '../quest/arcade-core.mjs';
 import '../labs/document-assistant/test.mjs';
 import '../quest/test-evidence.mjs';
 const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8000/';
-const routes=['','dream/','studio/','quest/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','showcase/','labs/document-assistant/'];
+const routes=['','dream/','resume/','studio/','quest/','legacy/','achievements/','healthcar/','projects/activitymap/','projects/ev-predictive-maintenance/','projects/flight-trajectory-analysis/','projects/gaussian-mixture-models/','projects/healthcar-iot/','projects/linko/','showcase/','labs/document-assistant/'];
 const browser=await chromium.launch({headless:true});
 try {
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
@@ -75,6 +75,7 @@ try {
   }
   assert.equal(await page.locator('section.section').count(),6,'Approved V4 section structure');
   assert.equal(await page.locator('#playground').count(),0,'No expanded modules on V4');
+  assert.equal(await page.locator('a[href="/resume/"]').count(),2,'Public CV in navigation and contact');
   assert.equal(await page.locator('.hero a[href*="/resume/"]').count(),0);
   if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-restored.png'});
   await page.goto(base+'studio/');
@@ -86,7 +87,7 @@ try {
   assert.match(await page.locator('#flagship-ml').innerText(),/0\.6837 nDCG@10/);
   assert.doesNotMatch(await page.locator('body').textContent(),/asaka\s*bank/i,'bank experience excluded from public portfolio');
   assert.match(await page.locator('#toolkit').innerText(),/LightGBM/);
-  assert.equal(await page.locator('a[href*="/resume/"]').count(),0,'CV remains withdrawn');
+  assert.equal(await page.locator('a[href*="/resume/"]').count(),0,'Studio hero remains unchanged');
   for(const [id,count] of [['healthcar-flow',5],['activity-flow',4]]){
    const demo=page.locator('#'+id);
    assert.equal(await demo.locator('.demo-step:visible').count(),1);
@@ -219,7 +220,7 @@ try {
    await page.locator('#grid-view').click();
   }
   assert.equal(await page.locator('.recruiter-actions a').count(),4);
-   assert.equal(await page.locator('.recruiter-actions a[href="https://healthcar-telemetry.onrender.com/"]').count(),1);
+   assert.equal(await page.locator('.recruiter-actions a[href="https://healthcar-iot-cockpit.onrender.com/v3/"]').count(),1);
   assert.equal(await page.locator('a[href*="/resume/"]').count(),0);
   await page.locator('[data-copy-contact="portfolio"]').click();
   await page.waitForFunction(()=>document.querySelector('#contact-feedback').textContent.length>0);
@@ -228,7 +229,16 @@ try {
   await page.waitForFunction(()=>/Email copied|Copy manually: dearsayaaa@gmail\.com/.test(document.querySelector('#contact-feedback').textContent));
   await page.locator('.theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-  for(const path of ['resume/','resume/Zhansaya_Kenzhalieva_Resume.pdf','resume/Zhansaya_Kenzhalieva_Resume.txt','resume/EVIDENCE.md']){
+  const resumePage=await page.request.get(base+'resume/');
+  assert.equal(resumePage.status(),200,'Public CV available');
+  assert.match(await resumePage.text(),/ML Engineer Intern — Acredit/);
+  const publicPdf=await page.request.get(base+'resume/Zhansaya_Kenzhalieva_CV.pdf');
+  assert.equal(publicPdf.status(),200,'Public PDF available');
+  const pdfText=(await publicPdf.body()).toString('latin1');
+  assert(pdfText.startsWith('%PDF-'),'Valid PDF signature');
+  assert.match(pdfText,/Acredit/);
+  assert.doesNotMatch(pdfText,/\+7\s*700/,'Personal phone not published');
+  for(const path of ['resume/Zhansaya_Kenzhalieva_Resume.pdf','resume/Zhansaya_Kenzhalieva_Resume.txt','resume/EVIDENCE.md']){
    const response=await page.request.get(base+path);
    assert.equal(response.status(),404,path+' temporarily withdrawn');
   }

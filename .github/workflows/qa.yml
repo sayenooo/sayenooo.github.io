@@ -42,8 +42,13 @@ jobs:
             sleep 1
           done
           node scripts/browser_check.mjs
-      - name: Verify resume is withdrawn
-        run: test ! -e resume
+      - name: Verify public resume and privacy
+        run: |
+          test -f resume/index.html
+          test -f resume/Zhansaya_Kenzhalieva_CV.pdf
+          python -c "from pathlib import Path; p=Path('resume/Zhansaya_Kenzhalieva_CV.pdf').read_bytes(); h=Path('resume/index.html').read_text(); assert p.startswith(b'%PDF-') and b'Acredit' in p and 'Acredit' in h; assert b'+7 700' not in p and '+7 700' not in h; assert p.count(b'/Subtype /Link') == 11"
+          test ! -e resume/Zhansaya_Kenzhalieva_Resume.pdf
+          test ! -e resume/Zhansaya_Kenzhalieva_Resume.txt
       - name: Save Dream visual previews
         if: always()
         uses: actions/upload-artifact@v4

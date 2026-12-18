@@ -12,21 +12,38 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
-      - name: Scan advertised public refs using Gitleaks without publishing secrets
+      - name: Scan public history and current snapshots; aggregate-only triage
         shell: bash
         env:
           GIT_TERMINAL_PROMPT: '0'
           GIT_LFS_SKIP_SMUDGE: '1'
         run: |
           set -euo pipefail
+          umask 077
           work="$(mktemp -d)"
           trap 'rm -rf "$work"' EXIT
           image=ghcr.io/gitleaks/gitleaks:v8.24.2
           docker pull "$image"
+          mkdir -p "$work/reports"
           scanned=0
-          findings=0
           errors=0
-          mkdir -p "$work/counts"
+          scan() {
+            local kind="$1" target="$2" report="$3" status=0
+            local args=()
+            if [ "$kind" = git ]; then args+=(--log-opts=--all); fi
+            # Exact values are used only for in-run deduplication.
+            # Reports and logs remain in this private temporary directory.
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              -e HOME=/tmp -v "$target:/scan:ro" -v "$work/reports:/out" \
+              "$image" "$kind" --redact=0 --no-banner "${args[@]}" \
+              --report-format=json --report-path="/out/$report" --exit-code=42 /scan >"$work/scanner.log" 2>&1 || status=$?
+            rm -f "$work/scanner.log"
+            if [ "$status" -eq 0 ] && [ ! -e "$work/reports/$report" ]; then
+              printf '[]\n' >"$work/reports/$report"
+            fi
+            if [ "$status" -ne 0 ] && [ "$status" -ne 42 ]; then return 1; fi
+            python3 -c 'import json,sys; assert isinstance(json.load(open(sys.argv[1])),list)' "$work/reports/$report" 2>/dev/null
+          }
           for repo in sayenooo sayenooo.github.io ev-health-monitoring-and-predictive-maintenance-system HealthCar-IOT ActivityMap flight-trajectory-analysis gmm-with-em-project chess cf-agent; do
             if ! git -c credential.helper= clone --mirror "https://github.com/sayenooo/$repo.git" "$work/repo" >"$work/clone.log" 2>&1; then
               echo "Public repository clone failed: $repo"
@@ -34,35 +51,65 @@ jobs:
               rm -rf "$work/repo" "$work/clone.log"
               continue
             fi
-            mkdir -p "$work/report"
-            status=0
-            docker run --rm --network none --user "$(id -u):$(id -g)" \
-              -e HOME=/tmp -v "$work/repo:/repo:ro" -v "$work/report:/out" \
-              "$image" git --redact=100 --no-banner --log-opts="--all" \
-              --report-format=json --report-path=/out/report.json --exit-code=42 /repo >"$work/scanner.log" 2>&1 || status=$?
-            if [ "$status" -eq 0 ] || [ "$status" -eq 42 ]; then
-              if count="$(python3 -c 'import json,sys; data=json.load(open(sys.argv[1])); assert isinstance(data,list); print(len(data))' "$work/report/report.json" 2>/dev/null)"; then
-                findings=$((findings+count))
-                python3 -c 'import collections,json,sys; d=json.load(open(sys.argv[1])); json.dump(dict(collections.Counter(str(x.get("RuleID","unknown")) for x in d)),open(sys.argv[2],"w"))' "$work/report/report.json" "$work/counts/$repo.json"
-                scanned=$((scanned+1))
-                echo "Scan completed: $repo"
-              elif [ "$status" -eq 0 ] && [ ! -e "$work/report/report.json" ]; then
-                scanned=$((scanned+1))
-                echo "Scan completed: $repo"
-              else
-                echo "Scanner report unavailable: $repo"
-                errors=$((errors+1))
-              fi
+            mkdir -p "$work/tree"
+            if scan git "$work/repo" "$repo.history.json" && \
+               git --git-dir="$work/repo" archive --format=tar HEAD 2>"$work/archive.log" | tar -xf - -C "$work/tree" 2>>"$work/archive.log" && \
+               scan dir "$work/tree" "$repo.current.json"; then
+              scanned=$((scanned+1))
+              echo "History and current snapshot scanned: $repo"
             else
-              echo "Scanner execution failed: $repo (exit $status)"
+              echo "Scan failed: $repo"
               errors=$((errors+1))
+              rm -f "$work/reports/$repo.history.json" "$work/reports/$repo.current.json"
             fi
-            rm -rf "$work/repo" "$work/report" "$work/clone.log" "$work/scanner.log"
+            rm -rf "$work/repo" "$work/tree" "$work/clone.log" "$work/archive.log"
           done
           echo "Public repositories scanned: $scanned / 9"
-          echo "Aggregate pattern matches requiring review: $findings"
           echo "Scan errors: $errors"
-          python3 -c 'import collections,glob,json,os,re,sys; c=collections.Counter(); [c.update(json.load(open(p))) for p in glob.glob(os.path.join(sys.argv[1],"*.json"))]; print("Global finding categories (not verified active credentials):"); [print(k+": "+str(v)) for k,v in sorted(c.items()) if re.fullmatch(r"[a-zA-Z0-9_-]{1,80}",k)]' "$work/counts"
-          echo "No finding values, locations, commit IDs or raw scanner reports are published."
-          echo "Scope: commits reachable from advertised cloned refs; excludes inaccessible/deleted refs, forks, LFS payloads and external services. Pattern matches do not establish active credentials."
-          test "$scanned" -eq 9 && test "$errors" -eq 0 && test "$findings" -eq 0
+          status=0
+          python3 - "$work/reports" 2>/dev/null <<'PY' || status=$?
+          import collections, hashlib, hmac, json, pathlib, re, secrets, sys
+          folder = pathlib.Path(sys.argv[1])
+          key = secrets.token_bytes(32)
+          testlike = re.compile(r'(^|/)(tests?|fixtures?|examples?|samples?|mocks?|testdata)(/|$)|(^|/)(test_[^/]*|[^/]*[._-]test\.[^/]*|[^/]*\.spec\.[^/]*)$', re.I)
+          def collect(kind):
+              groups = collections.defaultdict(list)
+              counts = collections.Counter()
+              unknown = 0
+              total = 0
+              for path in folder.glob(f'*.{kind}.json'):
+                  for item in json.loads(path.read_text()):
+                      total += 1
+                      rule = str(item.get('RuleID', 'unknown'))
+                      counts[rule] += 1
+                      value = item.get('Secret')
+                      if not isinstance(value, str) or not value or value in ('REDACTED', '***'):
+                          unknown += 1
+                          continue
+                      token = hmac.new(key, value.encode(), hashlib.sha256).digest()
+                      groups[token].append(bool(testlike.search(str(item.get('File','')).replace('\\','/'))))
+              return total, counts, groups, unknown
+          ht, hc, hg, hu = collect('history')
+          ct, cc, cg, cu = collect('current')
+          print('Historical pattern matches:', ht)
+          print('Distinct historical candidate values:', len(hg))
+          print('Historical repeat occurrences:', ht-len(hg)-hu)
+          print('Historical matches not deduplicated:', hu)
+          print('Historical distinct candidates seen only in test-like paths:', sum(all(flags) for flags in hg.values()))
+          print('Current snapshot pattern matches:', ct)
+          print('Distinct current candidate values:', len(cg))
+          print('Current matches not deduplicated:', cu)
+          print('Historical candidates also found in current snapshots:', len(hg.keys() & cg.keys()))
+          print('Historical candidates not found in current snapshots:', len(hg.keys() - cg.keys()))
+          for label, counts in [('History', hc), ('Current', cc)]:
+              for rule, count in sorted(counts.items()):
+                  if re.fullmatch(r'[a-zA-Z0-9_-]{1,80}', rule):
+                      print(f'{label} category {rule}: {count}')
+          # A test-like path is not an exemption; do not waive any finding.
+          sys.exit(42 if ht or ct else 0)
+          PY
+          rm -rf "$work/reports"
+          echo "No secret values, digests, finding locations, commit IDs or raw reports are published."
+          echo "Scope: reachable public refs and default HEAD archive (export-ignore and LFS payload limitations apply). No credential validity checks."
+          if [ "$status" -ne 0 ] && [ "$status" -ne 42 ]; then echo "Aggregate analysis failed"; exit 1; fi
+          test "$scanned" -eq 9 && test "$errors" -eq 0 && test "$status" -eq 0

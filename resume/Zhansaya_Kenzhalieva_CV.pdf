@@ -1,0 +1,137 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 6582 >>
+stream
+BT /F2 19 Tf 0.12 0.18 0.28 rg 1 0 0 1 179.70 803.00 Tm (ZHANSAYA KENZHALIEVA) Tj ET
+BT /F2 12 Tf 0.12 0.18 0.28 rg 1 0 0 1 231.86 781.00 Tm (Junior AI / ML Engineer) Tj ET
+BT /F1 9.3 Tf 0.12 0.18 0.28 rg 1 0 0 1 177.86 766.00 Tm (Applied ML | LLM Engineering | ML Systems | Credit Risk) Tj ET
+BT /F1 9.2 Tf 0.12 0.18 0.28 rg 1 0 0 1 195.43 753.70 Tm (Almaty, Kazakhstan | Open to global opportunities) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 252.86 741.50 Tm (dearsayaaa@gmail.com) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 203.70 729.50 Tm (GitHub) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 233.00 729.50 Tm ( | ) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 245.00 729.50 Tm (LinkedIn) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 279.94 729.50 Tm ( | ) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 291.94 729.50 Tm (Codeforces) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 340.72 729.50 Tm ( | ) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 352.72 729.50 Tm (Portfolio) Tj ET
+BT /F2 10.2 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 711.50 Tm (PROFESSIONAL SUMMARY) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 698.50 Tm (Information Systems undergraduate with experience in credit risk modeling, predictive maintenance, LLM evaluation and ML) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 687.40 Tm (systems. Combines experimental model development with backend engineering and reproducible evaluation. Academic exchange at) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 676.30 Tm (Sejong University, South Korea.) Tj ET
+BT /F2 10.2 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 659.20 Tm (PROFESSIONAL EXPERIENCE) Tj ET
+BT /F2 9.5 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 646.20 Tm (ML Engineer Intern - Acredit) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 482.00 646.20 Tm (Jun-Dec 2026) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 634.20 Tm (- Developed credit risk models for probability of default \(PD\), loss given default \(LGD\) and exposure at default \(EAD\);) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 623.10 Tm (engineered features from transaction data, credit history and customer behavior.) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 612.00 Tm (- Supported model validation within Model Risk Management \(MRM\), production integration and model maintenance;) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 600.90 Tm (documented methods with Risk, Retail and Platform & Deployment teams.) Tj ET
+BT /F2 10.2 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 583.80 Tm (SELECTED ML & AI PROJECTS) Tj ET
+BT /F2 9.5 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 570.80 Tm (HealthCar - EV Predictive Maintenance) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 224.81 570.80 Tm (GitHub) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 263.11 570.80 Tm (Cockpit V3) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 558.80 Tm (- Team research: 10 A/B studies across five EV subsystems; coolant forecasting reduced MAE by 17.2-34.1% vs study) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 547.70 Tm (baselines at 30-120 s on four CUPRA Born vehicles. MQTT/ML IoT prototype; independent physical-EV validation remains) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 536.60 Tm (open.) Tj ET
+BT /F2 9.5 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 523.50 Tm (LLM Fine-Tuning - SmolLM2 / LoRA) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 209.70 523.50 Tm (Research lab) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 511.50 Tm (- AI-assisted experiment: 86.72% accuracy vs 50.39% frozen base on 256 held-out SST-2 examples; 79.30% on 256 external) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 500.40 Tm (IMDb examples using the same adapter.) Tj ET
+BT /F2 9.5 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 487.30 Tm (Advanced RAG - Hybrid Retrieval) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 196.12 487.30 Tm (Research lab) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 475.30 Tm (- AI-assisted SciFact benchmark: BM25, MiniLM dense retrieval and reciprocal rank fusion \(RRF\); hybrid nDCG@10 of) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 464.20 Tm (0.6837 vs 0.6641 BM25 over 300 queries.) Tj ET
+BT /F2 9.5 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 451.10 Tm (ML Systems - ONNX Inference & MLOps) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 225.19 451.10 Tm (Case study) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 439.10 Tm (- AI-assisted systems lab: deployed FastAPI/ONNX on Render; passed 6 public HTTPS/access checks. Local Kubernetes) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 428.00 Tm (HPA scaled 1 -> 3 -> 1 replicas; cloud prediction parity remains open.) Tj ET
+BT /F2 9.5 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 414.90 Tm (Flight Trajectory Analysis - AI in Aerospace) Tj ET
+BT /F1 9.1 Tf 0.07 0.38 0.72 rg 1 0 0 1 245.81 414.90 Tm (GitHub) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 402.90 Tm (- Processed 1.12M trajectory records across 309 flights; applied HDBSCAN and spherical Hausdorff distance to identify) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 46.00 391.80 Tm (trajectory patterns.) Tj ET
+BT /F2 10.2 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 372.70 Tm (TECHNICAL SKILLS) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 359.70 Tm (Programming: Python, C++, SQL, Git) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 348.60 Tm (ML & Data: PyTorch, scikit-learn, NumPy, Pandas, Jupyter, time-series forecasting, clustering, feature engineering, model) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 337.50 Tm (evaluation) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 326.40 Tm (LLM & Retrieval: Transformers, Hugging Face, LoRA, RAG, BM25, RRF) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 315.30 Tm (ML Systems & Backend: FastAPI, REST, PostgreSQL, ONNX, Docker, Kubernetes, Prometheus, Grafana, MQTT, Render) Tj ET
+BT /F2 10.2 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 298.20 Tm (EDUCATION & HONORS) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 285.20 Tm (BSc, Information Systems | Kazakh-British Technical University \(KBTU\) | 2028 \(expected\) | GPA 3.7/4.0) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 274.10 Tm (International Exchange | Sejong University, South Korea | Fall 2026) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 263.00 Tm (Honors: Queen Codes Programming Competition - 2nd place; ICPC-style problem solving.) Tj ET
+BT /F2 10.2 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 245.90 Tm (LANGUAGES) Tj ET
+BT /F1 9.1 Tf 0.12 0.18 0.28 rg 1 0 0 1 42.00 232.90 Tm (Kazakh \(native\) | Russian \(native\) | English \(C1\) | Spanish \(beginner\)) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [252.86 739.50 344.14 750.60] /Border [0 0 0] /A << /S /URI /URI (mailto:dearsayaaa@gmail.com) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [203.70 727.50 234.00 738.60] /Border [0 0 0] /A << /S /URI /URI (https://github.com/sayenooo) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [245.00 727.50 280.94 738.60] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/zhansaya-kenzhalieva-3aa95a450/) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [291.94 727.50 341.72 738.60] /Border [0 0 0] /A << /S /URI /URI (https://codeforces.com/profile/dearsaya) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [352.72 727.50 393.30 738.60] /Border [0 0 0] /A << /S /URI /URI (https://sayenooo.github.io/) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [224.81 568.80 255.11 579.90] /Border [0 0 0] /A << /S /URI /URI (https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system) >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [263.11 568.80 309.70 579.90] /Border [0 0 0] /A << /S /URI /URI (https://healthcar-iot-cockpit.onrender.com/v3/) >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Link /Rect [209.70 521.50 264.21 532.60] /Border [0 0 0] /A << /S /URI /URI (https://github.com/sayenooo/sayenooo.github.io/tree/main/labs/lora-sentiment) >> >>
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Link /Rect [196.12 485.30 250.63 496.40] /Border [0 0 0] /A << /S /URI /URI (https://github.com/sayenooo/sayenooo.github.io/tree/main/labs/advanced-rag) >> >>
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Link /Rect [225.19 449.10 272.69 460.20] /Border [0 0 0] /A << /S /URI /URI (https://github.com/sayenooo/sayenooo.github.io/blob/main/labs/model-serving/CASE_STUDY.md) >> >>
+endobj
+17 0 obj
+<< /Type /Annot /Subtype /Link /Rect [245.81 412.90 276.11 424.00] /Border [0 0 0] /A << /S /URI /URI (https://github.com/sayenooo/flight-trajectory-analysis) >> >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000335 00000 n 
+0000000405 00000 n 
+0000000480 00000 n 
+0000007114 00000 n 
+0000007267 00000 n 
+0000007420 00000 n 
+0000007605 00000 n 
+0000007771 00000 n 
+0000007925 00000 n 
+0000008134 00000 n 
+0000008307 00000 n 
+0000008510 00000 n 
+0000008711 00000 n 
+0000008927 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+9108
+%%EOF

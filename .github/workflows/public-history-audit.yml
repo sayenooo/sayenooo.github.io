@@ -1,0 +1,65 @@
+name: Public Git history secret audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-history-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Scan advertised public refs using Gitleaks without publishing secrets
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          image=ghcr.io/gitleaks/gitleaks:v8.24.2
+          docker pull "$image"
+          scanned=0
+          findings=0
+          errors=0
+          for repo in sayenooo sayenooo.github.io ev-health-monitoring-and-predictive-maintenance-system HealthCar-IOT ActivityMap flight-trajectory-analysis gmm-with-em-project chess cf-agent; do
+            if ! git -c credential.helper= clone --mirror "https://github.com/sayenooo/$repo.git" "$work/repo" >"$work/clone.log" 2>&1; then
+              echo "Public repository clone failed: $repo"
+              errors=$((errors+1))
+              rm -rf "$work/repo" "$work/clone.log"
+              continue
+            fi
+            mkdir -p "$work/report"
+            status=0
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              -e HOME=/tmp -v "$work/repo:/repo:ro" -v "$work/report:/out" \
+              "$image" git --redact=100 --no-banner --log-opts="--all" \
+              --report-format=json --report-path=/out/report.json --exit-code=42 /repo >"$work/scanner.log" 2>&1 || status=$?
+            if [ "$status" -eq 0 ] || [ "$status" -eq 42 ]; then
+              if count="$(python3 -c 'import json,sys; data=json.load(open(sys.argv[1])); assert isinstance(data,list); print(len(data))' "$work/report/report.json" 2>/dev/null)"; then
+                findings=$((findings+count))
+                scanned=$((scanned+1))
+                echo "Scan completed: $repo"
+              elif [ "$status" -eq 0 ] && [ ! -e "$work/report/report.json" ]; then
+                scanned=$((scanned+1))
+                echo "Scan completed: $repo"
+              else
+                echo "Scanner report unavailable: $repo"
+                errors=$((errors+1))
+              fi
+            else
+              echo "Scanner execution failed: $repo (exit $status)"
+              errors=$((errors+1))
+            fi
+            rm -rf "$work/repo" "$work/report" "$work/clone.log" "$work/scanner.log"
+          done
+          echo "Public repositories scanned: $scanned / 9"
+          echo "Aggregate pattern matches requiring review: $findings"
+          echo "Scan errors: $errors"
+          echo "No finding values, locations, commit IDs or raw scanner reports are published."
+          echo "Scope: commits reachable from advertised cloned refs; excludes inaccessible/deleted refs, forks, LFS payloads and external services. Pattern matches do not establish active credentials."
+          test "$scanned" -eq 9 && test "$errors" -eq 0 && test "$findings" -eq 0

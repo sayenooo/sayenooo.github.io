@@ -46,7 +46,7 @@ jobs:
         run: |
           test -f resume/index.html
           test -f resume/Zhansaya_Kenzhalieva_CV.pdf
-          python -c "from pathlib import Path; import hashlib; p=Path('resume/Zhansaya_Kenzhalieva_CV.pdf').read_bytes(); h=Path('resume/index.html').read_text(); assert p.startswith(b'%PDF-'); assert hashlib.sha256(p).hexdigest() == '011ae52b28b9c9eb970192298db638a28e4155d7b389c82741bc077a3888209c'; assert 'Acredit' in h and 'Zhansaya_Kenzhalieva_CV.pdf' in h"
+          python -c "from pathlib import Path; import hashlib; p=Path('resume/Zhansaya_Kenzhalieva_CV.pdf').read_bytes(); h=Path('resume/index.html').read_text(); assert p.startswith(b'%PDF-'); assert hashlib.sha256(p).hexdigest() == '0b45c0894fa84eaa78fc02639c999b1b0f7af89da508ee003009d659bead9b83'; assert 'Acredit' in h and 'Zhansaya_Kenzhalieva_CV.pdf' in h"
           test ! -e resume/Zhansaya_Kenzhalieva_Resume.pdf
           test ! -e resume/Zhansaya_Kenzhalieva_Resume.txt
       - name: Save Dream visual previews

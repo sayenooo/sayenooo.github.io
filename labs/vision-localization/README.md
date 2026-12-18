@@ -1,6 +1,6 @@
 # Multi-object localization and semantic segmentation
 
-AI-assisted controlled computer vision study. Use real Fashion-MNIST clothing images to compose 64×64 synthetic scenes with one to three objects, at most one per 32×32 grid cell. A source pixel above 32/255 defines the foreground mask; tight boxes are derived from that mask. Background includes noise and distractor squares. No natural-scene, unrestricted object detection or instance segmentation claim.
+developed using AI tools controlled computer vision study. Use real Fashion-MNIST clothing images to compose 64×64 synthetic scenes with one to three objects, at most one per 32×32 grid cell. A source pixel above 32/255 defines the foreground mask; tight boxes are derived from that mask. Background includes noise and distractor squares. No natural-scene, unrestricted object detection or instance segmentation claim.
 
 The existing checksum-verifying Fashion-MNIST downloader is reused. Fixed 2,048 train / 384 validation / 768 test scenes; source image indices are not reused within a partition, train/validation source sets disjoint, test uses the official test images. Retain source index hashes. No raw images uploaded.
 

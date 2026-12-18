@@ -1,6 +1,6 @@
 # Transformer from scratch — contextual associative recall
 
-A small AI-assisted research lab implementing a causal decoder in PyTorch without `nn.Transformer` or a pretrained model. The research question: can explicit multi-head attention retrieve the correct value from a novel key-value context, rather than memorize a query key's most frequent answer?
+A small Research lab implementing a causal decoder in PyTorch without `nn.Transformer` or a pretrained model. The research question: can explicit multi-head attention retrieve the correct value from a novel key-value context, rather than memorize a query key's most frequent answer?
 
 ```mermaid
 flowchart LR

@@ -1,6 +1,6 @@
 # Tiny GPT — byte-level language modeling from scratch
 
-AI-assisted educational implementation of a causal GPT-style decoder: explicit masked QKV attention, two blocks, width 64, four heads, learned positions, pre-normalization, residual MLPs, tied token/output weights. No pretrained model or nn.Transformer.
+developed using AI tools educational implementation of a causal GPT-style decoder: explicit masked QKV attention, two blocks, width 64, four heads, learned positions, pre-normalization, residual MLPs, tied token/output weights. No pretrained model or nn.Transformer.
 
 [Upstream Tiny Shakespeare corpus](https://github.com/karpathy/char-rnn/blob/6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e/data/tinyshakespeare/input.txt). Download verifies pinned Git blob and byte length; report retains SHA-256. Corpus is not redistributed. Fixed byte vocabulary of 256; contiguous 80/10/10 split without crossing boundaries. Within-corpus holdout may contain repeated lines and is not independent external validation.
 

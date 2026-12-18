@@ -108,27 +108,6 @@ jobs:
           # A test-like path is not an exemption; do not waive any finding.
           sys.exit(42 if ht or ct else 0)
           PY
-          # Encrypt current-snapshot metadata only to a one-time reviewer key.
-          # No secrets or fingerprints are included in the encrypted payload.
-          python3 - "$work/reports" "$work" 2>/dev/null <<'TRIAGE'
-          import base64, gzip, json, pathlib, secrets, subprocess, sys
-          folder, work = map(pathlib.Path, sys.argv[1:])
-          rows = []
-          for p in sorted(folder.glob('*.current.json')):
-              for x in json.loads(p.read_text()):
-                  rows.append([p.name.removesuffix('.current.json'), x.get('File'), x.get('StartLine'), x.get('RuleID')])
-          payload = gzip.compress(json.dumps(rows, separators=(',', ':')).encode())
-          public_key = work/'reviewer.pub'
-          public_key.write_text("-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoaPrGjxpopVjmyYUENuj\nP/7FKFkooleJ/TJszK17Ay/uuFQom7w/CWdTH46zd0nXsLGflfGhFKp/AP4ulCz/\nYR2r2Rhe1ajuWNwyCFQielHZp307tuIVrMOGWwZhjA8ylge8Ewz9LWOXhMW9Y61Q\nKe0yA/Rmx42VYjgAUnurSi4DyYrTdhqbb5V4mPtnL0Vejsp38Zqthe0UW8biVl2R\nejcEokwqzyiJp/3o/js2Cv0UwBMGFdGTD29A/gn5oXuNn5+mIEqybB/X+IPhq8Xh\nBC76vv8sQHR9Ov9qdr2yZbBqA0f3u5VVlxukCxS7GRBXj/IHXd6y54vecZdivfcA\nxQIDAQAB\n-----END PUBLIC KEY-----\\n".replace('\\n','\n'))
-          password = base64.b64encode(secrets.token_bytes(32))
-          wrapped = subprocess.run(['openssl','pkeyutl','-encrypt','-pubin','-inkey',str(public_key),'-pkeyopt','rsa_padding_mode:oaep','-pkeyopt','rsa_oaep_md:sha256'],input=password,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,check=True).stdout
-          passfile=work/'reviewer.pass'
-          passfile.write_bytes(password)
-          ciphertext=subprocess.run(['openssl','enc','-aes-256-cbc','-pbkdf2','-iter','200000','-salt','-pass','file:'+str(passfile)],input=payload,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,check=True).stdout
-          passfile.unlink()
-          print('TRIAGE_WRAPPED='+base64.b64encode(wrapped).decode())
-          print('TRIAGE_CIPHERTEXT='+base64.b64encode(ciphertext).decode())
-          TRIAGE
           rm -rf "$work/reports"
           echo "No secret values, digests, finding locations, commit IDs or raw reports are published."
           echo "Scope: reachable public refs and default HEAD archive (export-ignore and LFS payload limitations apply). No credential validity checks."

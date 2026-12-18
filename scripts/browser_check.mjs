@@ -173,6 +173,8 @@ try {
   await page.locator('[data-gallery-open="0"]').click();
   assert(await page.locator('#dream-lightbox').isVisible());
   assert.match(await page.locator('#dream-lightbox-title').innerText(),/NASA/);
+  assert.match(await page.locator('#dream-lightbox-image').getAttribute('src'),/nasa-research-access\.svg$/);
+  assert.match(await page.locator('#dream-lightbox-note').innerText(),/not publicly distributed/);
   await page.keyboard.press('Escape');
   assert(!(await page.locator('#dream-lightbox').isVisible()));
   if(process.env.CI){await page.locator('#gallery').scrollIntoViewIfNeeded();await page.screenshot({path:'dream-hero-'+viewport.width+'-gallery.png'});}

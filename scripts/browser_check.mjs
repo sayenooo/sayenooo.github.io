@@ -78,6 +78,8 @@ try {
   assert.equal(await page.locator('a[href="/resume/Zhansaya_Kenzhalieva_CV.pdf"][download]').count(),2,'Direct CV in navigation and contact');
   assert.deepEqual(await page.locator('.work h3').allTextContents().then(x=>x.slice(0,5)),['HealthCar','LLM Fine-Tuning — SmolLM2 / LoRA','Advanced RAG — Hybrid Retrieval','ML Systems — ONNX Inference & MLOps','Flight Trajectory Analysis — AI in Aerospace']);
   assert.match(await page.locator('#experience').innerText(),/ML Engineer Intern — Acredit/);
+  assert.match(await page.locator('#experience').innerText(),/Risk, Retail and Platform & Deployment teams/);
+  assert.doesNotMatch(await page.locator('#experience').innerText(),/Customer Service Specialist/);
   assert.match(await page.locator('#education').innerText(),/GPA 3\.7\/4\.0/);
   const cvDownload=page.waitForEvent('download');
   await page.locator('.navlinks a[download]').click();
@@ -92,7 +94,7 @@ try {
   assert.match(await page.locator('#flagship-ml').innerText(),/86\.72% accuracy/);
   assert.match(await page.locator('#flagship-ml').innerText(),/0\.6837 nDCG@10/);
   assert.doesNotMatch(await page.locator('body').textContent(),/asaka\s*bank/i,'bank experience excluded from public portfolio');
-  assert.match(await page.locator('#toolkit').innerText(),/LightGBM/);
+  for(const skill of ['C++','Jupyter','Hugging Face','ONNX','Kubernetes','Prometheus','Grafana','feature engineering'])assert((await page.locator('#toolkit').innerText()).includes(skill),'CV skill '+skill);
   assert.equal(await page.locator('a[href="/resume/Zhansaya_Kenzhalieva_CV.pdf"][download]').count(),2,'Studio direct CV');
   assert.match(await page.locator('#experience').innerText(),/ML Engineer Intern — Acredit/);
   for(const [id,count] of [['healthcar-flow',5],['activity-flow',4]]){

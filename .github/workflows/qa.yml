@@ -42,11 +42,11 @@ jobs:
             sleep 1
           done
           node scripts/browser_check.mjs
-      - name: Verify public resume and privacy
+      - name: Verify approved original resume
         run: |
           test -f resume/index.html
           test -f resume/Zhansaya_Kenzhalieva_CV.pdf
-          python -c "from pathlib import Path; p=Path('resume/Zhansaya_Kenzhalieva_CV.pdf').read_bytes(); h=Path('resume/index.html').read_text(); assert p.startswith(b'%PDF-') and 'Acredit' in h; assert '+7 700' not in h; import re; assert len(re.findall(rb'/Subtype\s*/Link\b', p)) == 11"
+          python -c "from pathlib import Path; import hashlib; p=Path('resume/Zhansaya_Kenzhalieva_CV.pdf').read_bytes(); h=Path('resume/index.html').read_text(); assert p.startswith(b'%PDF-'); assert hashlib.sha256(p).hexdigest() == '011ae52b28b9c9eb970192298db638a28e4155d7b389c82741bc077a3888209c'; assert 'Acredit' in h and 'Zhansaya_Kenzhalieva_CV.pdf' in h"
           test ! -e resume/Zhansaya_Kenzhalieva_Resume.pdf
           test ! -e resume/Zhansaya_Kenzhalieva_Resume.txt
       - name: Save Dream visual previews

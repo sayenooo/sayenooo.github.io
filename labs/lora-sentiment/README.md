@@ -1,6 +1,6 @@
 # LoRA sentiment adaptation — pretrained SmolLM2
 
-AI-assisted research lab: adapt [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) at a fixed model revision using PEFT LoRA (rank 8, alpha 16, q/v projections only). Base weights frozen; no quantization or QLoRA. Compare base and adapter on identical held-out examples using a constrained A/B sentiment decision from next-token logits, not free-form instruction generation.
+Research lab: adapt [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) at a fixed model revision using PEFT LoRA (rank 8, alpha 16, q/v projections only). Base weights frozen; no quantization or QLoRA. Compare base and adapter on identical held-out examples using a constrained A/B sentiment decision from next-token logits, not free-form instruction generation.
 
 [Stanford SST-2](https://huggingface.co/datasets/stanfordnlp/sst2), pinned dataset revision. Dataset license is unspecified on its card; use only for this research evaluation and do not redistribute text. Fixed balanced 256 training and 64 development examples from train; 256 examples from official validation for final scoring. Exact normalized sentence duplicates excluded across splits, all official validation sentences excluded from train/dev. This is a subset benchmark, not official full SST-2 or proof of independence from foundation-model pretraining. Retain IDs and aggregate results, not raw sentences.
 

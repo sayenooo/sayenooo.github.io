@@ -1,6 +1,6 @@
 # End-to-end ML systems — engineering case study
 
-**Scope:** AI-assisted research and engineering portfolio using a frozen Fashion-MNIST MLP, local/CI experiments, and a verified free-tier Render demonstration. Not a production SLA or independently authored commercial experience.
+**Scope:** research using AI tools and engineering portfolio using a frozen Fashion-MNIST MLP, local/CI experiments, and a verified free-tier Render demonstration. Not a production SLA or independently authored commercial experience.
 
 ## Architecture and evidence boundaries
 

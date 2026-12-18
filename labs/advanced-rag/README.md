@@ -1,6 +1,6 @@
 # Advanced RAG — semantic retrieval and cross-encoder reranking
 
-A CPU-budget, AI-assisted retrieval study extending the existing [Document Assistant](../document-assistant/README.md). It does not replace the earlier cancelled Nomic benchmark or claim generation quality.
+A CPU-budget, developed using AI tools retrieval study extending the existing [Document Assistant](../document-assistant/README.md). It does not replace the earlier cancelled Nomic benchmark or claim generation quality.
 
 Fixed protocol: complete BEIR SciFact corpus (5,183 documents), official 300 test queries, checksum-verified archive, identical title + abstract input. Four methods: existing BM25 (same JS implementation), exact normalized MiniLM cosine, reciprocal rank fusion (k=60, depth 100), TinyBERT cross-encoder reranking first 20 fused candidates while retaining the remaining order. Both neural models truncate to 256 tokens; long abstracts may lose evidence. Models: [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and [ms-marco-TinyBERT-L2-v2](https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2). Resolve revision SHAs once at runtime, record them; provide recorded SHAs for exact snapshot replay. No pretraining-overlap independence claim.
 

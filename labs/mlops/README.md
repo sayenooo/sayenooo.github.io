@@ -1,6 +1,6 @@
 # End-to-End MLOps — v0.1
 
-An AI-assisted engineering lab for reproducible training, artifact promotion and local inference. Uses the bundled [UCI Wine dataset](https://archive.ics.uci.edu/dataset/109/wine), 178 samples and 13 chemical features, three cultivar classes. This small academic dataset is selected to make CI cheap and deterministic; not a production prediction problem or a medical system.
+An Engineering lab for reproducible training, artifact promotion and local inference. Uses the bundled [UCI Wine dataset](https://archive.ics.uci.edu/dataset/109/wine), 178 samples and 13 chemical features, three cultivar classes. This small academic dataset is selected to make CI cheap and deterministic; not a production prediction problem or a medical system.
 
 ## Pipeline
 

@@ -1,6 +1,6 @@
 # ML / AI Engineering — research laboratory
 
-A source-linked index of AI-assisted experiments, reproducible protocols and engineering evidence. **Measured does not mean production-ready or successful model quality.** Negative results are retained. This snapshot describes specific historical runs, not the latest state of every branch or deployment.
+A source-linked index of developed using AI tools experiments, reproducible protocols and engineering evidence. **Measured does not mean production-ready or successful model quality.** Negative results are retained. This snapshot describes specific historical runs, not the latest state of every branch or deployment.
 
 | Lab | Measured evidence | Scope / limitation |
 | --- | --- | --- |

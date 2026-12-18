@@ -1,6 +1,6 @@
 # Data-centric AI — sample budget, imbalance and label quality
 
-AI-assisted controlled classification study using scikit-learn's bundled digits dataset (1,797 grayscale 8×8 images, 10 classes). Fixed stratified 70/30 train-pool/holdout split, five paired random draws (42–46). The same StandardScaler + logistic regression (C=1) is fitted separately in each condition, with train-only preprocessing. No hyperparameter selection or held-out-driven tuning.
+developed using AI tools controlled classification study using scikit-learn's bundled digits dataset (1,797 grayscale 8×8 images, 10 classes). Fixed stratified 70/30 train-pool/holdout split, five paired random draws (42–46). The same StandardScaler + logistic regression (C=1) is fitted separately in each condition, with train-only preprocessing. No hyperparameter selection or held-out-driven tuning.
 
 | Condition | Training size | Intervention |
 | --- | ---: | --- |

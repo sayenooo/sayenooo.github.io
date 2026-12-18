@@ -14,7 +14,7 @@ Run `node labs/document-assistant/test.mjs` for eight dependency-free assertions
 
 Document text → overlapping word chunks → BM25 lexical ranking → evidence passages with IDs → structured prompt for future generation.
 
-The initial source was AI-assisted. Future work: model-backed acceptance, independent held-out retrieval comparisons, faithfulness evaluation and corpus scaling.
+The initial source was developed using AI tools. Future work: model-backed acceptance, independent held-out retrieval comparisons, faithfulness evaluation and corpus scaling.
 
 ## Local RAG CLI (Node 22+, Ollama)
 

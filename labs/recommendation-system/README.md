@@ -24,7 +24,7 @@ python -m unittest discover -s labs/recommendation-system -p "test_*.py"
 python labs/recommendation-system/experiment.py --output movielens-report.json
 ```
 
-Use `--archive /path/to/ml-100k.zip` for a local copy. The workflow downloads the original archive and retains aggregate metrics only; no raw ratings or individual user records are committed or published. The implementation is AI-assisted. Initial results pending actual CI execution.
+Use `--archive /path/to/ml-100k.zip` for a local copy. The workflow downloads the original archive and retains aggregate metrics only; no raw ratings or individual user records are committed or published. The implementation is developed using AI tools. Initial results pending actual CI execution.
 
 ## Verified initial results
 

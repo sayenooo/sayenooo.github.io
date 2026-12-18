@@ -241,6 +241,8 @@ try {
   const resumePage=await page.request.get(base+'resume/');
   assert.equal(resumePage.status(),200,'Public CV available');
   assert.match(await resumePage.text(),/ML Engineer Intern — Acredit/);
+  assert.match(await resumePage.text(),/cv-text-heading/);
+  assert.match(await resumePage.text(),/0\.6837 vs 0\.6641/);
   const publicPdf=await page.request.get(base+'resume/Zhansaya_Kenzhalieva_CV.pdf');
   assert.equal(publicPdf.status(),200,'Public PDF available');
   const pdfText=(await publicPdf.body()).toString('latin1');

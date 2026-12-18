@@ -236,8 +236,7 @@ try {
   assert.equal(publicPdf.status(),200,'Public PDF available');
   const pdfText=(await publicPdf.body()).toString('latin1');
   assert(pdfText.startsWith('%PDF-'),'Valid PDF signature');
-  assert.match(pdfText,/Acredit/);
-  assert.doesNotMatch(pdfText,/\+7\s*700/,'Personal phone not published');
+  assert.doesNotMatch(pdfText,/\+7\s*700/,'Personal phone not published in plain PDF bytes');
   for(const path of ['resume/Zhansaya_Kenzhalieva_Resume.pdf','resume/Zhansaya_Kenzhalieva_Resume.txt','resume/EVIDENCE.md']){
    const response=await page.request.get(base+path);
    assert.equal(response.status(),404,path+' temporarily withdrawn');

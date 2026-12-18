@@ -528,7 +528,8 @@ try {
   await page.locator('#case-healthcar').waitFor({state:'visible'});
   await page.goto(base+'quest/#portfolio');
   await page.locator('#studio-home').waitFor({state:'visible'});
-  assert.equal(await page.locator('.studio-profile-links a').count(),2);
+  assert.equal(await page.locator('.studio-profile-links a').count(),3);
+   assert.equal(await page.locator('.studio-profile-links a[download]').count(),1,'Quest home CV download');
   assert.equal(await page.locator('.studio-portrait-stage .studio-hero-photo img').count(),1);
   assert.equal(await page.locator('.portrait-field').getAttribute('aria-hidden'),'true');
   assert.equal(await page.locator('.studio-project-index a').count(),4);

@@ -50,10 +50,10 @@ try {
   }
   await page.goto(base);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sayenooo.github.io/');
-  assert.equal(await page.locator('.work').count(),6);
+  assert.equal(await page.locator('.work').count(),9);
   await page.goto(base+'dream/');
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://sayenooo.github.io/');
-  assert.equal(await page.locator('.work:visible').count(),6);
+  assert.equal(await page.locator('.work:visible').count(),9);
   assert(await page.locator('.portrait img').evaluate(img=>img.complete && img.naturalWidth>0),'Dream portrait loaded');
   assert(await page.locator('.hero h1').isVisible(),'Dream hero');
   const heroGeometry=await page.evaluate(()=>{const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom}};return {hero:rect('.hero'),title:rect('.hero h1'),portrait:rect('.portrait'),buttons:rect('.hero .buttons'),socials:rect('.hero .socials'),viewport:innerHeight}});
@@ -69,13 +69,19 @@ try {
   }
 
 
-  for(const [kind,count] of [['ml',3],['software',2],['systems',1],['all',6]]){
+  for(const [kind,count] of [['ml',5],['software',2],['systems',2],['all',9]]){
    await page.locator('.filters [data-filter="'+kind+'"]').click();
    assert.equal(await page.locator('.work:visible').count(),count,'Dream '+kind+' filter');
   }
   assert.equal(await page.locator('section.section').count(),6,'Approved V4 section structure');
   assert.equal(await page.locator('#playground').count(),0,'No expanded modules on V4');
-  assert.equal(await page.locator('a[href="/resume/"]').count(),2,'Public CV in navigation and contact');
+  assert.equal(await page.locator('a[href="/resume/Zhansaya_Kenzhalieva_CV.pdf"][download]').count(),2,'Direct CV in navigation and contact');
+  assert.deepEqual(await page.locator('.work h3').allTextContents().then(x=>x.slice(0,5)),['HealthCar','LLM Fine-Tuning — SmolLM2 / LoRA','Advanced RAG — Hybrid Retrieval','ML Systems — ONNX Inference & MLOps','Flight Trajectory Analysis — AI in Aerospace']);
+  assert.match(await page.locator('#experience').innerText(),/ML Engineer Intern — Acredit/);
+  assert.match(await page.locator('#education').innerText(),/GPA 3\.7\/4\.0/);
+  const cvDownload=page.waitForEvent('download');
+  await page.locator('.navlinks a[download]').click();
+  assert.equal((await cvDownload).suggestedFilename(),'Zhansaya_Kenzhalieva_CV.pdf');
   assert.equal(await page.locator('.hero a[href*="/resume/"]').count(),0);
   if(process.env.CI)await page.screenshot({path:'dream-hero-'+viewport.width+'-restored.png'});
   await page.goto(base+'studio/');
@@ -87,7 +93,8 @@ try {
   assert.match(await page.locator('#flagship-ml').innerText(),/0\.6837 nDCG@10/);
   assert.doesNotMatch(await page.locator('body').textContent(),/asaka\s*bank/i,'bank experience excluded from public portfolio');
   assert.match(await page.locator('#toolkit').innerText(),/LightGBM/);
-  assert.equal(await page.locator('a[href*="/resume/"]').count(),0,'Studio hero remains unchanged');
+  assert.equal(await page.locator('a[href="/resume/Zhansaya_Kenzhalieva_CV.pdf"][download]').count(),2,'Studio direct CV');
+  assert.match(await page.locator('#experience').innerText(),/ML Engineer Intern — Acredit/);
   for(const [id,count] of [['healthcar-flow',5],['activity-flow',4]]){
    const demo=page.locator('#'+id);
    assert.equal(await demo.locator('.demo-step:visible').count(),1);
@@ -219,9 +226,9 @@ try {
    assert(await page.locator('#project-grid').evaluate(el=>el.classList.contains('list-view')));
    await page.locator('#grid-view').click();
   }
-  assert.equal(await page.locator('.recruiter-actions a').count(),4);
+  assert.equal(await page.locator('.recruiter-actions a').count(),5);
    assert.equal(await page.locator('.recruiter-actions a[href="https://healthcar-iot-cockpit.onrender.com/v3/"]').count(),1);
-  assert.equal(await page.locator('a[href*="/resume/"]').count(),0);
+  assert.equal(await page.locator('.recruiter-actions a[href="/resume/Zhansaya_Kenzhalieva_CV.pdf"][download]').count(),1);
   await page.locator('[data-copy-contact="portfolio"]').click();
   await page.waitForFunction(()=>document.querySelector('#contact-feedback').textContent.length>0);
   assert.match(await page.locator('#contact-feedback').innerText(),/Portfolio link copied|Copy manually: https:\/\/sayenooo\.github\.io\//);
@@ -324,7 +331,7 @@ try {
   assert.equal(await page.locator('.case-cover').count(),4);
   assert.match(await page.locator('.studio-hero h2').textContent(),/Zhansaya/);
   assert.equal(await page.locator('.studio-hero-photo img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
-  assert.equal(await page.locator('.personal a[href*="/resume/"]').count(),0);
+  assert.equal(await page.locator('.personal a[href="/resume/Zhansaya_Kenzhalieva_CV.pdf"][download]').count(),2);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'personal portfolio horizontal overflow');
   await page.locator('[data-project-filter="llm"]').click();
   assert.equal(await page.locator('.personal-project:visible').count(),2);
@@ -549,11 +556,12 @@ try {
   await page.goto(base+'quest/#about');
   await page.locator('#about').waitFor({state:'visible'});
   if(!(await page.locator('#experience').getAttribute('open')!==null)) await page.locator('#experience summary').click();
-  assert.equal(await page.locator('#experience .story-timeline > div').count(),3);
+  assert.equal(await page.locator('#experience .story-timeline > div').count(),4);
+  assert.match(await page.locator('#experience').innerText(),/ML Engineer Intern — Acredit/);
   assert(await page.locator('#experience .story-timeline').isVisible());
   await page.goto(base+'quest/#contact');
   await page.locator('.contact-editorial').waitFor({state:'visible'});
-  assert.equal(await page.locator('.contact-destination > a').count(),3);
+  assert.equal(await page.locator('.contact-destination > a').count(),4);
   assert(await page.locator('#personal-copy').isVisible());
   // Every chapter and the mobile header must fit the viewport.
   for(const hash of ['portfolio','work','playground','notes','about','contact','case-healthcar','case-ml-systems','case-lora','case-rag']){
